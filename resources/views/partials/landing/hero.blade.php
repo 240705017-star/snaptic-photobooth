@@ -19,7 +19,7 @@
 
             <h1 class="font-serif text-4xl sm:text-6xl font-medium text-[#141B34] leading-[1.08] tracking-tight">
                 Abadikan momen,<br>
-                <span class="font-serif italic font-normal text-[#800020] text-5xl sm:text-[68px]">dirancang rapi.</span>
+                <span class="font-serif italic font-normal text-[#800020] text-5xl sm:text-[68px]">dalam bingkai.</span>
             </h1>
 
             <p class="text-[#36454F] text-base sm:text-lg max-w-xl leading-relaxed">
