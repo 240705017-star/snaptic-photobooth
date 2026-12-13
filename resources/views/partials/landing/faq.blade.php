@@ -1,57 +1,43 @@
-<section id="faq" class="max-w-4xl mx-auto px-6 py-16 border-t border-white/[0.07]">
+<section id="faq" class="max-w-4xl mx-auto px-6 pb-24">
     <div class="text-center mb-10">
-        <span class="font-mono text-[10px] uppercase tracking-[0.26em] text-[#94A3B8]">Studio Guide</span>
-        <h2 class="font-serif text-3xl font-bold text-[#FFFFFF] mt-1">Pertanyaan yang Sering Ditanyakan</h2>
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.25em] text-indigo-600 mb-2">Studio Guide</p>
+        <h2 class="font-display text-3xl font-extrabold text-slate-900">Pertanyaan Umum</h2>
     </div>
 
     <div class="space-y-3">
-        <details class="luxury-card rounded-2xl p-5 group cursor-pointer" open>
-            <summary class="font-serif text-base font-bold text-[#FFFFFF] flex items-center justify-between list-none">
-                <span>Bagaimana cara kerja fitur Live Photo di Snaptic?</span>
-                <span class="font-mono text-xs text-[#94A3B8] group-open:rotate-45 transition-transform">+</span>
-            </summary>
-            <p class="text-xs text-[#A1A1AA] mt-3 leading-relaxed">
-                Saat tombol <strong>Live Photo</strong> aktif di panel Settings bilik kamera, sistem otomatis merekam klip video gerak pendek di setiap hitungan mundur sehingga kamu bisa memutar ulang momen ekspresimu atau mengunduh klipnya.
-            </p>
-        </details>
+        @php
+            $faqs = [
+                ['Apakah perlu mengunduh aplikasi untuk berfoto?', 'Tidak perlu. Snaptic berjalan langsung dari browser ponsel maupun laptop dengan akses kamera HD dan pemrosesan cepat.'],
+                ['Bagaimana cara menyimpan hasil foto & Live Motion ke HP?', 'Setelah sesi selesai, Anda dapat mengunduh file foto strip PNG resolusi penuh, video Live Motion, atau memindai QR Code langsung dari ponsel.'],
+                ['Apakah bisa mengulang pose sebelum dicetak?', 'Bisa. Anda dapat meninjau setiap jepretan dan menekan tombol Ulangi pada pose tertentu sebelum masuk ke tahap pemilihan filter dan frame.'],
+            ];
+        @endphp
 
-        <details class="luxury-card rounded-2xl p-5 group cursor-pointer">
-            <summary class="font-serif text-base font-bold text-[#FFFFFF] flex items-center justify-between list-none">
-                <span>Apakah bisa mengunggah foto dari galeri HP/Laptop?</span>
-                <span class="font-mono text-xs text-[#94A3B8] group-open:rotate-45 transition-transform">+</span>
-            </summary>
-            <p class="text-xs text-[#A1A1AA] mt-3 leading-relaxed">
-                Bisa! Di bilik pemotretan tersedia mode <strong>Upload</strong> di sebelah tombol Webcam. Semua foto yang diunggah tetap otomatis mendapatkan efek filter pilihanmu dan masuk ke bingkai dengan rapi.
-            </p>
-        </details>
-
-        <details class="luxury-card rounded-2xl p-5 group cursor-pointer">
-            <summary class="font-serif text-base font-bold text-[#FFFFFF] flex items-center justify-between list-none">
-                <span>Apakah hasil cetakan tersimpan di akun saya?</span>
-                <span class="font-mono text-xs text-[#94A3B8] group-open:rotate-45 transition-transform">+</span>
-            </summary>
-            <p class="text-xs text-[#A1A1AA] mt-3 leading-relaxed">
-                Ya, seluruh hasil cetakanmu tersimpan otomatis di halaman <strong>Galeri Saya</strong> dan dilengkapi kode QR unik untuk langsung diunduh ke ponsel kapan saja.
-            </p>
-        </details>
+        @foreach($faqs as $item)
+            <details class="group luxury-card rounded-2xl p-5 cursor-pointer">
+                <summary class="flex items-center justify-between gap-4 font-semibold text-sm text-slate-900 list-none">
+                    <span>{{ $item[0] }}</span>
+                    <span class="font-mono text-indigo-600 font-bold group-open:rotate-45 transition-transform">+</span>
+                </summary>
+                <p class="text-sm text-slate-600 mt-3 pt-3 border-t border-slate-100 leading-relaxed">
+                    {{ $item[1] }}
+                </p>
+            </details>
+        @endforeach
     </div>
 
-    <!-- Final CTA Banner -->
-    <div class="mt-14 luxury-card rounded-[2rem] p-8 sm:p-10 text-center border border-[#94A3B8]/40 shadow-[0_24px_48px_rgba(0,0,0,0.95)]">
-        <span class="inline-block px-3 py-1 rounded-full bg-[#1A1E2B] border border-[#94A3B8]/35 font-mono text-[10px] text-[#94A3B8] uppercase tracking-[0.24em]">
-            Ready When You Are • ‿ •
-        </span>
-        <h3 class="font-serif text-3xl sm:text-4xl font-bold text-[#FFFFFF] mt-3">
-            Siap mencetak strip pertamamu?
-        </h3>
-        <p class="text-sm text-[#A1A1AA] max-w-md mx-auto mt-2">
-            Pilih bingkai favoritmu, atur filter studio, dan abadikan pose terbaik dalam hitungan detik.
+    <!-- Clean Final CTA Banner -->
+    <div class="mt-20 luxury-card rounded-[2.25rem] p-8 sm:p-12 text-center space-y-6 bg-gradient-to-br from-white via-indigo-50/40 to-sky-50/40">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.25em] text-indigo-600">Ready When You Are</p>
+        <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-slate-900">Siap masuk ke bilik foto?</h2>
+        <p class="text-slate-600 text-sm sm:text-base max-w-lg mx-auto">
+            Pilih bingkai favoritmu, atur timer, dan abadikan ekspresi terbaik dalam hitungan detik.
         </p>
-        <div class="mt-6">
-            <a href="{{ auth()->check() ? route('photobooth.booth') : route('register') }}"
-               class="btn-luxury-primary inline-flex items-center gap-2.5 px-8 py-4 rounded-full font-bold text-sm">
-                <span>Mulai Sesi Photobooth</span>
-                <span>&rarr;</span>
+        <div>
+            <a href="{{ auth()->check() ? route('photobooth.booth') : route('login') }}"
+               class="btn-luxury-primary inline-flex items-center gap-2.5 px-8 py-4 rounded-2xl font-bold text-sm">
+                <x-snaptic-icon name="aperture" class="w-4 h-4 text-indigo-300" />
+                <span>Mulai Sesi Foto Sekarang</span>
             </a>
         </div>
     </div>

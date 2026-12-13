@@ -1,41 +1,57 @@
-<section id="showcase" class="max-w-7xl mx-auto px-6 py-16 border-t border-white/[0.07]">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-5 space-y-4">
-            <span class="font-mono text-[10px] uppercase tracking-[0.26em] text-[#94A3B8]">Multi-Format Output</span>
-            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#FFFFFF] leading-tight">
-                Satu sesi pemotretan, <span class="italic font-normal text-studio-gradient">tiga kenangan siap bagikan.</span>
-            </h2>
-            <p class="text-sm text-[#A1A1AA] leading-relaxed">
-                Setiap selesai berpose di bilik Snaptic, sistem otomatis merangkai hasilmu dalam format strip cetak, animasi bergerak, dan tautan QR instan untuk diunggah ke media sosial.
+<section id="showcase" class="max-w-7xl mx-auto px-6 pb-24">
+    <div class="luxury-card rounded-[2.25rem] p-8 sm:p-12">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.25em] text-indigo-600 mb-3">Editorial Output</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900">Hasil cetak dengan karakter khas.</h2>
+            <p class="text-slate-600 text-sm mt-3">
+                Pratinjau komposisi strip 3-pose dan 4-pose dengan tekstur kertas foto matte dan warna akurat.
             </p>
         </div>
 
-        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="luxury-card rounded-3xl p-5 flex flex-col justify-between">
-                <span class="font-mono text-[10px] text-[#94A3B8] uppercase tracking-widest">01 / PRINT</span>
-                <div class="my-4">
-                    <h3 class="font-serif text-lg font-bold text-[#FFFFFF]">Twin Strip HD</h3>
-                    <p class="text-xs text-[#A1A1AA] mt-1">Kanvas seragam 1200&times;1750 px tajam siap cetak fisik maupun digital.</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+            <!-- Strip 1 -->
+            <div class="flex flex-col items-center">
+                <div class="w-52 p-3 rounded-2xl bg-white border border-slate-200 shadow-[0_18px_36px_-10px_rgba(15,23,42,0.14)] -rotate-2 hover:rotate-0 transition-transform duration-300">
+                    <div class="space-y-2">
+                        @foreach(array_slice($samplePortraits, 0, 3) as $imgUrl)
+                            <div class="aspect-[4/3] rounded-lg overflow-hidden bg-slate-100">
+                                <img src="{{ $imgUrl }}" alt="Ivory Strip" loading="lazy" class="w-full h-full object-cover">
+                            </div>
+                        @endforeach
+                    </div>
+                    <p class="text-center font-display font-extrabold text-[10px] tracking-[0.2em] text-slate-900 mt-2.5">SNAPTIC &bull; IVORY</p>
                 </div>
-                <span class="font-mono text-[10px] text-[#A89286]">JPG / PNG Crisp</span>
+                <span class="font-mono text-[11px] font-medium text-slate-500 mt-4">01 / Classic Ivory 3-Pose</span>
             </div>
 
-            <div class="luxury-card rounded-3xl p-5 flex flex-col justify-between">
-                <span class="font-mono text-[10px] text-[#94A3B8] uppercase tracking-widest">02 / MOTION</span>
-                <div class="my-4">
-                    <h3 class="font-serif text-lg font-bold text-[#FFFFFF]">Live Clip &amp; GIF</h3>
-                    <p class="text-xs text-[#A1A1AA] mt-1">Rekaman gerak tiap slot foto yang berputar mulus untuk Instagram Story.</p>
+            <!-- Strip 2 (Center Highlight) -->
+            <div class="flex flex-col items-center">
+                <div class="w-56 p-3.5 rounded-2xl bg-slate-900 border border-slate-800 shadow-[0_24px_48px_-12px_rgba(15,23,42,0.28)] hover:scale-[1.02] transition-transform duration-300">
+                    <div class="space-y-2">
+                        @foreach($samplePortraits as $imgUrl)
+                            <div class="aspect-[16/10] rounded-lg overflow-hidden bg-slate-800">
+                                <img src="{{ $imgUrl }}" alt="Noir Strip" loading="lazy" class="w-full h-full object-cover">
+                            </div>
+                        @endforeach
+                    </div>
+                    <p class="text-center font-display font-extrabold text-[10px] tracking-[0.22em] text-indigo-300 mt-3">SNAPTIC &bull; NOIR EDITION</p>
                 </div>
-                <span class="font-mono text-[10px] text-[#A89286]">WebM &amp; Auto-Loop</span>
+                <span class="font-mono text-[11px] font-semibold text-indigo-600 mt-4">02 / Signature Noir 4-Pose</span>
             </div>
 
-            <div class="luxury-card rounded-3xl p-5 flex flex-col justify-between">
-                <span class="font-mono text-[10px] text-[#94A3B8] uppercase tracking-widest">03 / MOBILE</span>
-                <div class="my-4">
-                    <h3 class="font-serif text-lg font-bold text-[#FFFFFF]">Direct Scan QR</h3>
-                    <p class="text-xs text-[#A1A1AA] mt-1">Tanpa aplikasi tambahan—scan kode QR dan simpan langsung ke galeri HP.</p>
+            <!-- Strip 3 -->
+            <div class="flex flex-col items-center">
+                <div class="w-52 p-3 rounded-2xl bg-indigo-50/90 border border-indigo-200 shadow-[0_18px_36px_-10px_rgba(79,70,229,0.14)] rotate-2 hover:rotate-0 transition-transform duration-300">
+                    <div class="space-y-2">
+                        @foreach(array_slice($samplePortraits, 1, 3) as $imgUrl)
+                            <div class="aspect-[4/3] rounded-lg overflow-hidden bg-indigo-100">
+                                <img src="{{ $imgUrl }}" alt="Periwinkle Strip" loading="lazy" class="w-full h-full object-cover">
+                            </div>
+                        @endforeach
+                    </div>
+                    <p class="text-center font-display font-extrabold text-[10px] tracking-[0.2em] text-indigo-950 mt-2.5">SNAPTIC &bull; PASTEL</p>
                 </div>
-                <span class="font-mono text-[10px] text-[#A89286]">Zero Compression</span>
+                <span class="font-mono text-[11px] font-medium text-slate-500 mt-4">03 / Pastel Studio 3-Pose</span>
             </div>
         </div>
     </div>
