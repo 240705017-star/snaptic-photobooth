@@ -37,10 +37,10 @@
                  class="frame-card luxury-card rounded-3xl p-6 flex flex-col items-center justify-between transition duration-300 hover:-translate-y-1 hover:border-[#E5C185]/60">
 
                 <!-- Area Preview Visual Desain Frame -->
-                <div class="w-full py-6 px-4 rounded-2xl bg-[#0B0103]/70 border border-[#E5C185]/15 flex items-center justify-center min-h-[290px]">
+                <div class="w-full py-6 px-4 rounded-2xl bg-[#0B0103]/70 border border-[#E5C185]/15 flex items-center justify-center h-[300px]">
                     @if($frame->overlay_image)
-                        <div class="relative w-44 rounded-lg overflow-hidden shadow-[0_20px_45px_rgba(0,0,0,0.95)] border border-[#E5C185]/35"
-                             style="aspect-ratio: {{ $frame->canvas_width }} / {{ $frame->canvas_height }}; background-color: {{ $frame->bg_color }};">
+                        <div class="relative rounded-lg overflow-hidden shadow-[0_20px_45px_rgba(0,0,0,0.95)] border border-[#E5C185]/35"
+                             style="height: 255px; width: auto; aspect-ratio: {{ $frame->canvas_width }} / {{ $frame->canvas_height }}; background-color: {{ $frame->bg_color }};">
                             @foreach($frame->slots as $slot)
                                 @php
                                     $leftPct   = ($slot->x / $frame->canvas_width) * 100;
@@ -55,7 +55,7 @@
 
                             <img src="{{ asset('storage/' . $frame->overlay_image) }}?v={{ time() }}"
                                  alt="{{ $frame->name }}"
-                                 class="relative w-full h-[270px] object-contain mx-auto z-10">
+                                 class="relative w-full h-full object-fill z-10">
                         </div>
                     @else
                         <div class="p-3 rounded-xl shadow-[0_18px_38px_rgba(0,0,0,0.85)]"
