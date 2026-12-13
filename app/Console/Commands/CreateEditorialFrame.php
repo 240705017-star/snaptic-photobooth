@@ -19,7 +19,13 @@ class CreateEditorialFrame extends Command
         $this->buildCinemaTicket();
         $this->buildCapturedWithLove();
         $this->buildOliveSparkle();
-        $this->buildPinkHeartsBunny();
+                $this->buildPinkHeartsBunny();
+        $this->buildSuperDenimY2K();
+        $this->buildBarbieHgnDenim();
+        $this->buildGinghamBearTeacher();
+        $this->buildRetroWindowCollage();
+        $this->buildKkStudioNavyLace();
+        $this->buildBestFriendsPinkGingham();
 
         $this->info('Semua 7 frame Snaptic berhasil di-generate dengan ornamen lengkap!');
     }
@@ -788,4 +794,591 @@ class CreateEditorialFrame extends Command
         $frame->slots()->delete();
         $frame->slots()->createMany($slotsData);
     }
-}
+
+    private function buildSuperDenimY2K(): void
+    {
+        $width = 600;
+        $height = 1650;
+        $img = $this->createTransparentCanvas($width, $height);
+
+        $denimBase = imagecolorallocate($img, 54, 86, 128);
+        $denimLight = imagecolorallocate($img, 86, 122, 168);
+        $denimDark = imagecolorallocate($img, 36, 62, 98);
+        $pinkFrame = imagecolorallocate($img, 253, 224, 228);
+        $dotMaroon = imagecolorallocate($img, 128, 22, 64);
+        $hotPink = imagecolorallocate($img, 232, 74, 148);
+        $deepMagenta = imagecolorallocate($img, 138, 18, 74);
+        $white = imagecolorallocate($img, 255, 255, 255);
+        $black = imagecolorallocate($img, 22, 22, 28);
+        $transparent = imagecolorallocatealpha($img, 0, 0, 0, 127);
+
+        imagefilledrectangle($img, 0, 0, $width, $height, $denimBase);
+        for ($y = 0; $y < $height; $y += 3) {
+            for ($x = ($y % 6); $x < $width; $x += 6) {
+                imagesetpixel($img, $x, $y, $denimLight);
+                if ($x + 2 < $width) imagesetpixel($img, $x + 2, $y + 1, $denimDark);
+            }
+        }
+        imagesetthickness($img, 4);
+        imagerectangle($img, 2, 2, $width - 3, $height - 3, $black);
+
+        $slotsData = [];
+        $frameX = 56;
+        $frameW = $width - 112;
+        $frameH = 310;
+        $gapY = 26;
+        $startY = 175;
+        $pad = 24;
+
+        for ($i = 0; $i < 4; $i++) {
+            $fy = $startY + ($i * ($frameH + $gapY));
+            imagefilledrectangle($img, $frameX, $fy, $frameX + $frameW, $fy + $frameH, $pinkFrame);
+            for ($dx = $frameX + 12; $dx <= $frameX + $frameW - 12; $dx += 24) {
+                imagefilledellipse($img, $dx, $fy + 12, 10, 10, $dotMaroon);
+                imagefilledellipse($img, $dx, $fy + $frameH - 12, 10, 10, $dotMaroon);
+            }
+            for ($dy = $fy + 32; $dy <= $fy + $frameH - 32; $dy += 24) {
+                imagefilledellipse($img, $frameX + 12, $dy, 10, 10, $dotMaroon);
+                imagefilledellipse($img, $frameX + $frameW - 12, $dy, 10, 10, $dotMaroon);
+            }
+
+            $sx = $frameX + $pad;
+            $sy = $fy + $pad;
+            $sw = $frameW - ($pad * 2);
+            $sh = $frameH - ($pad * 2);
+
+            imagealphablending($img, false);
+            imagefilledrectangle($img, $sx, $sy, $sx + $sw, $sy + $sh, $transparent);
+            imagealphablending($img, true);
+
+            $slotsData[] = ['slot_number' => $i + 1, 'x' => $sx, 'y' => $sy, 'width' => $sw, 'height' => $sh];
+        }
+
+        imagefilledellipse($img, 185, 95, 290, 115, $hotPink);
+        imagefilledellipse($img, 185, 95, 270, 96, $deepMagenta);
+        $this->drawBoldString($img, 128, 84, 'SUPER', $white, 3);
+
+        $this->drawFiveStar($img, 515, 495, 85, $hotPink);
+        $this->drawFiveStar($img, 515, 495, 55, $pinkFrame);
+        $this->drawFiveStar($img, 515, 495, 28, $hotPink);
+
+        imagefilledrectangle($img, 36, 725, 116, 875, $hotPink);
+        imagerectangle($img, 36, 725, 116, 875, $black);
+        imagefilledrectangle($img, 48, 742, 104, 792, $black);
+        $this->drawBoldString($img, 63, 760, 'Hi!', $white, 1);
+
+        imagefilledellipse($img, 385, 1165, 68, 38, $hotPink);
+        imagefilledellipse($img, 455, 1165, 68, 38, $hotPink);
+        imagefilledellipse($img, 385, 1165, 50, 24, $black);
+        imagefilledellipse($img, 455, 1165, 50, 24, $black);
+        imagefilledrectangle($img, 412, 1158, 428, 1164, $hotPink);
+
+        $this->drawBoldString($img, 205, 1595, 'JEMARI.NUVUL', $white, 1);
+
+        $this->saveFrameAsset($img, 'frames/super-denim-y2k.png', [
+            'name'          => 'Super Denim Y2K',
+            'layout_type'   => 'Single Strip 4',
+            'slot_count'    => 4,
+            'bg_color'      => '#365680',
+            'text_color'    => '#FFFFFF',
+            'canvas_width'  => $width,
+            'canvas_height' => $height,
+        ], $slotsData);
+    }
+
+    private function buildBarbieHgnDenim(): void
+    {
+        $width = 1200;
+        $height = 1750;
+        $img = $this->createTransparentCanvas($width, $height);
+
+        $denimBase = imagecolorallocate($img, 62, 104, 156);
+        $denimLight = imagecolorallocate($img, 102, 146, 198);
+        $denimDark = imagecolorallocate($img, 42, 76, 120);
+        $magentaFrame = imagecolorallocate($img, 178, 32, 86);
+        $softPinkFrame = imagecolorallocate($img, 253, 214, 224);
+        $hotPink = imagecolorallocate($img, 236, 68, 146);
+        $white = imagecolorallocate($img, 255, 255, 255);
+        $black = imagecolorallocate($img, 24, 24, 30);
+        $silver = imagecolorallocate($img, 210, 214, 224);
+        $transparent = imagecolorallocatealpha($img, 0, 0, 0, 127);
+
+        imagefilledrectangle($img, 0, 0, $width, $height, $denimBase);
+        for ($y = 0; $y < $height; $y += 4) {
+            for ($x = ($y % 8); $x < $width; $x += 8) {
+                imagesetpixel($img, $x, $y, $denimLight);
+                if ($x + 3 < $width) imagesetpixel($img, $x + 3, $y + 1, $denimDark);
+            }
+        }
+        imagesetthickness($img, 5);
+        imagerectangle($img, 2, 2, $width - 3, $height - 3, $black);
+
+        $slotsData = [];
+        $slotNum = 1;
+        $colXs = [48, 622];
+        $frameW = 530;
+        $frameH = 365;
+        $gapY = 34;
+        $startY = 105;
+        $pad = 24;
+
+        for ($col = 0; $col < 2; $col++) {
+            for ($row = 0; $row < 4; $row++) {
+                $fx = $colXs[$col];
+                $fy = $startY + ($row * ($frameH + $gapY));
+                $isMagenta = (($col + $row) % 2 === 0);
+                $bgCol = $isMagenta ? $magentaFrame : $softPinkFrame;
+                $dotCol = $isMagenta ? $white : $magentaFrame;
+
+                imagefilledrectangle($img, $fx, $fy, $fx + $frameW, $fy + $frameH, $bgCol);
+                for ($dx = $fx + 14; $dx <= $fx + $frameW - 14; $dx += 26) {
+                    imagefilledellipse($img, $dx, $fy + 12, 10, 10, $dotCol);
+                    imagefilledellipse($img, $dx, $fy + $frameH - 12, 10, 10, $dotCol);
+                }
+                for ($dy = $fy + 34; $dy <= $fy + $frameH - 34; $dy += 26) {
+                    imagefilledellipse($img, $fx + 12, $dy, 10, 10, $dotCol);
+                    imagefilledellipse($img, $fx + $frameW - 12, $dy, 10, 10, $dotCol);
+                }
+
+                $sx = $fx + $pad;
+                $sy = $fy + $pad;
+                $sw = $frameW - ($pad * 2);
+                $sh = $frameH - ($pad * 2);
+
+                imagealphablending($img, false);
+                imagefilledrectangle($img, $sx, $sy, $sx + $sw, $sy + $sh, $transparent);
+                imagealphablending($img, true);
+
+                $slotsData[] = ['slot_number' => $slotNum++, 'x' => $sx, 'y' => $sy, 'width' => $sw, 'height' => $sh];
+            }
+        }
+
+        imagefilledellipse($img, 600, 72, 110, 110, $hotPink);
+        imagefilledellipse($img, 600, 72, 46, 46, $white);
+        $this->drawBoldString($img, 595, 64, '8', $black, 2);
+
+        foreach ([240, 820] as $bx) {
+            imagefilledellipse($img, $bx + 60, 82, 250, 72, $white);
+            imagefilledellipse($img, $bx + 60, 82, 236, 58, $hotPink);
+            $this->drawBoldString($img, $bx + 22, 73, 'Barbie', $white, 2);
+        }
+
+        $this->drawFiveStar($img, 600, 470, 115, $hotPink);
+        $this->drawFiveStar($img, 600, 470, 75, $softPinkFrame);
+        $this->drawFiveStar($img, 600, 470, 38, $hotPink);
+
+        $this->drawFiveStar($img, 600, 1665, 110, $hotPink);
+        $this->drawFiveStar($img, 600, 1665, 68, $softPinkFrame);
+
+        foreach ([[320, 865], [640, 915]] as [$hx, $hy]) {
+            imagefilledrectangle($img, $hx, $hy, $hx + 225, $hy + 52, $white);
+            imagefilledrectangle($img, $hx + 4, $hy + 4, $hx + 221, $hy + 48, $hotPink);
+            $this->drawBoldString($img, $hx + 48, $hy + 18, 'HGN 2026', $white, 2);
+        }
+
+        imagefilledellipse($img, 490, 1320, 145, 110, $white);
+        imagefilledellipse($img, 490, 1320, 133, 98, $hotPink);
+        $this->drawBoldString($img, 454, 1304, 'Barbie', $white, 1);
+        $this->drawBoldString($img, 466, 1324, 'Girl', $white, 1);
+        imagefilledellipse($img, 650, 1275, 92, 92, $silver);
+
+        $this->saveFrameAsset($img, 'frames/barbie-hgn-2026-denim.png', [
+            'name'          => 'Barbie HGN 2026 Denim',
+            'layout_type'   => 'Twin Strip 8',
+            'slot_count'    => 8,
+            'bg_color'      => '#3E689C',
+            'text_color'    => '#FFFFFF',
+            'canvas_width'  => $width,
+            'canvas_height' => $height,
+        ], $slotsData);
+    }
+
+    private function buildGinghamBearTeacher(): void
+    {
+        $width = 1200;
+        $height = 1750;
+        $img = $this->createTransparentCanvas($width, $height);
+
+        $cream = imagecolorallocate($img, 246, 238, 224);
+        $tan = imagecolorallocate($img, 178, 144, 112);
+        $brownDark = imagecolorallocate($img, 86, 52, 34);
+        $maroon = imagecolorallocate($img, 124, 34, 42);
+        $skyBlue = imagecolorallocate($img, 178, 224, 240);
+        $limeGreen = imagecolorallocate($img, 198, 232, 94);
+        $white = imagecolorallocate($img, 255, 255, 255);
+        $black = imagecolorallocate($img, 28, 24, 20);
+        $transparent = imagecolorallocatealpha($img, 0, 0, 0, 127);
+
+        $cell = 50;
+        for ($y = 0; $y < $height; $y += $cell) {
+            for ($x = 0; $x < $width; $x += $cell) {
+                $rEven = (($y / $cell) % 2 === 0);
+                $cEven = (($x / $cell) % 2 === 0);
+                $col = ($rEven && $cEven) ? $cream : (($rEven || $cEven) ? $tan : $brownDark);
+                imagefilledrectangle($img, $x, $y, $x + $cell, $y + $cell, $col);
+            }
+        }
+        imagesetthickness($img, 5);
+        imagerectangle($img, 2, 2, $width - 3, $height - 3, $black);
+
+        $slotsData = [];
+        $slotNum = 1;
+        $colXs = [48, 622];
+        $sw = 526;
+        $sh = 365;
+        $gapY = 34;
+        $startY = 44;
+
+        for ($col = 0; $col < 2; $col++) {
+            for ($row = 0; $row < 4; $row++) {
+                $sx = $colXs[$col];
+                $sy = $startY + ($row * ($sh + $gapY));
+
+                imagealphablending($img, false);
+                imagefilledrectangle($img, $sx, $sy, $sx + $sw, $sy + $sh, $transparent);
+                imagealphablending($img, true);
+
+                $slotsData[] = ['slot_number' => $slotNum++, 'x' => $sx, 'y' => $sy, 'width' => $sw, 'height' => $sh];
+            }
+        }
+
+        foreach ([[72, 395], [1120, 1245]] as [$bx, $by]) {
+            imagefilledellipse($img, $bx - 24, $by - 28, 26, 26, $brownDark);
+            imagefilledellipse($img, $bx + 24, $by - 28, 26, 26, $brownDark);
+            imagefilledellipse($img, $bx, $by, 68, 62, $brownDark);
+            imagefilledellipse($img, $bx, $by + 4, 46, 42, $cream);
+            imagefilledellipse($img, $bx - 10, $by, 7, 7, $black);
+            imagefilledellipse($img, $bx + 10, $by, 7, 7, $black);
+            imagefilledrectangle($img, $bx - 24, $by + 30, $bx + 24, $by + 78, $black);
+        }
+
+        imagefilledrectangle($img, 36, 785, 325, 835, $white);
+        $this->drawBoldString($img, 52, 802, 'do it for the plot', $maroon, 2);
+
+        imagefilledrectangle($img, 815, 405, 1165, 445, $maroon);
+        $this->drawBoldString($img, 832, 417, "Let's gossip about the others", $white, 1);
+
+        $tagsLeft = [
+            [42, 1525, $skyBlue, $black, 'happy.'],
+            [115, 1565, $limeGreen, $black, 'teacher.'],
+            [168, 1615, $brownDark, $white, 'day.'],
+            [260, 1630, $cream, $brownDark, '2026!'],
+        ];
+        foreach ($tagsLeft as [$tx, $ty, $bg, $fg, $txt]) {
+            imagefilledrectangle($img, $tx, $ty, $tx + 145, $ty + 48, $bg);
+            imagerectangle($img, $tx, $ty, $tx + 145, $ty + 48, $brownDark);
+            $this->drawBoldString($img, $tx + 18, $ty + 16, $txt, $fg, 2);
+        }
+
+        $tagsRight = [
+            [615, 1525, $skyBlue, $black, 'photo.'],
+            [695, 1565, $limeGreen, $black, 'booth.'],
+            [745, 1615, $brownDark, $white, 'HGN.'],
+            [845, 1630, $cream, $brownDark, '2026?'],
+        ];
+        foreach ($tagsRight as [$tx, $ty, $bg, $fg, $txt]) {
+            imagefilledrectangle($img, $tx, $ty, $tx + 145, $ty + 48, $bg);
+            imagerectangle($img, $tx, $ty, $tx + 145, $ty + 48, $brownDark);
+            $this->drawBoldString($img, $tx + 18, $ty + 16, $txt, $fg, 2);
+        }
+
+        $this->drawFiveStar($img, 515, 1575, 65, $skyBlue);
+        $this->drawFiveStar($img, 1110, 1575, 65, $maroon);
+
+        $this->saveFrameAsset($img, 'frames/gingham-bear-teacher-2026.png', [
+            'name'          => 'Gingham Bear Teacher Day 2026',
+            'layout_type'   => 'Twin Strip 8',
+            'slot_count'    => 8,
+            'bg_color'      => '#B29070',
+            'text_color'    => '#563422',
+            'canvas_width'  => $width,
+            'canvas_height' => $height,
+        ], $slotsData);
+    }
+
+    private function buildRetroWindowCollage(): void
+    {
+        $width = 1200;
+        $height = 1650;
+        $img = $this->createTransparentCanvas($width, $height);
+
+        $brownWall = imagecolorallocate($img, 84, 46, 22);
+        $goldDiamond = imagecolorallocate($img, 152, 102, 54);
+        $curtainCream = imagecolorallocate($img, 232, 214, 188);
+        $curtainShadow = imagecolorallocate($img, 196, 174, 144);
+        $vinylBlack = imagecolorallocate($img, 20, 20, 22);
+        $amber = imagecolorallocate($img, 212, 144, 58);
+        $silver = imagecolorallocate($img, 205, 208, 214);
+        $hotPink = imagecolorallocate($img, 236, 62, 146);
+        $white = imagecolorallocate($img, 255, 255, 255);
+        $black = imagecolorallocate($img, 18, 18, 20);
+        $transparent = imagecolorallocatealpha($img, 0, 0, 0, 127);
+
+        imagefilledrectangle($img, 0, 0, $width, $height, $brownWall);
+        for ($y = 25; $y < $height; $y += 45) {
+            for ($x = 25; $x < $width; $x += 45) {
+                imagefilledellipse($img, $x, $y, 12, 12, $goldDiamond);
+            }
+        }
+
+        imagefilledrectangle($img, 25, 25, 750, $height - 25, $curtainCream);
+        for ($cx = 30; $cx <= 740; $cx += 36) {
+            imageline($img, $cx, 25, $cx, $height - 25, $curtainShadow);
+        }
+        imagesetthickness($img, 5);
+        imagerectangle($img, 2, 2, $width - 3, $height - 3, $black);
+
+        $slotsData = [];
+        $sx = 68;
+        $sw = 560;
+        $sh = 335;
+        $gapY = 24;
+        $startY = 145;
+
+        for ($i = 0; $i < 4; $i++) {
+            $sy = $startY + ($i * ($sh + $gapY));
+            imagerectangle($img, $sx - 4, $sy - 4, $sx + $sw + 4, $sy + $sh + 4, $curtainShadow);
+
+            imagealphablending($img, false);
+            imagefilledrectangle($img, $sx, $sy, $sx + $sw, $sy + $sh, $transparent);
+            imagealphablending($img, true);
+
+            $slotsData[] = ['slot_number' => $i + 1, 'x' => $sx, 'y' => $sy, 'width' => $sw, 'height' => $sh];
+        }
+
+        imagefilledellipse($img, 65, 95, 340, 340, $vinylBlack);
+        imagefilledellipse($img, 65, 95, 115, 115, $amber);
+        imagefilledellipse($img, 65, 95, 24, 24, $white);
+
+        $this->drawFiveStar($img, 610, 165, 110, $curtainShadow);
+        imagefilledellipse($img, 1110, 125, 150, 150, $silver);
+
+        imagefilledrectangle($img, 940, 620, 1185, 795, $silver);
+        imagerectangle($img, 940, 620, 1185, 795, $black);
+        imagefilledellipse($img, 1085, 710, 125, 125, $black);
+        imagefilledellipse($img, 1085, 710, 82, 82, $silver);
+        imagefilledellipse($img, 1085, 710, 52, 52, $black);
+        imagesetthickness($img, 5);
+        imageline($img, 995, 655, 1025, 675, $hotPink);
+        imageline($img, 1005, 765, 1035, 745, $hotPink);
+
+        imagefilledrectangle($img, 935, 1260, 1185, 1465, $amber);
+        imagerectangle($img, 935, 1260, 1185, 1465, $white);
+        imagefilledrectangle($img, 975, 1305, 1145, 1385, $brownWall);
+        imagefilledellipse($img, 1020, 1345, 42, 42, $white);
+        imagefilledellipse($img, 1100, 1345, 42, 42, $white);
+
+        imagefilledrectangle($img, 455, 1515, 765, 1595, $silver);
+        imagerectangle($img, 455, 1515, 765, 1595, $black);
+        $this->drawBoldString($img, 575, 1546, 'Start', $black, 2);
+
+        $this->saveFrameAsset($img, 'frames/retro-window-collage.png', [
+            'name'          => 'Retro Window Collage',
+            'layout_type'   => 'Collage Strip 4',
+            'slot_count'    => 4,
+            'bg_color'      => '#542E16',
+            'text_color'    => '#FFFFFF',
+            'canvas_width'  => $width,
+            'canvas_height' => $height,
+        ], $slotsData);
+    }
+
+    private function buildKkStudioNavyLace(): void
+    {
+        $width = 1200;
+        $height = 1750;
+        $img = $this->createTransparentCanvas($width, $height);
+
+        $navyBase = imagecolorallocate($img, 18, 34, 58);
+        $navyLight = imagecolorallocate($img, 36, 58, 92);
+        $creamCard = imagecolorallocate($img, 245, 236, 206);
+        $laceWhite = imagecolorallocate($img, 238, 242, 248);
+        $darkStar = imagecolorallocate($img, 32, 28, 24);
+        $black = imagecolorallocate($img, 14, 18, 26);
+        $transparent = imagecolorallocatealpha($img, 0, 0, 0, 127);
+
+        imagefilledrectangle($img, 0, 0, $width, $height, $navyBase);
+        for ($y = 0; $y < $height; $y += 4) {
+            for ($x = ($y % 8); $x < $width; $x += 8) {
+                imagesetpixel($img, $x, $y, $navyLight);
+            }
+        }
+        imagesetthickness($img, 5);
+        imagerectangle($img, 2, 2, $width - 3, $height - 3, $black);
+
+        foreach ([210, 810] as $lx) {
+            imagefilledrectangle($img, $lx - 42, 0, $lx + 42, $height, $laceWhite);
+            for ($ly = 16; $ly < $height; $ly += 34) {
+                imagefilledellipse($img, $lx - 46, $ly, 18, 18, $laceWhite);
+                imagefilledellipse($img, $lx + 46, $ly, 18, 18, $laceWhite);
+                imagefilledellipse($img, $lx, $ly, 12, 12, $navyBase);
+            }
+        }
+        for ($dy = 95; $dy < $height; $dy += 65) {
+            foreach ([360, 445, 535, 960, 1045, 1135] as $px) {
+                imagefilledellipse($img, $px, $dy, 12, 12, $creamCard);
+            }
+        }
+
+        $this->drawBoldString($img, 385, 42, 'Kk studio', $laceWhite, 2);
+        $this->drawBoldString($img, 985, 42, 'Kk studio', $laceWhite, 2);
+
+        $slotsData = [];
+        $slotNum = 1;
+        $colXs = [54, 654];
+        $frameW = 492;
+        $frameH = 355;
+        $gapY = 38;
+        $startY = 92;
+        $pad = 26;
+
+        for ($col = 0; $col < 2; $col++) {
+            for ($row = 0; $row < 4; $row++) {
+                $fx = $colXs[$col];
+                $fy = $startY + ($row * ($frameH + $gapY));
+
+                imagefilledrectangle($img, $fx, $fy, $fx + $frameW, $fy + $frameH, $creamCard);
+                for ($dx = $fx + 16; $dx <= $fx + $frameW - 16; $dx += 34) {
+                    $this->drawSparkle($img, $dx, $fy + 13, 8, $darkStar);
+                    $this->drawSparkle($img, $dx, $fy + $frameH - 13, 8, $darkStar);
+                }
+                for ($dy = $fy + 38; $dy <= $fy + $frameH - 38; $dy += 34) {
+                    $this->drawSparkle($img, $fx + 13, $dy, 8, $darkStar);
+                    $this->drawSparkle($img, $fx + $frameW - 13, $dy, 8, $darkStar);
+                }
+
+                $sx = $fx + $pad;
+                $sy = $fy + $pad;
+                $sw = $frameW - ($pad * 2);
+                $sh = $frameH - ($pad * 2);
+
+                imagealphablending($img, false);
+                imagefilledrectangle($img, $sx, $sy, $sx + $sw, $sy + $sh, $transparent);
+                imagealphablending($img, true);
+
+                $slotsData[] = ['slot_number' => $slotNum++, 'x' => $sx, 'y' => $sy, 'width' => $sw, 'height' => $sh];
+            }
+        }
+
+        $this->saveFrameAsset($img, 'frames/kk-studio-navy-lace.png', [
+            'name'          => 'Kk Studio Navy Lace',
+            'layout_type'   => 'Twin Strip 8',
+            'slot_count'    => 8,
+            'bg_color'      => '#12223A',
+            'text_color'    => '#F5ECCE',
+            'canvas_width'  => $width,
+            'canvas_height' => $height,
+        ], $slotsData);
+    }
+
+    private function buildBestFriendsPinkGingham(): void
+    {
+        $width = 1200;
+        $height = 1750;
+        $img = $this->createTransparentCanvas($width, $height);
+
+        $white = imagecolorallocate($img, 255, 255, 255);
+        $pinkLight = imagecolorallocate($img, 252, 224, 232);
+        $pinkMid = imagecolorallocate($img, 246, 196, 212);
+        $hotPink = imagecolorallocate($img, 238, 86, 148);
+        $crimson = imagecolorallocate($img, 186, 36, 86);
+        $polaroid = imagecolorallocate($img, 248, 246, 246);
+        $black = imagecolorallocate($img, 24, 24, 28);
+        $transparent = imagecolorallocatealpha($img, 0, 0, 0, 127);
+
+        $cell = 50;
+        for ($y = 0; $y < $height; $y += $cell) {
+            for ($x = 0; $x < $width; $x += $cell) {
+                $rEven = (($y / $cell) % 2 === 0);
+                $cEven = (($x / $cell) % 2 === 0);
+                $col = ($rEven && $cEven) ? $white : (($rEven || $cEven) ? $pinkLight : $pinkMid);
+                imagefilledrectangle($img, $x, $y, $x + $cell, $y + $cell, $col);
+            }
+        }
+        imagesetthickness($img, 5);
+        imagerectangle($img, 2, 2, $width - 3, $height - 3, $black);
+        imageline($img, 600, 0, 600, $height, $white);
+
+        $slotsData = [];
+        $slotNum = 1;
+
+        for ($col = 0; $col < 2; $col++) {
+            $offsetX = $col * 600;
+
+            imagefilledellipse($img, $offsetX + 300, 115, 310, 76, $white);
+            imagefilledellipse($img, $offsetX + 300, 115, 294, 62, $hotPink);
+            $this->drawBoldString($img, $offsetX + 258, 106, 'Best', $white, 3);
+
+            imagefilledellipse($img, $offsetX + 300, 198, 430, 82, $white);
+            imagefilledellipse($img, $offsetX + 300, 198, 412, 66, $hotPink);
+            $this->drawBoldString($img, $offsetX + 225, 189, 'Friends', $white, 3);
+
+            $slotYs = [295, 765, 1225];
+            $sw = 390;
+            $sh = 390;
+            $sx = $offsetX + 105;
+
+            for ($row = 0; $row < 3; $row++) {
+                $sy = $slotYs[$row];
+                imagefilledrectangle($img, $sx - 18, $sy - 18, $sx + $sw + 18, $sy + $sh + 42, $polaroid);
+                imagerectangle($img, $sx - 18, $sy - 18, $sx + $sw + 18, $sy + $sh + 42, $pinkMid);
+
+                imagealphablending($img, false);
+                imagefilledrectangle($img, $sx, $sy, $sx + $sw, $sy + $sh, $transparent);
+                imagealphablending($img, true);
+
+                $slotsData[] = ['slot_number' => $slotNum++, 'x' => $sx, 'y' => $sy, 'width' => $sw, 'height' => $sh];
+            }
+
+            $fx = $offsetX + 125;
+            $fy = 700;
+            for ($a = 0; $a < 360; $a += 30) {
+                $px = (int) ($fx + cos(deg2rad($a)) * 42);
+                $py = (int) ($fy + sin(deg2rad($a)) * 42);
+                imagefilledellipse($img, $px, $py, 26, 26, $crimson);
+                imagefilledellipse($img, $px, $py, 20, 20, $white);
+            }
+            imagefilledellipse($img, $fx, $fy, 58, 58, $pinkLight);
+            imagefilledellipse($img, $fx - 10, $fy - 6, 6, 8, $crimson);
+            imagefilledellipse($img, $fx + 10, $fy - 6, 6, 8, $crimson);
+            imagearc($img, $fx, $fy + 4, 28, 20, 15, 165, $crimson);
+
+            $lx = $offsetX + 495;
+            $ly = 1150;
+            imagefilledpolygon($img, [$lx, $ly, $lx + 42, $ly, $lx + 24, $ly + 52, $lx + 46, $ly + 52, $lx + 8, $ly + 125, $lx + 16, $ly + 68, $lx - 6, $ly + 68], 7, $hotPink);
+
+            imagefilledrectangle($img, $offsetX + 52, 1565, $offsetX + 235, 1618, $white);
+            $this->drawBoldString($img, $offsetX + 76, 1582, 'SMILE', $hotPink, 3);
+            $this->drawBoldString($img, $offsetX + 235, 1685, 'jafran Studio', $black, 1);
+        }
+
+        $this->saveFrameAsset($img, 'frames/best-friends-pink-gingham.png', [
+            'name'          => 'Best Friends Pink Gingham',
+            'layout_type'   => 'Twin Strip 6',
+            'slot_count'    => 6,
+            'bg_color'      => '#FCE0E8',
+            'text_color'    => '#EE5694',
+            'canvas_width'  => $width,
+            'canvas_height' => $height,
+        ], $slotsData);
+    }
+
+    private function drawFiveStar($img, int $cx, int $cy, int $outerR, int $color): void
+    {
+        $innerR = (int) ($outerR * 0.42);
+        $pts = [];
+        for ($i = 0; $i < 10; $i++) {
+            $r = ($i % 2 === 0) ? $outerR : $innerR;
+            $angle = deg2rad(-90 + ($i * 36));
+            $pts[] = (int) ($cx + cos($angle) * $r);
+            $pts[] = (int) ($cy + sin($angle) * $r);
+        }
+        imagefilledpolygon($img, $pts, 10, $color);
+    }
+
+    private function drawSparkle($img, int $cx, int $cy, int $r, int $color): void
+    {
+        $in = max(2, (int) ($r * 0.3));
+        $pts = [$cx, $cy - $r, $cx + $in, $cy - $in, $cx + $r, $cy, $cx + $in, $cy + $in, $cx, $cy + $r, $cx - $in, $cy + $in, $cx - $r, $cy, $cx - $in, $cy - $in];
+        imagefilledpolygon($img, $pts, 8, $color);
+    }}

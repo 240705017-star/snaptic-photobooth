@@ -1,4 +1,4 @@
-﻿@extends('layouts.snapbox')
+@extends('layouts.snapbox')
 
 @section('title', 'Bilik Foto — Snaptic Maison Atelier')
 
@@ -278,8 +278,11 @@
 
     function snapFromVideo() {
         const capCanvas = document.getElementById('capture-canvas');
-        capCanvas.width = video.videoWidth || 800;
-        capCanvas.height = video.videoHeight || 600;
+        const rawW = video.videoWidth || 800;
+        const rawH = video.videoHeight || 600;
+        const scale = Math.min(1, 720 / Math.max(rawW, rawH));
+        capCanvas.width = Math.round(rawW * scale);
+        capCanvas.height = Math.round(rawH * scale);
         const ctx = capCanvas.getContext('2d');
 
         ctx.save();
@@ -293,7 +296,7 @@
         flashOverlay.classList.remove('hidden');
         setTimeout(() => flashOverlay.classList.add('hidden'), 180);
 
-        addPhotoToSlot(capCanvas.toDataURL('image/jpeg', 0.92));
+        addPhotoToSlot(capCanvas.toDataURL('image/jpeg', 0.78));
     }
 
     async function triggerNextCapture() {
@@ -474,7 +477,7 @@
                 ctx.fillText('S N A P T I C', canvas.width / 2, canvas.height - 28);
             }
 
-            const finalDataUrl = canvas.toDataURL('image/png');
+            const finalDataUrl = canvas.toDataURL('image/jpeg', 0.88);
 
             const response = await fetch('{{ route("photobooth.store") }}', {
                 method: 'POST',
