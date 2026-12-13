@@ -49,3 +49,8 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 });
 
 require __DIR__.'/auth.php';
+Route::get('/storage/{path}', function (string $path) {
+    $fullPath = storage_path('app/public/' . ltrim($path, '/'));
+    abort_unless(is_file($fullPath), 404);
+    return response()->file($fullPath);
+})->where('path', '.*');
