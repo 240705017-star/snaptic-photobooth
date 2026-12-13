@@ -1,4 +1,4 @@
-<section id="beranda" class="relative max-w-6xl mx-auto px-6 pt-14 pb-20 lg:pt-20 lg:pb-24">
+<section id="beranda" class="relative max-w-7xl mx-auto px-6 pt-14 pb-20 lg:pt-20 lg:pb-24">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <!-- Left Editorial Copy -->
         <div class="lg:col-span-7 space-y-6">
@@ -105,7 +105,7 @@
 
                     <button type="button" onclick="triggerMiniSnap()" title="Jepret Demo"
                             class="w-9 h-9 rounded-full btn-luxury-primary flex items-center justify-center font-bold text-sm cursor-pointer">
-                        &#128248;
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
                     </button>
                 </div>
             </div>

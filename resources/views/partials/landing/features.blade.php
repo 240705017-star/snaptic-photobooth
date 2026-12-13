@@ -13,7 +13,7 @@
     </div>
 </div>
 
-<section id="fitur" class="max-w-6xl mx-auto px-6 py-20">
+<section id="fitur" class="max-w-7xl mx-auto px-6 py-20">
     <div class="max-w-xl mb-12">
         <span class="font-mono text-[10px] uppercase tracking-[0.26em] text-[#E5C185]">Studio Craftsmanship</span>
         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#FFF9EE] mt-1">Bilik foto digital dengan rasa studio sungguhan.</h2>

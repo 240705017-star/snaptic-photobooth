@@ -1,4 +1,4 @@
-<section id="showcase" class="max-w-6xl mx-auto px-6 py-16 border-t border-[#E5C185]/15">
+<section id="showcase" class="max-w-7xl mx-auto px-6 py-16 border-t border-[#E5C185]/15">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-5 space-y-4">
             <span class="font-mono text-[10px] uppercase tracking-[0.26em] text-[#E5C185]">Multi-Format Output</span>

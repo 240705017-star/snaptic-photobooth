@@ -1,4 +1,4 @@
-<section id="frame-populer" class="max-w-6xl mx-auto px-6 py-16 border-t border-[#E5C185]/15">
+<section id="frame-populer" class="max-w-7xl mx-auto px-6 py-16 border-t border-[#E5C185]/15">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
         <div>
             <span class="font-mono text-[10px] uppercase tracking-[0.26em] text-[#E5C185]">Curated Templates</span>
