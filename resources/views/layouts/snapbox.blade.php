@@ -8,13 +8,13 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
                         serif: ['Playfair Display', 'serif'],
                         mono: ['JetBrains Mono', 'monospace'],
                     }
@@ -125,18 +125,25 @@
             box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
         }
     </style>
+    <style>
+        .snaptic-navbar-shadow {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+    </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-[#800020] selection:text-[#F8F8F6]">
 
     <!-- Clean Ivory & Burgundy Sticky Header -->
         <!-- Floating Editorial Pill Navbar -->
         <!-- Clean 60-30-10 Editorial Navbar (White/Ivory + Charcoal/Navy + Burgundy/Gold) -->
-    <header class="sticky top-0 z-50 bg-[#F8F8F6]/90 backdrop-blur-md">
-        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-4">
-            <!-- Brand / Logo -->
+        <!-- Luxury Floating Clean Navbar (#FFFFFF + #F7E7CE + #800020 + #FFD700 + #36454F) -->
+    <header class="sticky top-0 z-50 pt-3.5 px-4 sm:px-6 pointer-events-none">
+        <div class="max-w-7xl mx-auto h-16 px-4 sm:px-6 rounded-full bg-[#FFFFFF]/95 backdrop-blur-md border border-[#F7E7CE] snaptic-navbar-shadow flex items-center justify-between gap-4 pointer-events-auto">
+            <!-- Kiri: Brand / Logo (Playfair Display + Aksen Gold #FFD700) -->
             <a href="{{ url('/') }}" class="inline-flex items-center gap-3 group shrink-0">
-                <span class="w-9 h-9 rounded-xl bg-[#800020] text-[#FFFFFF] flex items-center justify-center ring-1 ring-[#A37E2C]/40 group-hover:bg-[#59000A] transition-colors">
-                    <x-snaptic-icon name="aperture" class="w-4 h-4 text-[#FFF8F0]" />
+                <span class="w-9 h-9 rounded-full bg-[#800020] flex items-center justify-center ring-1 ring-[#FFD700]/60 group-hover:bg-[#59000A] transition-colors duration-300">
+                    <x-snaptic-icon name="aperture" class="w-4 h-4 text-[#FFD700]" />
                 </span>
                 <span class="flex items-baseline gap-2">
                     <span class="font-serif italic text-2xl font-medium tracking-tight text-[#000062]">Snaptic</span>
@@ -144,48 +151,40 @@
                 </span>
             </a>
 
-            <!-- Center Charcoal Navigation -->
-            <nav class="hidden md:flex items-center gap-1.5 text-[13px] font-medium">
+            <!-- Tengah: Menu Utama Aplikasi (Font Inter, Ikon Minimalis #36454F, Tanpa Garis Bawah) -->
+            <nav class="hidden md:flex items-center gap-1.5 text-[14px] font-medium">
                 <a href="{{ url('/') }}"
-                   class="px-4 py-2 rounded-full inline-flex items-center gap-2 transition-colors {{ request()->is('/') ? 'bg-[#FFF8F0] text-[#800020] font-semibold ring-1 ring-[#A37E2C]/35' : 'text-[#36454F] hover:text-[#000062] hover:bg-[#FFF8F0]' }}">
-                    @if(request()->is('/'))
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#800020]"></span>
-                    @endif
+                   class="px-4 py-2 rounded-full inline-flex items-center gap-2 transition-all duration-300 {{ request()->is('/') ? 'bg-[#F7E7CE]/75 text-[#800020] font-semibold' : 'text-[#36454F] hover:text-[#000062] hover:bg-[#F7E7CE]/40' }}">
+                    <x-snaptic-icon name="home" class="w-4 h-4 {{ request()->is('/') ? 'text-[#800020]' : 'text-[#36454F]' }}" />
                     <span>Beranda</span>
                 </a>
 
                 <a href="{{ auth()->check() ? route('frames.index') : url('/#katalog') }}"
-                   class="px-4 py-2 rounded-full inline-flex items-center gap-2 transition-colors {{ request()->routeIs('frames.*') ? 'bg-[#FFF8F0] text-[#800020] font-semibold ring-1 ring-[#A37E2C]/35' : 'text-[#36454F] hover:text-[#000062] hover:bg-[#FFF8F0]' }}">
-                    @if(request()->routeIs('frames.*'))
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#800020]"></span>
-                    @endif
+                   class="px-4 py-2 rounded-full inline-flex items-center gap-2 transition-all duration-300 {{ request()->routeIs('frames.*') ? 'bg-[#F7E7CE]/75 text-[#800020] font-semibold' : 'text-[#36454F] hover:text-[#000062] hover:bg-[#F7E7CE]/40' }}">
+                    <x-snaptic-icon name="frames" class="w-4 h-4 {{ request()->routeIs('frames.*') ? 'text-[#800020]' : 'text-[#36454F]' }}" />
                     <span>Katalog Frame</span>
                 </a>
 
                 <a href="{{ auth()->check() ? route('photobooth.booth') : route('login') }}"
-                   class="px-4 py-2 rounded-full inline-flex items-center gap-2 transition-colors {{ request()->routeIs('photobooth.*') ? 'bg-[#FFF8F0] text-[#800020] font-semibold ring-1 ring-[#A37E2C]/35' : 'text-[#36454F] hover:text-[#000062] hover:bg-[#FFF8F0]' }}">
-                    @if(request()->routeIs('photobooth.*'))
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#800020]"></span>
-                    @endif
+                   class="px-4 py-2 rounded-full inline-flex items-center gap-2 transition-all duration-300 {{ request()->routeIs('photobooth.*') ? 'bg-[#F7E7CE]/75 text-[#800020] font-semibold' : 'text-[#36454F] hover:text-[#000062] hover:bg-[#F7E7CE]/40' }}">
+                    <x-snaptic-icon name="camera" class="w-4 h-4 {{ request()->routeIs('photobooth.*') ? 'text-[#800020]' : 'text-[#36454F]' }}" />
                     <span>Bilik Foto</span>
                 </a>
 
                 @auth
                     <a href="{{ route('gallery.index') }}"
-                       class="px-4 py-2 rounded-full inline-flex items-center gap-2 transition-colors {{ request()->routeIs('gallery.*') ? 'bg-[#FFF8F0] text-[#800020] font-semibold ring-1 ring-[#A37E2C]/35' : 'text-[#36454F] hover:text-[#000062] hover:bg-[#FFF8F0]' }}">
-                        @if(request()->routeIs('gallery.*'))
-                            <span class="w-1.5 h-1.5 rounded-full bg-[#800020]"></span>
-                        @endif
+                       class="px-4 py-2 rounded-full inline-flex items-center gap-2 transition-all duration-300 {{ request()->routeIs('gallery.*') ? 'bg-[#F7E7CE]/75 text-[#800020] font-semibold' : 'text-[#36454F] hover:text-[#000062] hover:bg-[#F7E7CE]/40' }}">
+                        <x-snaptic-icon name="gallery" class="w-4 h-4 {{ request()->routeIs('gallery.*') ? 'text-[#800020]' : 'text-[#36454F]' }}" />
                         <span>Galeri Saya</span>
                     </a>
                 @endauth
             </nav>
 
-            <!-- Right Burgundy CTA & Account Pill -->
+            <!-- Kanan: Tombol CTA Utama Burgundy (#800020) & Profil Pengguna -->
             <div class="flex items-center gap-2.5 shrink-0">
                 <a href="{{ auth()->check() ? route('photobooth.booth') : route('login') }}"
-                   class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#800020] text-[#FFFFFF] text-xs font-medium hover:bg-[#59000A] snaptic-cta-shadow">
-                    <x-snaptic-icon name="plus" class="w-3.5 h-3.5" />
+                   class="inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full bg-[#800020] text-[#FFFFFF] text-[13px] font-medium hover:bg-[#59000A] snaptic-cta-shadow">
+                    <x-snaptic-icon name="plus" class="w-3.5 h-3.5 text-[#FFD700]" />
                     <span>Mulai Foto</span>
                 </a>
 
@@ -197,24 +196,24 @@
                             ->take(2)
                             ->implode('');
                     @endphp
-                    <div class="inline-flex items-center gap-1 p-1 pr-3 rounded-full bg-[#FFF8F0] border border-[#F7E7CE] snaptic-card-shadow">
-                        <span class="w-7 h-7 rounded-full bg-[#000062] text-[#FFFFFF] font-mono text-[10px] font-semibold flex items-center justify-center">
+                    <div class="inline-flex items-center gap-1.5 p-1 pr-3 rounded-full bg-[#F7E7CE]/65 border border-[#F7E7CE]">
+                        <span class="w-7 h-7 rounded-full bg-[#000062] text-[#FFFFFF] font-mono text-[10px] font-semibold flex items-center justify-center ring-1 ring-[#FFD700]/50">
                             {{ $initials ?: 'U' }}
                         </span>
-                        <span class="text-xs font-medium text-[#36454F] max-w-[90px] truncate px-1 hidden sm:inline">
+                        <span class="text-xs font-medium text-[#36454F] max-w-[90px] truncate hidden sm:inline">
                             {{ auth()->user()->name }}
                         </span>
                         <form method="POST" action="{{ route('logout') }}" class="inline">
                             @csrf
                             <button type="submit" title="Keluar"
-                                    class="ml-1 text-[11px] font-mono text-[#36454F] hover:text-[#800020] transition cursor-pointer">
+                                    class="ml-0.5 text-xs font-mono text-[#36454F] hover:text-[#800020] transition-colors cursor-pointer">
                                 &times;
                             </button>
                         </form>
                     </div>
                 @else
                     <a href="{{ route('login') }}"
-                       class="px-4 py-2.5 rounded-full bg-[#FFF8F0] border border-[#F7E7CE] snaptic-card-shadow text-[#36454F] text-xs font-medium hover:text-[#000062] transition">
+                       class="px-4 py-2 rounded-full bg-[#F7E7CE]/75 text-[#36454F] text-[13px] font-medium hover:text-[#000062] hover:bg-[#F7E7CE] transition-colors">
                         Masuk
                     </a>
                 @endauth
