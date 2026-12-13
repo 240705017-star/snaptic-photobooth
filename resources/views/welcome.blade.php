@@ -25,7 +25,7 @@
         const mascot = document.getElementById('snaptic-mascot');
         const badge = document.getElementById('demo-pose-badge');
         if (flash) { flash.style.opacity = '0.9'; setTimeout(() => flash.style.opacity = '0', 140); }
-        if (mascot) { mascot.textContent = '^ ◡ ^'; setTimeout(() => mascot.textContent = '• ‿ •', 900); }
+        if (mascot) { mascot.classList.add('rotate-90'); setTimeout(() => mascot.classList.remove('rotate-90'), 350); }
         if (badge) {
             const next = (parseInt(badge.dataset.count || '1', 10) % 4) + 1;
             badge.dataset.count = next;

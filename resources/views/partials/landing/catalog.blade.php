@@ -1,8 +1,8 @@
-<section id="frame-populer" class="max-w-7xl mx-auto px-6 py-16 border-t border-[#E5C185]/15">
+<section id="frame-populer" class="max-w-7xl mx-auto px-6 py-16 border-t border-white/[0.07]">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
         <div>
-            <span class="font-mono text-[10px] uppercase tracking-[0.26em] text-[#E5C185]">Curated Templates</span>
-            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#FFF9EE] mt-1">Koleksi Frame Unggulan</h2>
+            <span class="font-mono text-[10px] uppercase tracking-[0.26em] text-[#E4C99B]">Curated Templates</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#FAF4EB] mt-1">Koleksi Frame Unggulan</h2>
         </div>
         <a href="{{ auth()->check() ? route('frames.index') : route('login') }}"
            class="btn-luxury-primary px-6 py-3 rounded-full text-xs font-bold self-start sm:self-auto">
@@ -14,7 +14,7 @@
         @foreach($popularFrames->take(4) as $frame)
             <a href="{{ auth()->check() ? route('photobooth.booth', ['frame_id' => $frame->id]) : route('login') }}"
                class="luxury-card rounded-3xl p-5 flex flex-col items-center group">
-                <div class="w-full h-[290px] rounded-2xl bg-[#090002] border border-[#E5C185]/20 flex items-center justify-center p-3 overflow-hidden shadow-inner">
+                <div class="w-full h-[290px] rounded-2xl bg-[#090002] border border-[#E4C99B]/20 flex items-center justify-center p-3 overflow-hidden shadow-inner">
                     @if($frame->overlay_image)
                         <div class="relative rounded-lg overflow-hidden shadow-[0_16px_32px_rgba(0,0,0,0.9)] group-hover:scale-[1.03] transition-transform"
                              style="height: 255px; width: auto; aspect-ratio: {{ $frame->canvas_width }} / {{ $frame->canvas_height }}; background-color: {{ $frame->bg_color }};">
@@ -28,7 +28,7 @@
                              style="background-color: {{ $frame->bg_color }};">
                             <div class="space-y-1.5 flex-1 flex flex-col justify-center">
                                 @for($s = 0; $s < min($frame->slot_count, 3); $s++)
-                                    <div class="flex-1 rounded bg-black/25 border border-dashed border-[#E5C185]/50"></div>
+                                    <div class="flex-1 rounded bg-black/25 border border-dashed border-[#E4C99B]/50"></div>
                                 @endfor
                             </div>
                             <span class="text-center font-serif italic text-[9px] tracking-[0.2em] mt-1.5" style="color: {{ $frame->text_color }};">SNAPTIC</span>
@@ -38,10 +38,10 @@
 
                 <div class="w-full mt-4 flex items-center justify-between">
                     <div>
-                        <h3 class="font-serif text-base font-bold text-[#FFF9EE] group-hover:text-[#E5C185] transition">{{ $frame->name }}</h3>
+                        <h3 class="font-serif text-base font-bold text-[#FAF4EB] group-hover:text-[#E4C99B] transition">{{ $frame->name }}</h3>
                         <p class="font-mono text-[10px] text-[#A89286] mt-0.5">{{ $frame->layout_type }} &bull; {{ $frame->slot_count }} Foto</p>
                     </div>
-                    <span class="w-8 h-8 rounded-full bg-[#2B040F] border border-[#E5C185]/40 text-[#E5C185] flex items-center justify-center text-xs shadow group-hover:bg-[#E5C185] group-hover:text-[#190208] transition">
+                    <span class="w-8 h-8 rounded-full bg-[#2B040F] border border-[#E4C99B]/40 text-[#E4C99B] flex items-center justify-center text-xs shadow group-hover:bg-[#E4C99B] group-hover:text-[#190208] transition">
                         <x-snaptic-icon name="arrow-right" class="w-3.5 h-3.5" />
                     </span>
                 </div>

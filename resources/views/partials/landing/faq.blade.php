@@ -1,50 +1,50 @@
-<section id="faq" class="max-w-4xl mx-auto px-6 py-16 border-t border-[#E5C185]/15">
+<section id="faq" class="max-w-4xl mx-auto px-6 py-16 border-t border-white/[0.07]">
     <div class="text-center mb-10">
-        <span class="font-mono text-[10px] uppercase tracking-[0.26em] text-[#E5C185]">Studio Guide</span>
-        <h2 class="font-serif text-3xl font-bold text-[#FFF9EE] mt-1">Pertanyaan yang Sering Ditanyakan</h2>
+        <span class="font-mono text-[10px] uppercase tracking-[0.26em] text-[#E4C99B]">Studio Guide</span>
+        <h2 class="font-serif text-3xl font-bold text-[#FAF4EB] mt-1">Pertanyaan yang Sering Ditanyakan</h2>
     </div>
 
     <div class="space-y-3">
         <details class="luxury-card rounded-2xl p-5 group cursor-pointer" open>
-            <summary class="font-serif text-base font-bold text-[#FFF9EE] flex items-center justify-between list-none">
+            <summary class="font-serif text-base font-bold text-[#FAF4EB] flex items-center justify-between list-none">
                 <span>Bagaimana cara kerja fitur Live Photo di Snaptic?</span>
-                <span class="font-mono text-xs text-[#E5C185] group-open:rotate-45 transition-transform">+</span>
+                <span class="font-mono text-xs text-[#E4C99B] group-open:rotate-45 transition-transform">+</span>
             </summary>
-            <p class="text-xs text-[#D4C2B8] mt-3 leading-relaxed">
+            <p class="text-xs text-[#C7B5AC] mt-3 leading-relaxed">
                 Saat tombol <strong>Live Photo</strong> aktif di panel Settings bilik kamera, sistem otomatis merekam klip video gerak pendek di setiap hitungan mundur sehingga kamu bisa memutar ulang momen ekspresimu atau mengunduh klipnya.
             </p>
         </details>
 
         <details class="luxury-card rounded-2xl p-5 group cursor-pointer">
-            <summary class="font-serif text-base font-bold text-[#FFF9EE] flex items-center justify-between list-none">
+            <summary class="font-serif text-base font-bold text-[#FAF4EB] flex items-center justify-between list-none">
                 <span>Apakah bisa mengunggah foto dari galeri HP/Laptop?</span>
-                <span class="font-mono text-xs text-[#E5C185] group-open:rotate-45 transition-transform">+</span>
+                <span class="font-mono text-xs text-[#E4C99B] group-open:rotate-45 transition-transform">+</span>
             </summary>
-            <p class="text-xs text-[#D4C2B8] mt-3 leading-relaxed">
+            <p class="text-xs text-[#C7B5AC] mt-3 leading-relaxed">
                 Bisa! Di bilik pemotretan tersedia mode <strong>Upload</strong> di sebelah tombol Webcam. Semua foto yang diunggah tetap otomatis mendapatkan efek filter pilihanmu dan masuk ke bingkai dengan rapi.
             </p>
         </details>
 
         <details class="luxury-card rounded-2xl p-5 group cursor-pointer">
-            <summary class="font-serif text-base font-bold text-[#FFF9EE] flex items-center justify-between list-none">
+            <summary class="font-serif text-base font-bold text-[#FAF4EB] flex items-center justify-between list-none">
                 <span>Apakah hasil cetakan tersimpan di akun saya?</span>
-                <span class="font-mono text-xs text-[#E5C185] group-open:rotate-45 transition-transform">+</span>
+                <span class="font-mono text-xs text-[#E4C99B] group-open:rotate-45 transition-transform">+</span>
             </summary>
-            <p class="text-xs text-[#D4C2B8] mt-3 leading-relaxed">
+            <p class="text-xs text-[#C7B5AC] mt-3 leading-relaxed">
                 Ya, seluruh hasil cetakanmu tersimpan otomatis di halaman <strong>Galeri Saya</strong> dan dilengkapi kode QR unik untuk langsung diunduh ke ponsel kapan saja.
             </p>
         </details>
     </div>
 
     <!-- Final CTA Banner -->
-    <div class="mt-14 luxury-card rounded-[2rem] p-8 sm:p-10 text-center border border-[#E5C185]/40 shadow-[0_28px_60px_rgba(0,0,0,0.95)]">
-        <span class="inline-block px-3 py-1 rounded-full bg-[#2B040F] border border-[#E5C185]/35 font-mono text-[10px] text-[#E5C185] uppercase tracking-[0.24em]">
+    <div class="mt-14 luxury-card rounded-[2rem] p-8 sm:p-10 text-center border border-[#E4C99B]/40 shadow-[0_24px_48px_rgba(0,0,0,0.95)]">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#2B040F] border border-[#E4C99B]/35 font-mono text-[10px] text-[#E4C99B] uppercase tracking-[0.24em]">
             Ready When You Are • ‿ •
         </span>
-        <h3 class="font-serif text-3xl sm:text-4xl font-bold text-[#FFF9EE] mt-3">
+        <h3 class="font-serif text-3xl sm:text-4xl font-bold text-[#FAF4EB] mt-3">
             Siap mencetak strip pertamamu?
         </h3>
-        <p class="text-sm text-[#D4C2B8] max-w-md mx-auto mt-2">
+        <p class="text-sm text-[#C7B5AC] max-w-md mx-auto mt-2">
             Pilih bingkai favoritmu, atur filter studio, dan abadikan pose terbaik dalam hitungan detik.
         </p>
         <div class="mt-6">

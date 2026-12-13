@@ -25,45 +25,44 @@
     <style>
         body {
             background:
-                radial-gradient(ellipse 75% 38% at 50% -2%, rgba(116, 14, 42, 0.45) 0%, transparent 65%),
-                radial-gradient(circle at 85% 45%, rgba(82, 8, 28, 0.28) 0%, transparent 50%),
-                linear-gradient(180deg, #1E0209 0%, #100105 50%, #080002 100%);
-            background-color: #090002;
-            color: #F7F0E8;
+                radial-gradient(ellipse 80% 42% at 50% -4%, rgba(92, 12, 34, 0.42) 0%, transparent 65%),
+                radial-gradient(circle at 85% 48%, rgba(62, 7, 22, 0.25) 0%, transparent 50%),
+                linear-gradient(180deg, #160308 0%, #0C0104 52%, #070002 100%);
+            background-color: #070002;
+            color: #F5EFE8;
             overflow-x: hidden;
         }
         .text-gold-gradient {
-            background: linear-gradient(135deg, #FFF9EE 0%, #EED098 50%, #C29246 100%);
+            background: linear-gradient(135deg, #FAF4EB 0%, #E4C99B 55%, #B89358 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
+        /* Clean Editorial Card with Pure Deep Shadow (No Yellow Glow) */
         .luxury-card {
-            background: linear-gradient(160deg, rgba(42, 5, 15, 0.88) 0%, rgba(19, 2, 7, 0.95) 70%, rgba(12, 1, 4, 0.98) 100%);
-            border: 1px solid rgba(229, 193, 133, 0.18);
+            background: linear-gradient(165deg, rgba(32, 5, 13, 0.92) 0%, rgba(16, 2, 6, 0.96) 72%, rgba(10, 1, 4, 0.99) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             box-shadow:
-                0 20px 40px -15px rgba(0, 0, 0, 0.9),
-                0 6px 20px -6px rgba(96, 10, 34, 0.3),
-                inset 0 1px 0 0 rgba(255, 248, 235, 0.12);
+                0 22px 44px -14px rgba(0, 0, 0, 0.95),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
             transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
         }
         .luxury-card:hover {
             transform: translateY(-3px);
-            border-color: rgba(229, 193, 133, 0.45);
+            border-color: rgba(228, 201, 155, 0.32);
             box-shadow:
-                0 26px 48px -12px rgba(0, 0, 0, 0.95),
-                0 10px 28px -4px rgba(130, 16, 46, 0.4),
-                inset 0 1px 0 0 rgba(255, 248, 235, 0.2);
+                0 28px 52px -12px rgba(0, 0, 0, 0.98),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
         }
+        /* Refined Champagne Silk Button with Neutral Deep Shadow */
         .btn-luxury-primary {
-            background: linear-gradient(135deg, #FFF9EE 0%, #EDD5B0 55%, #D5B176 100%);
-            color: #190208;
+            background: linear-gradient(135deg, #FAF4EB 0%, #E7D2B0 55%, #CFAF7C 100%);
+            color: #160207;
             box-shadow:
-                0 10px 24px -6px rgba(0, 0, 0, 0.85),
-                0 4px 14px -2px rgba(229, 193, 133, 0.3),
-                inset 0 1px 0 0 #FFFFFF;
+                0 12px 26px -6px rgba(0, 0, 0, 0.9),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
             transition: transform 0.18s ease, filter 0.18s ease;
         }
-        .btn-luxury-primary:hover { filter: brightness(1.04); }
+        .btn-luxury-primary:hover { filter: brightness(1.03); }
         .btn-luxury-primary:active { transform: scale(0.97); }
 
         @keyframes floatY {
@@ -80,7 +79,7 @@
     </style>
     @stack('styles')
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-[#E5C185] selection:text-[#140106]">
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#E4C99B] selection:text-[#140106]">
 
     @php
         $currentScreen = match(true) {
@@ -95,58 +94,52 @@
     @endphp
 
     <!-- Single-Row Editorial Sticky Navbar -->
-    <header class="sticky top-0 z-50 border-b border-[#E5C185]/12 bg-[#0D0104]/90 backdrop-blur-md">
+    <header class="sticky top-0 z-50 border-b border-white/[0.07] bg-[#0B0104]/92 backdrop-blur-md">
         <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
-            <!-- Left: Minimalist Luxury Brand + Subtle Location Indicator -->
+            <!-- Left: Precision Aperture Brand + Active Screen Indicator -->
             <div class="flex items-center gap-4 min-w-0">
                 <a href="{{ route('landing') }}" class="flex items-center gap-3 group shrink-0">
-                    <!-- Clean Fine-Line Monogram Emblem (No heavy thick box) -->
-                    <span class="w-8 h-8 rounded-full border border-[#E5C185]/45 bg-[#24030B]/80 flex items-center justify-center text-[#E5C185] group-hover:border-[#FFF9EE] transition-colors">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <rect x="3" y="5" width="18" height="14" rx="3"/>
-                            <circle cx="12" cy="12" r="3.2"/>
-                            <circle cx="17.5" cy="8.5" r="0.7" fill="currentColor" stroke="none"/>
-                        </svg>
+                    <span class="w-8 h-8 rounded-full border border-[#E4C99B]/35 bg-[#1D030A] flex items-center justify-center text-[#E4C99B] group-hover:border-[#FAF4EB] transition-colors">
+                        <x-snaptic-icon name="aperture" class="w-4 h-4 group-hover:rotate-45 transition-transform duration-500" />
                     </span>
                     <div class="flex items-baseline gap-2">
-                        <span class="font-serif italic text-xl font-bold tracking-tight text-[#FFF9EE]">Snaptic</span>
-                        <span class="hidden sm:inline font-mono text-[9px] tracking-[0.26em] text-[#E5C185]/70 uppercase">Atelier</span>
+                        <span class="font-serif italic text-xl font-bold tracking-tight text-[#FAF4EB]">Snaptic</span>
+                        <span class="hidden sm:inline font-mono text-[9px] tracking-[0.26em] text-[#E4C99B]/65 uppercase">Atelier</span>
                     </div>
                 </a>
 
-                <!-- Subtle Active Screen Breadcrumb Pill (Clean, not a separate heavy row) -->
-                <div class="hidden lg:flex items-center gap-2 pl-4 border-l border-[#E5C185]/15 font-mono text-[11px]">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#E5C185]"></span>
-                    <span id="active-screen-label" class="text-[#CBB8AE]">{{ $currentScreen }}</span>
+                <div class="hidden lg:flex items-center gap-2 pl-4 border-l border-white/10 font-mono text-[11px]">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#E4C99B]"></span>
+                    <span id="active-screen-label" class="text-[#C7B5AC]">{{ $currentScreen }}</span>
                 </div>
             </div>
 
-            <!-- Center/Right: Clean Underline Navigation (No thick pill clutter) -->
+            <!-- Navigation Links -->
             <nav class="flex items-center gap-7 text-[13px] font-medium">
                 @guest
                     <a href="{{ route('landing') }}#beranda" data-spy="beranda"
-                       class="nav-item relative py-5 text-[#FFF9EE] transition">
+                       class="nav-item relative py-5 text-[#FAF4EB] transition">
                         Beranda
-                        <span class="spy-bar absolute bottom-0 left-0 right-0 h-[2px] bg-[#E5C185] rounded-full transition-opacity"></span>
+                        <span class="spy-bar absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#E4C99B] rounded-full transition-opacity"></span>
                     </a>
                     <a href="{{ route('landing') }}#fitur" data-spy="fitur"
-                       class="nav-item relative py-5 text-[#B8A398] hover:text-[#FFF9EE] hidden md:inline transition">
+                       class="nav-item relative py-5 text-[#B4A096] hover:text-[#FAF4EB] hidden md:inline transition">
                         Fitur Studio
-                        <span class="spy-bar opacity-0 absolute bottom-0 left-0 right-0 h-[2px] bg-[#E5C185] rounded-full transition-opacity"></span>
+                        <span class="spy-bar opacity-0 absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#E4C99B] rounded-full transition-opacity"></span>
                     </a>
                     <a href="{{ route('landing') }}#showcase" data-spy="showcase"
-                       class="nav-item relative py-5 text-[#B8A398] hover:text-[#FFF9EE] hidden md:inline transition">
+                       class="nav-item relative py-5 text-[#B4A096] hover:text-[#FAF4EB] hidden md:inline transition">
                         Hasil Cetak
-                        <span class="spy-bar opacity-0 absolute bottom-0 left-0 right-0 h-[2px] bg-[#E5C185] rounded-full transition-opacity"></span>
+                        <span class="spy-bar opacity-0 absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#E4C99B] rounded-full transition-opacity"></span>
                     </a>
                     <a href="{{ route('landing') }}#frame-populer" data-spy="frame-populer"
-                       class="nav-item relative py-5 text-[#B8A398] hover:text-[#FFF9EE] hidden sm:inline transition">
+                       class="nav-item relative py-5 text-[#B4A096] hover:text-[#FAF4EB] hidden sm:inline transition">
                         Katalog
-                        <span class="spy-bar opacity-0 absolute bottom-0 left-0 right-0 h-[2px] bg-[#E5C185] rounded-full transition-opacity"></span>
+                        <span class="spy-bar opacity-0 absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#E4C99B] rounded-full transition-opacity"></span>
                     </a>
 
                     <div class="flex items-center gap-2 pl-2">
-                        <a href="{{ route('login') }}" class="px-3.5 py-1.5 rounded-full text-[#EADBD0] hover:text-white transition">
+                        <a href="{{ route('login') }}" class="px-3.5 py-1.5 rounded-full text-[#E5D7CE] hover:text-white transition">
                             Masuk
                         </a>
                         <a href="{{ route('register') }}" class="btn-luxury-primary px-4 py-1.5 rounded-full text-xs font-bold">
@@ -155,64 +148,64 @@
                     </div>
                 @else
                     <a href="{{ route('landing') }}"
-                       class="relative py-5 transition {{ request()->routeIs('landing') ? 'text-[#FFF9EE] font-semibold' : 'text-[#B8A398] hover:text-[#FFF9EE]' }}">
+                       class="relative py-5 transition {{ request()->routeIs('landing') ? 'text-[#FAF4EB] font-semibold' : 'text-[#B4A096] hover:text-[#FAF4EB]' }}">
                         Beranda
                         @if(request()->routeIs('landing'))
-                            <span class="absolute bottom-0 left-0 right-0 h-[2px] bg-[#E5C185] rounded-full"></span>
+                            <span class="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#E4C99B] rounded-full"></span>
                         @endif
                     </a>
                     <a href="{{ route('frames.index') }}"
-                       class="relative py-5 transition {{ request()->routeIs('frames.*') ? 'text-[#FFF9EE] font-semibold' : 'text-[#B8A398] hover:text-[#FFF9EE]' }}">
+                       class="relative py-5 transition {{ request()->routeIs('frames.*') ? 'text-[#FAF4EB] font-semibold' : 'text-[#B4A096] hover:text-[#FAF4EB]' }}">
                         Koleksi Frame
                         @if(request()->routeIs('frames.*'))
-                            <span class="absolute bottom-0 left-0 right-0 h-[2px] bg-[#E5C185] rounded-full"></span>
+                            <span class="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#E4C99B] rounded-full"></span>
                         @endif
                     </a>
                     <a href="{{ route('photobooth.booth') }}"
-                       class="relative py-5 transition {{ request()->routeIs('photobooth.*') ? 'text-[#FFF9EE] font-semibold' : 'text-[#B8A398] hover:text-[#FFF9EE]' }}">
+                       class="relative py-5 transition {{ request()->routeIs('photobooth.*') ? 'text-[#FAF4EB] font-semibold' : 'text-[#B4A096] hover:text-[#FAF4EB]' }}">
                         Bilik Foto
                         @if(request()->routeIs('photobooth.*'))
-                            <span class="absolute bottom-0 left-0 right-0 h-[2px] bg-[#E5C185] rounded-full"></span>
+                            <span class="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#E4C99B] rounded-full"></span>
                         @endif
                     </a>
                     <a href="{{ route('gallery.index') }}"
-                       class="relative py-5 transition {{ request()->routeIs('gallery.*') ? 'text-[#FFF9EE] font-semibold' : 'text-[#B8A398] hover:text-[#FFF9EE]' }}">
+                       class="relative py-5 transition {{ request()->routeIs('gallery.*') ? 'text-[#FAF4EB] font-semibold' : 'text-[#B4A096] hover:text-[#FAF4EB]' }}">
                         Galeri Saya
                         @if(request()->routeIs('gallery.*'))
-                            <span class="absolute bottom-0 left-0 right-0 h-[2px] bg-[#E5C185] rounded-full"></span>
+                            <span class="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#E4C99B] rounded-full"></span>
                         @endif
                     </a>
 
-                    <!-- Clean Single Profile Avatar (Admin link tucked neatly inside dropdown) -->
+                    <!-- Clean Profile Avatar -->
                     <div class="relative pl-1" id="profile-dropdown-wrapper">
                         @php
                             $words = explode(' ', trim(auth()->user()->name));
                             $initials = strtoupper(substr($words[0], 0, 1) . (isset($words[1]) ? substr($words[1], 0, 1) : ''));
                         @endphp
                         <button type="button" id="profile-dropdown-btn"
-                                class="flex items-center gap-2 pl-2.5 pr-1.5 py-1 rounded-full bg-[#1C0209] border border-[#E5C185]/30 hover:border-[#E5C185]/60 transition cursor-pointer">
-                            <span class="hidden sm:inline text-xs text-[#EADBD0] max-w-[90px] truncate">{{ $words[0] }}</span>
-                            <span class="w-7 h-7 rounded-full bg-[#360613] text-[#E5C185] font-mono font-semibold text-[11px] flex items-center justify-center">
+                                class="flex items-center gap-2 pl-2.5 pr-1.5 py-1 rounded-full bg-[#160208] border border-white/10 hover:border-[#E4C99B]/40 transition cursor-pointer">
+                            <span class="hidden sm:inline text-xs text-[#E5D7CE] max-w-[90px] truncate">{{ $words[0] }}</span>
+                            <span class="w-7 h-7 rounded-full bg-[#2B0510] text-[#E4C99B] font-mono font-semibold text-[11px] flex items-center justify-center">
                                 {{ $initials }}
                             </span>
                         </button>
 
                         <div id="profile-dropdown-menu" class="hidden absolute right-0 top-full pt-2 w-56 z-50">
-                            <div class="bg-[#160207] border border-[#E5C185]/25 rounded-2xl shadow-[0_24px_48px_rgba(0,0,0,0.95)] py-1.5 overflow-hidden">
-                                <div class="px-4 py-2.5 border-b border-[#E5C185]/12">
+                            <div class="bg-[#140207] border border-white/12 rounded-2xl shadow-[0_24px_48px_rgba(0,0,0,0.96)] py-1.5 overflow-hidden">
+                                <div class="px-4 py-2.5 border-b border-white/[0.08]">
                                     <div class="flex items-center justify-between gap-2">
-                                        <p class="text-xs font-semibold text-[#FFF9EE] truncate">{{ auth()->user()->name }}</p>
+                                        <p class="text-xs font-semibold text-[#FAF4EB] truncate">{{ auth()->user()->name }}</p>
                                         @if(auth()->user()->role === 'admin')
-                                            <span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-[#E5C185]/15 text-[#E5C185]">ADMIN</span>
+                                            <span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-white/[0.06] text-[#E4C99B]">ADMIN</span>
                                         @endif
                                     </div>
                                     <p class="font-mono text-[10px] text-[#9E877C] truncate mt-0.5">{{ auth()->user()->email }}</p>
                                 </div>
 
                                 @if(auth()->user()->role === 'admin')
-                                    <div class="p-1.5 border-b border-[#E5C185]/12">
+                                    <div class="p-1.5 border-b border-white/[0.08]">
                                         <a href="{{ route('admin.dashboard') }}"
-                                           class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-[#E5C185] hover:bg-[#2B040F] transition">
+                                           class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-[#E4C99B] hover:bg-white/[0.05] transition">
                                             <span>Panel Admin Studio</span>
                                             <span class="font-mono">&rarr;</span>
                                         </a>
@@ -238,7 +231,7 @@
     <main class="flex-1">
         @if(session('success'))
             <div class="max-w-7xl mx-auto px-6 mt-6">
-                <div class="bg-emerald-950/85 border border-emerald-400/30 text-emerald-200 px-4 py-3 rounded-2xl text-sm">
+                <div class="bg-emerald-950/85 border border-emerald-400/25 text-emerald-200 px-4 py-3 rounded-2xl text-sm">
                     {{ session('success') }}
                 </div>
             </div>
@@ -248,26 +241,23 @@
     </main>
 
     <!-- Footer Studio -->
-    <footer class="border-t border-[#E5C185]/12 bg-[#080002] mt-24">
+    <footer class="border-t border-white/[0.07] bg-[#070002] mt-24">
         <div class="max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
             <div class="flex items-center gap-3">
-                <span class="w-7 h-7 rounded-full border border-[#E5C185]/40 bg-[#24030B] flex items-center justify-center text-[#E5C185]">
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                        <rect x="3" y="5" width="18" height="14" rx="3"/>
-                        <circle cx="12" cy="12" r="3.2"/>
-                    </svg>
+                <span class="w-7 h-7 rounded-full border border-[#E4C99B]/35 bg-[#1D030A] flex items-center justify-center text-[#E4C99B]">
+                    <x-snaptic-icon name="aperture" class="w-3.5 h-3.5" />
                 </span>
                 <div>
-                    <span class="font-serif italic text-base font-bold text-[#FFF9EE]">Snaptic</span>
+                    <span class="font-serif italic text-base font-bold text-[#FAF4EB]">Snaptic</span>
                     <span class="font-mono text-[10px] text-[#9E877C] tracking-[0.2em] uppercase ml-2">Maison Atelier</span>
                 </div>
             </div>
 
             <div class="flex flex-wrap items-center justify-center gap-5 font-mono text-xs text-[#9E877C]">
                 <span>1200 &times; 1750 Twin Strip</span>
-                <span class="text-[#E5C185]/35">&bull;</span>
+                <span class="text-white/20">&bull;</span>
                 <span>Live Motion &amp; QR</span>
-                <span class="text-[#E5C185]/35">&bull;</span>
+                <span class="text-white/20">&bull;</span>
                 <span>&copy; {{ date('Y') }} Snaptic Studio</span>
             </div>
         </div>
@@ -283,7 +273,6 @@
                 document.addEventListener('click', e => { if (!pWrap.contains(e.target)) pMenu.classList.add('hidden'); });
             }
 
-            // Scroll Spy untuk memperbarui garis indikator dan nama section di navbar
             const sections = document.querySelectorAll('section[id]');
             const spyLinks = document.querySelectorAll('[data-spy]');
             const screenLabel = document.getElementById('active-screen-label');
@@ -304,8 +293,8 @@
                     });
                     spyLinks.forEach(link => {
                         const active = link.dataset.spy === current;
-                        link.classList.toggle('text-[#FFF9EE]', active);
-                        link.classList.toggle('text-[#B8A398]', !active);
+                        link.classList.toggle('text-[#FAF4EB]', active);
+                        link.classList.toggle('text-[#B4A096]', !active);
                         const bar = link.querySelector('.spy-bar');
                         if (bar) bar.classList.toggle('opacity-0', !active);
                     });
