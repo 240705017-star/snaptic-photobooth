@@ -13,8 +13,9 @@
 
 @include('partials.landing.hero')
 @include('partials.landing.features')
-@include('partials.landing.steps')
+@include('partials.landing.showcase')
 @include('partials.landing.catalog')
+@include('partials.landing.faq')
 @endsection
 
 @push('scripts')
