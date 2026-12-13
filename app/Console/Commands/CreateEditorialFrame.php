@@ -854,26 +854,37 @@ class CreateEditorialFrame extends Command
             $slotsData[] = ['slot_number' => $i + 1, 'x' => $sx, 'y' => $sy, 'width' => $sw, 'height' => $sh];
         }
 
-        imagefilledellipse($img, 185, 95, 290, 115, $hotPink);
-        imagefilledellipse($img, 185, 95, 270, 96, $deepMagenta);
-        $this->drawBoldString($img, 128, 84, 'SUPER', $white, 3);
+        // Badge SUPER kiri atas + Tag Y2K kanan atas
+        imagefilledellipse($img, 195, 92, 280, 104, $hotPink);
+        imagefilledellipse($img, 195, 92, 262, 88, $deepMagenta);
+        $this->drawCenteredText($img, 195, 80, 'SUPER', $white, 4);
 
+        imagefilledrectangle($img, 365, 68, 540, 114, $pinkFrame);
+        imagerectangle($img, 365, 68, 540, 114, $hotPink);
+        $this->drawCenteredText($img, 452, 82, 'Y2K 2026', $deepMagenta, 2);
+
+        // Bintang Y2K kanan
         $this->drawFiveStar($img, 515, 495, 85, $hotPink);
         $this->drawFiveStar($img, 515, 495, 55, $pinkFrame);
         $this->drawFiveStar($img, 515, 495, 28, $hotPink);
 
+        // Stiker HP Flip kiri tengah
         imagefilledrectangle($img, 36, 725, 116, 875, $hotPink);
         imagerectangle($img, 36, 725, 116, 875, $black);
         imagefilledrectangle($img, 48, 742, 104, 792, $black);
-        $this->drawBoldString($img, 63, 760, 'Hi!', $white, 1);
+        $this->drawCenteredText($img, 76, 758, 'Y2K', $white, 2);
 
+        // Kacamata Y2K bawah
         imagefilledellipse($img, 385, 1165, 68, 38, $hotPink);
         imagefilledellipse($img, 455, 1165, 68, 38, $hotPink);
         imagefilledellipse($img, 385, 1165, 50, 24, $black);
         imagefilledellipse($img, 455, 1165, 50, 24, $black);
         imagefilledrectangle($img, 412, 1158, 428, 1164, $hotPink);
 
-        $this->drawBoldString($img, 205, 1595, 'JEMARI.NUVUL', $white, 1);
+        // Footer SNAPBOX resmi
+        imagefilledrectangle($img, 150, 1552, 450, 1604, $deepMagenta);
+        imagerectangle($img, 150, 1552, 450, 1604, $pinkFrame);
+        $this->drawCenteredText($img, 300, 1568, 'SNAPBOX • Y2K', $white, 3);
 
         $this->saveFrameAsset($img, 'frames/super-denim-y2k.png', [
             'name'          => 'Super Denim Y2K',
@@ -919,7 +930,7 @@ class CreateEditorialFrame extends Command
         $frameW = 530;
         $frameH = 365;
         $gapY = 34;
-        $startY = 105;
+        $startY = 115;
         $pad = 24;
 
         for ($col = 0; $col < 2; $col++) {
@@ -953,34 +964,40 @@ class CreateEditorialFrame extends Command
             }
         }
 
-        imagefilledellipse($img, 600, 72, 110, 110, $hotPink);
-        imagefilledellipse($img, 600, 72, 46, 46, $white);
-        $this->drawBoldString($img, 595, 64, '8', $black, 2);
+        // Bola biliar 8 pink + Header BARBIE di tiap strip
+        imagefilledellipse($img, 600, 68, 104, 104, $hotPink);
+        imagefilledellipse($img, 600, 68, 44, 44, $white);
+        $this->drawCenteredText($img, 600, 56, '8', $black, 3);
 
-        foreach ([240, 820] as $bx) {
-            imagefilledellipse($img, $bx + 60, 82, 250, 72, $white);
-            imagefilledellipse($img, $bx + 60, 82, 236, 58, $hotPink);
-            $this->drawBoldString($img, $bx + 22, 73, 'Barbie', $white, 2);
+        foreach ([313, 887] as $cx) {
+            imagefilledellipse($img, $cx, 66, 270, 74, $white);
+            imagefilledellipse($img, $cx, 66, 254, 60, $hotPink);
+            $this->drawCenteredText($img, $cx, 54, 'BARBIE', $white, 3);
         }
 
-        $this->drawFiveStar($img, 600, 470, 115, $hotPink);
-        $this->drawFiveStar($img, 600, 470, 75, $softPinkFrame);
-        $this->drawFiveStar($img, 600, 470, 38, $hotPink);
+        // Bintang tengah
+        $this->drawFiveStar($img, 600, 480, 105, $hotPink);
+        $this->drawFiveStar($img, 600, 480, 68, $softPinkFrame);
+        $this->drawFiveStar($img, 600, 480, 34, $hotPink);
 
-        $this->drawFiveStar($img, 600, 1665, 110, $hotPink);
-        $this->drawFiveStar($img, 600, 1665, 68, $softPinkFrame);
-
-        foreach ([[320, 865], [640, 915]] as [$hx, $hy]) {
-            imagefilledrectangle($img, $hx, $hy, $hx + 225, $hy + 52, $white);
-            imagefilledrectangle($img, $hx + 4, $hy + 4, $hx + 221, $hy + 48, $hotPink);
-            $this->drawBoldString($img, $hx + 48, $hy + 18, 'HGN 2026', $white, 2);
+        // Badge HGN 2026 & ICONIC
+        foreach ([[325, 875], [645, 915]] as [$hx, $hy]) {
+            imagefilledrectangle($img, $hx, $hy, $hx + 230, $hy + 52, $white);
+            imagefilledrectangle($img, $hx + 4, $hy + 4, $hx + 226, $hy + 48, $hotPink);
+            $this->drawCenteredText($img, $hx + 115, $hy + 16, 'HGN 2026', $white, 3);
         }
 
-        imagefilledellipse($img, 490, 1320, 145, 110, $white);
-        imagefilledellipse($img, 490, 1320, 133, 98, $hotPink);
-        $this->drawBoldString($img, 454, 1304, 'Barbie', $white, 1);
-        $this->drawBoldString($img, 466, 1324, 'Girl', $white, 1);
-        imagefilledellipse($img, 650, 1275, 92, 92, $silver);
+        imagefilledellipse($img, 510, 1320, 165, 96, $white);
+        imagefilledellipse($img, 510, 1320, 151, 84, $hotPink);
+        $this->drawCenteredText($img, 510, 1308, 'ICONIC', $white, 3);
+        imagefilledellipse($img, 665, 1280, 88, 88, $silver);
+
+        // Footer SNAPBOX resmi di bawah kedua strip
+        foreach ([313, 887] as $fx) {
+            imagefilledrectangle($img, $fx - 135, 1682, $fx + 135, 1726, $magentaFrame);
+            imagerectangle($img, $fx - 135, 1682, $fx + 135, 1726, $white);
+            $this->drawCenteredText($img, $fx, 1694, 'SNAPBOX STUDIO', $white, 2);
+        }
 
         $this->saveFrameAsset($img, 'frames/barbie-hgn-2026-denim.png', [
             'name'          => 'Barbie HGN 2026 Denim',
@@ -1025,8 +1042,8 @@ class CreateEditorialFrame extends Command
         $slotNum = 1;
         $colXs = [48, 622];
         $sw = 526;
-        $sh = 365;
-        $gapY = 34;
+        $sh = 355;
+        $gapY = 30;
         $startY = 44;
 
         for ($col = 0; $col < 2; $col++) {
@@ -1042,7 +1059,8 @@ class CreateEditorialFrame extends Command
             }
         }
 
-        foreach ([[72, 395], [1120, 1245]] as [$bx, $by]) {
+        // Stiker beruang
+        foreach ([[72, 385], [1120, 1215]] as [$bx, $by]) {
             imagefilledellipse($img, $bx - 24, $by - 28, 26, 26, $brownDark);
             imagefilledellipse($img, $bx + 24, $by - 28, 26, 26, $brownDark);
             imagefilledellipse($img, $bx, $by, 68, 62, $brownDark);
@@ -1052,38 +1070,48 @@ class CreateEditorialFrame extends Command
             imagefilledrectangle($img, $bx - 24, $by + 30, $bx + 24, $by + 78, $black);
         }
 
-        imagefilledrectangle($img, 36, 785, 325, 835, $white);
-        $this->drawBoldString($img, 52, 802, 'do it for the plot', $maroon, 2);
+        // Stiker ucapan rapi & jelas
+        imagefilledrectangle($img, 48, 765, 315, 815, $white);
+        imagerectangle($img, 48, 765, 315, 815, $brownDark);
+        $this->drawCenteredText($img, 181, 780, 'BEST TEACHER', $maroon, 2);
 
-        imagefilledrectangle($img, 815, 405, 1165, 445, $maroon);
-        $this->drawBoldString($img, 832, 417, "Let's gossip about the others", $white, 1);
+        imagefilledrectangle($img, 865, 385, 1148, 435, $maroon);
+        imagerectangle($img, 865, 385, 1148, 435, $cream);
+        $this->drawCenteredText($img, 1006, 400, 'CORE MEMORY', $white, 2);
 
+        // Label tag bawah kiri: happy. teacher. day. 2026!
         $tagsLeft = [
-            [42, 1525, $skyBlue, $black, 'happy.'],
-            [115, 1565, $limeGreen, $black, 'teacher.'],
-            [168, 1615, $brownDark, $white, 'day.'],
-            [260, 1630, $cream, $brownDark, '2026!'],
+            [48, 1525, $skyBlue, $black, 'happy.'],
+            [125, 1568, $limeGreen, $black, 'teacher.'],
+            [185, 1615, $brownDark, $white, 'day.'],
+            [285, 1628, $cream, $brownDark, '2026!'],
         ];
         foreach ($tagsLeft as [$tx, $ty, $bg, $fg, $txt]) {
-            imagefilledrectangle($img, $tx, $ty, $tx + 145, $ty + 48, $bg);
-            imagerectangle($img, $tx, $ty, $tx + 145, $ty + 48, $brownDark);
-            $this->drawBoldString($img, $tx + 18, $ty + 16, $txt, $fg, 2);
+            imagefilledrectangle($img, $tx, $ty, $tx + 155, $ty + 46, $bg);
+            imagerectangle($img, $tx, $ty, $tx + 155, $ty + 46, $brownDark);
+            $this->drawCenteredText($img, $tx + 77, $ty + 13, $txt, $fg, 2);
         }
 
+        // Label tag bawah kanan: snapbox. booth. HGN. 2026!
         $tagsRight = [
-            [615, 1525, $skyBlue, $black, 'photo.'],
-            [695, 1565, $limeGreen, $black, 'booth.'],
-            [745, 1615, $brownDark, $white, 'HGN.'],
-            [845, 1630, $cream, $brownDark, '2026?'],
+            [622, 1525, $skyBlue, $black, 'snapbox.'],
+            [705, 1568, $limeGreen, $black, 'booth.'],
+            [765, 1615, $brownDark, $white, 'HGN.'],
+            [865, 1628, $cream, $brownDark, '2026!'],
         ];
         foreach ($tagsRight as [$tx, $ty, $bg, $fg, $txt]) {
-            imagefilledrectangle($img, $tx, $ty, $tx + 145, $ty + 48, $bg);
-            imagerectangle($img, $tx, $ty, $tx + 145, $ty + 48, $brownDark);
-            $this->drawBoldString($img, $tx + 18, $ty + 16, $txt, $fg, 2);
+            imagefilledrectangle($img, $tx, $ty, $tx + 155, $ty + 46, $bg);
+            imagerectangle($img, $tx, $ty, $tx + 155, $ty + 46, $brownDark);
+            $this->drawCenteredText($img, $tx + 77, $ty + 13, $txt, $fg, 2);
         }
 
-        $this->drawFiveStar($img, 515, 1575, 65, $skyBlue);
-        $this->drawFiveStar($img, 1110, 1575, 65, $maroon);
+        // Footer SNAPBOX resmi
+        imagefilledrectangle($img, 455, 1686, 745, 1728, $brownDark);
+        imagerectangle($img, 455, 1686, 745, 1728, $cream);
+        $this->drawCenteredText($img, 600, 1698, 'SNAPBOX PHOTOBOOTH', $cream, 2);
+
+        $this->drawFiveStar($img, 515, 1575, 58, $skyBlue);
+        $this->drawFiveStar($img, 1110, 1575, 58, $maroon);
 
         $this->saveFrameAsset($img, 'frames/gingham-bear-teacher-2026.png', [
             'name'          => 'Gingham Bear Teacher Day 2026',
@@ -1128,6 +1156,11 @@ class CreateEditorialFrame extends Command
         imagesetthickness($img, 5);
         imagerectangle($img, 2, 2, $width - 3, $height - 3, $black);
 
+        // Bar judul retro OS atas
+        imagefilledrectangle($img, 190, 52, 710, 102, $brownWall);
+        imagerectangle($img, 190, 52, 710, 102, $black);
+        $this->drawCenteredText($img, 450, 67, 'SNAPBOX_RETRO.EXE', $curtainCream, 3);
+
         $slotsData = [];
         $sx = 68;
         $sw = 560;
@@ -1146,9 +1179,9 @@ class CreateEditorialFrame extends Command
             $slotsData[] = ['slot_number' => $i + 1, 'x' => $sx, 'y' => $sy, 'width' => $sw, 'height' => $sh];
         }
 
-        imagefilledellipse($img, 65, 95, 340, 340, $vinylBlack);
-        imagefilledellipse($img, 65, 95, 115, 115, $amber);
-        imagefilledellipse($img, 65, 95, 24, 24, $white);
+        imagefilledellipse($img, 65, 95, 310, 310, $vinylBlack);
+        imagefilledellipse($img, 65, 95, 105, 105, $amber);
+        imagefilledellipse($img, 65, 95, 22, 22, $white);
 
         $this->drawFiveStar($img, 610, 165, 110, $curtainShadow);
         imagefilledellipse($img, 1110, 125, 150, 150, $silver);
@@ -1168,9 +1201,10 @@ class CreateEditorialFrame extends Command
         imagefilledellipse($img, 1020, 1345, 42, 42, $white);
         imagefilledellipse($img, 1100, 1345, 42, 42, $white);
 
-        imagefilledrectangle($img, 455, 1515, 765, 1595, $silver);
-        imagerectangle($img, 455, 1515, 765, 1595, $black);
-        $this->drawBoldString($img, 575, 1546, 'Start', $black, 2);
+        // Tombol Windows "Start • SNAPBOX" di bawah
+        imagefilledrectangle($img, 390, 1525, 780, 1595, $silver);
+        imagerectangle($img, 390, 1525, 780, 1595, $black);
+        $this->drawCenteredText($img, 585, 1548, 'Start  |  SNAPBOX', $black, 3);
 
         $this->saveFrameAsset($img, 'frames/retro-window-collage.png', [
             'name'          => 'Retro Window Collage',
@@ -1214,22 +1248,26 @@ class CreateEditorialFrame extends Command
                 imagefilledellipse($img, $lx, $ly, 12, 12, $navyBase);
             }
         }
-        for ($dy = 95; $dy < $height; $dy += 65) {
+        for ($dy = 115; $dy < $height - 80; $dy += 65) {
             foreach ([360, 445, 535, 960, 1045, 1135] as $px) {
                 imagefilledellipse($img, $px, $dy, 12, 12, $creamCard);
             }
         }
 
-        $this->drawBoldString($img, 385, 42, 'Kk studio', $laceWhite, 2);
-        $this->drawBoldString($img, 985, 42, 'Kk studio', $laceWhite, 2);
+        // Header SNAPBOX di kanan atas tiap strip
+        foreach ([425, 1025] as $hx) {
+            imagefilledrectangle($img, $hx - 115, 26, $hx + 115, 72, $creamCard);
+            imagerectangle($img, $hx - 115, 26, $hx + 115, 72, $navyBase);
+            $this->drawCenteredText($img, $hx, 39, 'SNAPBOX', $navyBase, 3);
+        }
 
         $slotsData = [];
         $slotNum = 1;
         $colXs = [54, 654];
         $frameW = 492;
-        $frameH = 355;
-        $gapY = 38;
-        $startY = 92;
+        $frameH = 350;
+        $gapY = 34;
+        $startY = 98;
         $pad = 26;
 
         for ($col = 0; $col < 2; $col++) {
@@ -1260,8 +1298,15 @@ class CreateEditorialFrame extends Command
             }
         }
 
+        // Footer SNAPBOX LACE EDITION
+        foreach ([300, 900] as $fx) {
+            imagefilledrectangle($img, $fx - 160, 1664, $fx + 160, 1712, $navyBase);
+            imagerectangle($img, $fx - 160, 1664, $fx + 160, 1712, $creamCard);
+            $this->drawCenteredText($img, $fx, 1678, 'SNAPBOX • LACE 2026', $creamCard, 2);
+        }
+
         $this->saveFrameAsset($img, 'frames/kk-studio-navy-lace.png', [
-            'name'          => 'Kk Studio Navy Lace',
+            'name'          => 'Snapbox Navy Lace',
             'layout_type'   => 'Twin Strip 8',
             'slot_count'    => 8,
             'bg_color'      => '#12223A',
@@ -1304,14 +1349,16 @@ class CreateEditorialFrame extends Command
 
         for ($col = 0; $col < 2; $col++) {
             $offsetX = $col * 600;
+            $centerX = $offsetX + 300;
 
-            imagefilledellipse($img, $offsetX + 300, 115, 310, 76, $white);
-            imagefilledellipse($img, $offsetX + 300, 115, 294, 62, $hotPink);
-            $this->drawBoldString($img, $offsetX + 258, 106, 'Best', $white, 3);
+            // Header "BEST FRIENDS" terpusat presisi
+            imagefilledellipse($img, $centerX, 112, 310, 74, $white);
+            imagefilledellipse($img, $centerX, 112, 294, 60, $hotPink);
+            $this->drawCenteredText($img, $centerX, 100, 'BEST', $white, 3);
 
-            imagefilledellipse($img, $offsetX + 300, 198, 430, 82, $white);
-            imagefilledellipse($img, $offsetX + 300, 198, 412, 66, $hotPink);
-            $this->drawBoldString($img, $offsetX + 225, 189, 'Friends', $white, 3);
+            imagefilledellipse($img, $centerX, 194, 430, 80, $white);
+            imagefilledellipse($img, $centerX, 194, 412, 64, $hotPink);
+            $this->drawCenteredText($img, $centerX, 182, 'FRIENDS', $white, 3);
 
             $slotYs = [295, 765, 1225];
             $sw = 390;
@@ -1330,6 +1377,7 @@ class CreateEditorialFrame extends Command
                 $slotsData[] = ['slot_number' => $slotNum++, 'x' => $sx, 'y' => $sy, 'width' => $sw, 'height' => $sh];
             }
 
+            // Bunga Smiley Daisy
             $fx = $offsetX + 125;
             $fy = 700;
             for ($a = 0; $a < 360; $a += 30) {
@@ -1343,13 +1391,19 @@ class CreateEditorialFrame extends Command
             imagefilledellipse($img, $fx + 10, $fy - 6, 6, 8, $crimson);
             imagearc($img, $fx, $fy + 4, 28, 20, 15, 165, $crimson);
 
+            // Petir Pink Kanan Bawah
             $lx = $offsetX + 495;
             $ly = 1150;
             imagefilledpolygon($img, [$lx, $ly, $lx + 42, $ly, $lx + 24, $ly + 52, $lx + 46, $ly + 52, $lx + 8, $ly + 125, $lx + 16, $ly + 68, $lx - 6, $ly + 68], 7, $hotPink);
 
-            imagefilledrectangle($img, $offsetX + 52, 1565, $offsetX + 235, 1618, $white);
-            $this->drawBoldString($img, $offsetX + 76, 1582, 'SMILE', $hotPink, 3);
-            $this->drawBoldString($img, $offsetX + 235, 1685, 'jafran Studio', $black, 1);
+            // Badge SMILE & Footer SNAPBOX STUDIO
+            imagefilledrectangle($img, $offsetX + 52, 1565, $offsetX + 245, 1618, $white);
+            imagerectangle($img, $offsetX + 52, 1565, $offsetX + 245, 1618, $hotPink);
+            $this->drawCenteredText($img, $offsetX + 148, 1580, 'SMILE!', $hotPink, 3);
+
+            imagefilledrectangle($img, $centerX - 145, 1668, $centerX + 145, 1714, $hotPink);
+            imagerectangle($img, $centerX - 145, 1668, $centerX + 145, 1714, $white);
+            $this->drawCenteredText($img, $centerX, 1681, 'SNAPBOX STUDIO', $white, 2);
         }
 
         $this->saveFrameAsset($img, 'frames/best-friends-pink-gingham.png', [
@@ -1361,6 +1415,26 @@ class CreateEditorialFrame extends Command
             'canvas_width'  => $width,
             'canvas_height' => $height,
         ], $slotsData);
+    }
+
+    private function drawCenteredText($img, int $centerX, int $y, string $text, int $color, int $scale = 2): void
+    {
+        $font = 5;
+        $charW = imagefontwidth($font) * $scale;
+        $charH = imagefontheight($font) * $scale;
+        $totalW = strlen($text) * $charW;
+        $startX = (int) ($centerX - ($totalW / 2));
+
+        $tmpW = max(1, strlen($text) * imagefontwidth($font));
+        $tmpH = max(1, imagefontheight($font));
+        $tmp = imagecreatetruecolor($tmpW, $tmpH);
+        imagesavealpha($tmp, true);
+        $trans = imagecolorallocatealpha($tmp, 0, 0, 0, 127);
+        imagefill($tmp, 0, 0, $trans);
+        imagestring($tmp, $font, 0, 0, $text, $color);
+
+        imagecopyresized($img, $tmp, $startX, $y, 0, 0, $totalW, $charH, $tmpW, $tmpH);
+        imagedestroy($tmp);
     }
 
     private function drawFiveStar($img, int $cx, int $cy, int $outerR, int $color): void
@@ -1381,4 +1455,5 @@ class CreateEditorialFrame extends Command
         $in = max(2, (int) ($r * 0.3));
         $pts = [$cx, $cy - $r, $cx + $in, $cy - $in, $cx + $r, $cy, $cx + $in, $cy + $in, $cx, $cy + $r, $cx - $in, $cy + $in, $cx - $r, $cy, $cx - $in, $cy - $in];
         imagefilledpolygon($img, $pts, 8, $color);
-    }}
+    }
+}

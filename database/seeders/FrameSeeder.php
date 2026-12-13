@@ -23,7 +23,7 @@ class FrameSeeder extends Seeder
             'Barbie HGN 2026 Denim',
             'Gingham Bear Teacher Day 2026',
             'Retro Window Collage',
-            'Kk Studio Navy Lace',
+            'Snapbox Navy Lace',
             'Best Friends Pink Gingham',
         ])->delete();
 
