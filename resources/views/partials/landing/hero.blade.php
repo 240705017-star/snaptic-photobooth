@@ -17,7 +17,7 @@
                 <span class="font-mono text-[10px] font-medium text-[#6E1F2F] uppercase tracking-[0.22em]">Koleksi Studio &bull; Self-Photo Booth</span>
             </div>
 
-            <h1 class="text-4xl sm:text-6xl font-semibold text-[#1B1416] leading-[1.08] tracking-tight">
+            <h1 class="font-serif text-4xl sm:text-6xl font-medium text-[#1B1416] leading-[1.08] tracking-tight">
                 Abadikan momen,<br>
                 <span class="font-serif italic font-normal text-[#6E1F2F] text-5xl sm:text-[68px]">dirancang rapi.</span>
             </h1>
