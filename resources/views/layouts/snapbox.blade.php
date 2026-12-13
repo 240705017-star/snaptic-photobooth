@@ -121,62 +121,66 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
 
-    <!-- Clean White Floating Pill Header -->
+    <!-- Clean White Floating Pill Header (Balanced 3-Column Symmetry) -->
     <header class="sticky top-0 z-50 pt-3.5 px-4 sm:px-6 pointer-events-none">
-        <div class="max-w-7xl mx-auto pointer-events-auto rounded-2xl bg-white/92 backdrop-blur-md border border-slate-200/90 shadow-[0_12px_30px_-8px_rgba(15,23,42,0.08)] px-3.5 sm:px-5 h-16 flex items-center justify-between gap-4">
+        <div class="max-w-7xl mx-auto pointer-events-auto rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-[0_10px_28px_-8px_rgba(15,23,42,0.08)] px-4 sm:px-5 h-16 grid grid-cols-2 md:grid-cols-3 items-center gap-4">
 
-            <!-- Left: Crisp Brand Emblem -->
-            <a href="{{ route('landing') }}" class="flex items-center gap-2.5 group shrink-0 pl-1">
-                <span class="w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-600 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition-colors">
-                    <x-snaptic-icon name="aperture" class="w-5 h-5 group-hover:rotate-45 transition-transform duration-500" />
-                </span>
-                <div class="flex items-center gap-2">
-                    <span class="font-display text-[21px] font-extrabold tracking-tight text-slate-900">Snaptic</span>
-                    <span class="hidden xl:inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 font-mono text-[9px] font-semibold tracking-widest text-slate-600 uppercase">Studio</span>
+            <!-- Left: Crisp Brand Identity -->
+            <div class="flex items-center justify-start">
+                <a href="{{ route('landing') }}" class="flex items-center gap-2.5 group shrink-0">
+                    <span class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-xs group-hover:bg-indigo-600 transition-colors">
+                        <x-snaptic-icon name="aperture" class="w-4.5 h-4.5 group-hover:rotate-45 transition-transform duration-500" />
+                    </span>
+                    <div class="flex items-center gap-2">
+                        <span class="font-display text-[20px] font-extrabold tracking-tight text-slate-900">Snaptic</span>
+                        <span class="hidden xl:inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200/80 font-mono text-[9px] font-semibold tracking-widest text-slate-500 uppercase">Studio</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Center: True-Centered Navigation Pill -->
+            <nav class="hidden md:flex items-center justify-center">
+                <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-100/90 border border-slate-200/75">
+                    @guest
+                        <a href="{{ route('landing') }}#beranda" data-spy="beranda" class="nav-tab is-active">
+                            <x-snaptic-icon name="home" class="w-3.5 h-3.5" />
+                            <span>Beranda</span>
+                        </a>
+                        <a href="{{ route('landing') }}#fitur" data-spy="fitur" class="nav-tab">
+                            <x-snaptic-icon name="sparkle" class="w-3.5 h-3.5" />
+                            <span>Fitur</span>
+                        </a>
+                        <a href="{{ route('landing') }}#showcase" data-spy="showcase" class="nav-tab">
+                            <x-snaptic-icon name="camera" class="w-3.5 h-3.5" />
+                            <span>Hasil Cetak</span>
+                        </a>
+                        <a href="{{ route('landing') }}#frame-populer" data-spy="frame-populer" class="nav-tab">
+                            <x-snaptic-icon name="frames" class="w-3.5 h-3.5" />
+                            <span>Katalog</span>
+                        </a>
+                    @else
+                        <a href="{{ route('landing') }}" class="nav-tab {{ request()->routeIs('landing') ? 'is-active' : '' }}">
+                            <x-snaptic-icon name="home" class="w-3.5 h-3.5" />
+                            <span>Beranda</span>
+                        </a>
+                        <a href="{{ route('frames.index') }}" class="nav-tab {{ request()->routeIs('frames.*') ? 'is-active' : '' }}">
+                            <x-snaptic-icon name="frames" class="w-3.5 h-3.5" />
+                            <span>Koleksi Frame</span>
+                        </a>
+                        <a href="{{ route('photobooth.booth') }}" class="nav-tab {{ request()->routeIs('photobooth.*') ? 'is-active' : '' }}">
+                            <x-snaptic-icon name="camera" class="w-3.5 h-3.5" />
+                            <span>Bilik Foto</span>
+                        </a>
+                        <a href="{{ route('gallery.index') }}" class="nav-tab {{ request()->routeIs('gallery.*') ? 'is-active' : '' }}">
+                            <x-snaptic-icon name="gallery" class="w-3.5 h-3.5" />
+                            <span>Galeri Saya</span>
+                        </a>
+                    @endguest
                 </div>
-            </a>
-
-            <!-- Center: Pill Group with Hover Box & Active Bottom Bar -->
-            <nav class="hidden md:flex items-center gap-1 p-1 rounded-xl bg-slate-100/90 border border-slate-200/80">
-                @guest
-                    <a href="{{ route('landing') }}#beranda" data-spy="beranda" class="nav-tab is-active">
-                        <x-snaptic-icon name="home" class="w-3.5 h-3.5" />
-                        <span>Beranda</span>
-                    </a>
-                    <a href="{{ route('landing') }}#fitur" data-spy="fitur" class="nav-tab">
-                        <x-snaptic-icon name="sparkle" class="w-3.5 h-3.5" />
-                        <span>Fitur Studio</span>
-                    </a>
-                    <a href="{{ route('landing') }}#showcase" data-spy="showcase" class="nav-tab">
-                        <x-snaptic-icon name="camera" class="w-3.5 h-3.5" />
-                        <span>Hasil Cetak</span>
-                    </a>
-                    <a href="{{ route('landing') }}#frame-populer" data-spy="frame-populer" class="nav-tab">
-                        <x-snaptic-icon name="frames" class="w-3.5 h-3.5" />
-                        <span>Katalog Frame</span>
-                    </a>
-                @else
-                    <a href="{{ route('landing') }}" class="nav-tab {{ request()->routeIs('landing') ? 'is-active' : '' }}">
-                        <x-snaptic-icon name="home" class="w-3.5 h-3.5" />
-                        <span>Beranda</span>
-                    </a>
-                    <a href="{{ route('frames.index') }}" class="nav-tab {{ request()->routeIs('frames.*') ? 'is-active' : '' }}">
-                        <x-snaptic-icon name="frames" class="w-3.5 h-3.5" />
-                        <span>Koleksi Frame</span>
-                    </a>
-                    <a href="{{ route('photobooth.booth') }}" class="nav-tab {{ request()->routeIs('photobooth.*') ? 'is-active' : '' }}">
-                        <x-snaptic-icon name="camera" class="w-3.5 h-3.5" />
-                        <span>Bilik Foto</span>
-                    </a>
-                    <a href="{{ route('gallery.index') }}" class="nav-tab {{ request()->routeIs('gallery.*') ? 'is-active' : '' }}">
-                        <x-snaptic-icon name="gallery" class="w-3.5 h-3.5" />
-                        <span>Galeri Saya</span>
-                    </a>
-                @endguest
             </nav>
 
-            <!-- Right: Quick Action CTA + Clean Profile Pill -->
-            <div class="flex items-center gap-2.5 shrink-0">
+            <!-- Right: Unified Action & Profile Capsule -->
+            <div class="flex items-center justify-end gap-2">
                 @guest
                     <a href="{{ route('login') }}" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
                         Masuk
@@ -186,27 +190,30 @@
                         <span>Mulai Foto</span>
                     </a>
                 @else
-                    <a href="{{ route('photobooth.booth') }}"
-                       class="btn-luxury-primary hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold">
-                        <x-snaptic-icon name="plus" class="w-3.5 h-3.5" />
-                        <span>Mulai Foto</span>
-                    </a>
+                    <!-- Unified Action + Account Capsule -->
+                    <div class="relative flex items-center gap-1.5 p-1 rounded-xl bg-slate-100/90 border border-slate-200/80" id="profile-dropdown-wrapper">
+                        <a href="{{ route('photobooth.booth') }}"
+                           class="btn-luxury-primary hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold">
+                            <x-snaptic-icon name="plus" class="w-3.5 h-3.5" />
+                            <span>Mulai Foto</span>
+                        </a>
 
-                    <!-- Profile Avatar Dropdown (Admin tucked neatly inside) -->
-                    <div class="relative" id="profile-dropdown-wrapper">
                         @php
                             $words = explode(' ', trim(auth()->user()->name));
                             $initials = strtoupper(substr($words[0], 0, 1) . (isset($words[1]) ? substr($words[1], 0, 1) : ''));
                         @endphp
                         <button type="button" id="profile-dropdown-btn"
-                                class="flex items-center gap-2 p-1 pr-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-indigo-300 transition cursor-pointer">
-                            <span class="relative w-8 h-8 rounded-lg bg-indigo-600 text-white font-mono font-semibold text-xs flex items-center justify-center">
+                                class="flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-lg bg-white border border-slate-200/90 hover:border-slate-300 shadow-2xs transition cursor-pointer">
+                            <span class="relative w-6 h-6 rounded-md bg-slate-900 text-white font-mono font-semibold text-[10px] flex items-center justify-center">
                                 {{ $initials }}
                                 @if(auth()->user()->role === 'admin')
-                                    <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-white" title="Admin Studio"></span>
+                                    <span class="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white" title="Admin Studio"></span>
                                 @endif
                             </span>
-                            <span class="hidden lg:inline text-xs font-semibold text-slate-700 max-w-[85px] truncate">{{ $words[0] }}</span>
+                            <span class="hidden lg:inline text-xs font-semibold text-slate-800 max-w-[80px] truncate">{{ $words[0] }}</span>
+                            <svg class="w-3 h-3 text-slate-400" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/>
+                            </svg>
                         </button>
 
                         <div id="profile-dropdown-menu" class="hidden absolute right-0 top-full pt-2.5 w-60 z-50">

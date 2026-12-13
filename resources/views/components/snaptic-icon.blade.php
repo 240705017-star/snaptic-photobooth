@@ -15,10 +15,8 @@
 
     @case('home')
         <svg {{ $attributes->merge(['class' => $class]) }} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/>
-            <rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/>
-            <rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/>
-            <rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>
+            <path d="M3 10.5 12 3l9 7.5"/>
+            <path d="M5.5 9.5V19a1.5 1.5 0 0 0 1.5 1.5h10A1.5 1.5 0 0 0 18.5 19V9.5"/>
         </svg>
         @break
 
