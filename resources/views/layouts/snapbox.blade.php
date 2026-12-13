@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Snaptic — Maison de Photographie')</title>
+    <title>@yield('title', 'Snaptic — Photobooth Studio')</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,soft,wght@0,9..144,100,500;0,9..144,100,700;1,9..144,100,400;1,9..144,100,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,soft,wght@0,9..144,100,600;0,9..144,100,700;1,9..144,100,500;1,9..144,100,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
@@ -25,41 +25,41 @@
     <style>
         body {
             background:
-                radial-gradient(ellipse 75% 40% at 50% -4%, rgba(88, 18, 36, 0.34) 0%, transparent 65%),
-                radial-gradient(circle at 85% 45%, rgba(255, 255, 255, 0.025) 0%, transparent 50%),
-                linear-gradient(180deg, #0E070A 0%, #080507 52%, #050405 100%);
-            background-color: #050405;
-            color: #F4F4F6;
+                radial-gradient(ellipse 72% 40% at 50% -4%, rgba(244, 114, 128, 0.16) 0%, transparent 65%),
+                radial-gradient(circle at 86% 42%, rgba(167, 139, 250, 0.08) 0%, transparent 48%),
+                linear-gradient(180deg, #130D12 0%, #0C090C 52%, #080608 100%);
+            background-color: #080608;
+            color: #FAF7F9;
             overflow-x: hidden;
         }
-        /* Brushed Titanium / Platinum Silver Gradient (Zero Yellow) */
-        .text-gold-gradient {
-            background: linear-gradient(135deg, #FFFFFF 0%, #D4D7DF 52%, #8E93A2 100%);
+        /* Playful Editorial Coral-Peach Gradient */
+        .text-studio-gradient {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F9A8B4 52%, #F47280 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        /* Crisp Studio Glass Card */
+        /* Tactile Soft-Dark Studio Card */
         .luxury-card {
-            background: linear-gradient(165deg, rgba(24, 18, 22, 0.92) 0%, rgba(13, 10, 13, 0.96) 72%, rgba(9, 7, 9, 0.99) 100%);
+            background: linear-gradient(165deg, rgba(28, 21, 27, 0.92) 0%, rgba(17, 13, 17, 0.96) 72%, rgba(12, 9, 12, 0.99) 100%);
             border: 1px solid rgba(255, 255, 255, 0.09);
             box-shadow:
-                0 22px 44px -14px rgba(0, 0, 0, 0.95),
+                0 22px 44px -14px rgba(0, 0, 0, 0.9),
                 inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
             transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
         }
         .luxury-card:hover {
             transform: translateY(-3px);
-            border-color: rgba(255, 255, 255, 0.28);
+            border-color: rgba(244, 114, 128, 0.42);
             box-shadow:
-                0 28px 52px -12px rgba(0, 0, 0, 0.98),
-                inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+                0 28px 52px -12px rgba(0, 0, 0, 0.95),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
         }
-        /* Pure Alabaster & Silver Studio Button */
+        /* Crisp Ivory & Coral-Rose Studio Button */
         .btn-luxury-primary {
-            background: linear-gradient(135deg, #FFFFFF 0%, #ECEEF2 55%, #D5D8E0 100%);
-            color: #09090B;
+            background: linear-gradient(135deg, #FFFFFF 0%, #FFF1F3 58%, #FBCFE8 100%);
+            color: #140B10;
             box-shadow:
-                0 12px 26px -6px rgba(0, 0, 0, 0.9),
+                0 12px 26px -6px rgba(0, 0, 0, 0.85),
                 inset 0 1px 0 0 #FFFFFF;
             transition: transform 0.18s ease, filter 0.18s ease;
         }
@@ -80,7 +80,7 @@
     </style>
     @stack('styles')
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-[#D4D7DF] selection:text-[#140106]">
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#F47280] selection:text-white">
 
     @php
         $currentScreen = match(true) {
@@ -95,23 +95,23 @@
     @endphp
 
     <!-- Single-Row Editorial Sticky Navbar -->
-    <header class="sticky top-0 z-50 border-b border-white/[0.07] bg-[#080608]/92 backdrop-blur-md">
+    <header class="sticky top-0 z-50 border-b border-white/[0.08] bg-[#0D090C]/92 backdrop-blur-md">
         <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
-            <!-- Left: Precision Aperture Brand + Active Screen Indicator -->
+            <!-- Left: Solid HD Lens Emblem + Brand + Active Screen Pill -->
             <div class="flex items-center gap-4 min-w-0">
                 <a href="{{ route('landing') }}" class="flex items-center gap-3 group shrink-0">
-                    <span class="w-8 h-8 rounded-full border border-[#D4D7DF]/35 bg-[#141115] flex items-center justify-center text-[#D4D7DF] group-hover:border-[#FFFFFF] transition-colors">
-                        <x-snaptic-icon name="aperture" class="w-4 h-4 group-hover:rotate-45 transition-transform duration-500" />
+                    <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#F47280] to-[#E11D48] text-white flex items-center justify-center shadow-[0_6px_16px_rgba(225,29,72,0.35)] group-hover:scale-105 transition-transform">
+                        <x-snaptic-icon name="aperture" class="w-5 h-5" />
                     </span>
                     <div class="flex items-baseline gap-2">
-                        <span class="font-serif italic text-xl font-bold tracking-tight text-[#FFFFFF]">Snaptic</span>
-                        <span class="hidden sm:inline font-mono text-[9px] tracking-[0.26em] text-[#D4D7DF]/65 uppercase">Atelier</span>
+                        <span class="font-serif italic text-[21px] font-bold tracking-tight text-white">Snaptic</span>
+                        <span class="hidden sm:inline font-mono text-[9px] tracking-[0.26em] text-[#F9A8B4] uppercase">Studio</span>
                     </div>
                 </a>
 
                 <div class="hidden lg:flex items-center gap-2 pl-4 border-l border-white/10 font-mono text-[11px]">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#D4D7DF]"></span>
-                    <span id="active-screen-label" class="text-[#A1A1AA]">{{ $currentScreen }}</span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#F47280]"></span>
+                    <span id="active-screen-label" class="text-zinc-300">{{ $currentScreen }}</span>
                 </div>
             </div>
 
@@ -119,28 +119,28 @@
             <nav class="flex items-center gap-7 text-[13px] font-medium">
                 @guest
                     <a href="{{ route('landing') }}#beranda" data-spy="beranda"
-                       class="nav-item relative py-5 text-[#FFFFFF] transition">
+                       class="nav-item relative py-5 text-white transition">
                         Beranda
-                        <span class="spy-bar absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#D4D7DF] rounded-full transition-opacity"></span>
+                        <span class="spy-bar absolute bottom-0 left-0 right-0 h-[2px] bg-[#F47280] rounded-full transition-opacity"></span>
                     </a>
                     <a href="{{ route('landing') }}#fitur" data-spy="fitur"
-                       class="nav-item relative py-5 text-[#A1A1AA] hover:text-[#FFFFFF] hidden md:inline transition">
+                       class="nav-item relative py-5 text-zinc-400 hover:text-white hidden md:inline transition">
                         Fitur Studio
-                        <span class="spy-bar opacity-0 absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#D4D7DF] rounded-full transition-opacity"></span>
+                        <span class="spy-bar opacity-0 absolute bottom-0 left-0 right-0 h-[2px] bg-[#F47280] rounded-full transition-opacity"></span>
                     </a>
                     <a href="{{ route('landing') }}#showcase" data-spy="showcase"
-                       class="nav-item relative py-5 text-[#A1A1AA] hover:text-[#FFFFFF] hidden md:inline transition">
+                       class="nav-item relative py-5 text-zinc-400 hover:text-white hidden md:inline transition">
                         Hasil Cetak
-                        <span class="spy-bar opacity-0 absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#D4D7DF] rounded-full transition-opacity"></span>
+                        <span class="spy-bar opacity-0 absolute bottom-0 left-0 right-0 h-[2px] bg-[#F47280] rounded-full transition-opacity"></span>
                     </a>
                     <a href="{{ route('landing') }}#frame-populer" data-spy="frame-populer"
-                       class="nav-item relative py-5 text-[#A1A1AA] hover:text-[#FFFFFF] hidden sm:inline transition">
+                       class="nav-item relative py-5 text-zinc-400 hover:text-white hidden sm:inline transition">
                         Katalog
-                        <span class="spy-bar opacity-0 absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#D4D7DF] rounded-full transition-opacity"></span>
+                        <span class="spy-bar opacity-0 absolute bottom-0 left-0 right-0 h-[2px] bg-[#F47280] rounded-full transition-opacity"></span>
                     </a>
 
                     <div class="flex items-center gap-2 pl-2">
-                        <a href="{{ route('login') }}" class="px-3.5 py-1.5 rounded-full text-[#D4D4D8] hover:text-white transition">
+                        <a href="{{ route('login') }}" class="px-3.5 py-1.5 rounded-full text-zinc-200 hover:text-white transition">
                             Masuk
                         </a>
                         <a href="{{ route('register') }}" class="btn-luxury-primary px-4 py-1.5 rounded-full text-xs font-bold">
@@ -149,31 +149,31 @@
                     </div>
                 @else
                     <a href="{{ route('landing') }}"
-                       class="relative py-5 transition {{ request()->routeIs('landing') ? 'text-[#FFFFFF] font-semibold' : 'text-[#A1A1AA] hover:text-[#FFFFFF]' }}">
+                       class="relative py-5 transition {{ request()->routeIs('landing') ? 'text-white font-semibold' : 'text-zinc-400 hover:text-white' }}">
                         Beranda
                         @if(request()->routeIs('landing'))
-                            <span class="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#D4D7DF] rounded-full"></span>
+                            <span class="absolute bottom-0 left-0 right-0 h-[2px] bg-[#F47280] rounded-full"></span>
                         @endif
                     </a>
                     <a href="{{ route('frames.index') }}"
-                       class="relative py-5 transition {{ request()->routeIs('frames.*') ? 'text-[#FFFFFF] font-semibold' : 'text-[#A1A1AA] hover:text-[#FFFFFF]' }}">
+                       class="relative py-5 transition {{ request()->routeIs('frames.*') ? 'text-white font-semibold' : 'text-zinc-400 hover:text-white' }}">
                         Koleksi Frame
                         @if(request()->routeIs('frames.*'))
-                            <span class="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#D4D7DF] rounded-full"></span>
+                            <span class="absolute bottom-0 left-0 right-0 h-[2px] bg-[#F47280] rounded-full"></span>
                         @endif
                     </a>
                     <a href="{{ route('photobooth.booth') }}"
-                       class="relative py-5 transition {{ request()->routeIs('photobooth.*') ? 'text-[#FFFFFF] font-semibold' : 'text-[#A1A1AA] hover:text-[#FFFFFF]' }}">
+                       class="relative py-5 transition {{ request()->routeIs('photobooth.*') ? 'text-white font-semibold' : 'text-zinc-400 hover:text-white' }}">
                         Bilik Foto
                         @if(request()->routeIs('photobooth.*'))
-                            <span class="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#D4D7DF] rounded-full"></span>
+                            <span class="absolute bottom-0 left-0 right-0 h-[2px] bg-[#F47280] rounded-full"></span>
                         @endif
                     </a>
                     <a href="{{ route('gallery.index') }}"
-                       class="relative py-5 transition {{ request()->routeIs('gallery.*') ? 'text-[#FFFFFF] font-semibold' : 'text-[#A1A1AA] hover:text-[#FFFFFF]' }}">
+                       class="relative py-5 transition {{ request()->routeIs('gallery.*') ? 'text-white font-semibold' : 'text-zinc-400 hover:text-white' }}">
                         Galeri Saya
                         @if(request()->routeIs('gallery.*'))
-                            <span class="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#D4D7DF] rounded-full"></span>
+                            <span class="absolute bottom-0 left-0 right-0 h-[2px] bg-[#F47280] rounded-full"></span>
                         @endif
                     </a>
 
@@ -184,29 +184,29 @@
                             $initials = strtoupper(substr($words[0], 0, 1) . (isset($words[1]) ? substr($words[1], 0, 1) : ''));
                         @endphp
                         <button type="button" id="profile-dropdown-btn"
-                                class="flex items-center gap-2 pl-2.5 pr-1.5 py-1 rounded-full bg-[#110E12] border border-white/10 hover:border-[#D4D7DF]/40 transition cursor-pointer">
-                            <span class="hidden sm:inline text-xs text-[#D4D4D8] max-w-[90px] truncate">{{ $words[0] }}</span>
-                            <span class="w-7 h-7 rounded-full bg-[#1E1920] text-[#D4D7DF] font-mono font-semibold text-[11px] flex items-center justify-center">
+                                class="flex items-center gap-2 pl-2.5 pr-1.5 py-1 rounded-full bg-[#191318] border border-white/10 hover:border-[#F47280]/50 transition cursor-pointer">
+                            <span class="hidden sm:inline text-xs text-zinc-200 max-w-[90px] truncate">{{ $words[0] }}</span>
+                            <span class="w-7 h-7 rounded-full bg-[#F47280]/20 text-[#F9A8B4] font-mono font-semibold text-[11px] flex items-center justify-center">
                                 {{ $initials }}
                             </span>
                         </button>
 
                         <div id="profile-dropdown-menu" class="hidden absolute right-0 top-full pt-2 w-56 z-50">
-                            <div class="bg-[#140207] border border-white/12 rounded-2xl shadow-[0_24px_48px_rgba(0,0,0,0.96)] py-1.5 overflow-hidden">
+                            <div class="bg-[#151014] border border-white/12 rounded-2xl shadow-[0_24px_48px_rgba(0,0,0,0.95)] py-1.5 overflow-hidden">
                                 <div class="px-4 py-2.5 border-b border-white/[0.08]">
                                     <div class="flex items-center justify-between gap-2">
-                                        <p class="text-xs font-semibold text-[#FFFFFF] truncate">{{ auth()->user()->name }}</p>
+                                        <p class="text-xs font-semibold text-white truncate">{{ auth()->user()->name }}</p>
                                         @if(auth()->user()->role === 'admin')
-                                            <span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-white/[0.06] text-[#D4D7DF]">ADMIN</span>
+                                            <span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-[#F47280]/15 text-[#F9A8B4]">ADMIN</span>
                                         @endif
                                     </div>
-                                    <p class="font-mono text-[10px] text-[#71717A] truncate mt-0.5">{{ auth()->user()->email }}</p>
+                                    <p class="font-mono text-[10px] text-zinc-400 truncate mt-0.5">{{ auth()->user()->email }}</p>
                                 </div>
 
                                 @if(auth()->user()->role === 'admin')
                                     <div class="p-1.5 border-b border-white/[0.08]">
                                         <a href="{{ route('admin.dashboard') }}"
-                                           class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-[#D4D7DF] hover:bg-white/[0.05] transition">
+                                           class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-[#F9A8B4] hover:bg-white/[0.05] transition">
                                             <span>Panel Admin Studio</span>
                                             <span class="font-mono">&rarr;</span>
                                         </a>
@@ -242,19 +242,19 @@
     </main>
 
     <!-- Footer Studio -->
-    <footer class="border-t border-white/[0.07] bg-[#050405] mt-24">
+    <footer class="border-t border-white/[0.08] bg-[#080608] mt-24">
         <div class="max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
             <div class="flex items-center gap-3">
-                <span class="w-7 h-7 rounded-full border border-[#D4D7DF]/35 bg-[#141115] flex items-center justify-center text-[#D4D7DF]">
-                    <x-snaptic-icon name="aperture" class="w-3.5 h-3.5" />
+                <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#F47280] to-[#E11D48] text-white flex items-center justify-center">
+                    <x-snaptic-icon name="aperture" class="w-4 h-4" />
                 </span>
                 <div>
-                    <span class="font-serif italic text-base font-bold text-[#FFFFFF]">Snaptic</span>
-                    <span class="font-mono text-[10px] text-[#71717A] tracking-[0.2em] uppercase ml-2">Maison Atelier</span>
+                    <span class="font-serif italic text-base font-bold text-white">Snaptic</span>
+                    <span class="font-mono text-[10px] text-zinc-400 tracking-[0.2em] uppercase ml-2">Photobooth Studio</span>
                 </div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-center gap-5 font-mono text-xs text-[#71717A]">
+            <div class="flex flex-wrap items-center justify-center gap-5 font-mono text-xs text-zinc-400">
                 <span>1200 &times; 1750 Twin Strip</span>
                 <span class="text-white/20">&bull;</span>
                 <span>Live Motion &amp; QR</span>
@@ -294,8 +294,8 @@
                     });
                     spyLinks.forEach(link => {
                         const active = link.dataset.spy === current;
-                        link.classList.toggle('text-[#FFFFFF]', active);
-                        link.classList.toggle('text-[#A1A1AA]', !active);
+                        link.classList.toggle('text-white', active);
+                        link.classList.toggle('text-zinc-400', !active);
                         const bar = link.querySelector('.spy-bar');
                         if (bar) bar.classList.toggle('opacity-0', !active);
                     });
