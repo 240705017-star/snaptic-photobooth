@@ -1,3 +1,12 @@
+@php
+    $safeTotalFrames = $totalFrames ?? (isset($frames) ? count($frames) : (isset($featuredFrames) ? count($featuredFrames) : 14));
+    $safePortraits = $samplePortraits ?? [
+        'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80',
+        'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=500&q=80',
+        'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=500&q=80',
+        'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80',
+    ];
+@endphp
 <section id="beranda" class="relative max-w-7xl mx-auto px-6 pt-12 pb-20 lg:pt-16 lg:pb-24">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <!-- Left Copy -->
@@ -32,7 +41,7 @@
 
             <div class="grid grid-cols-3 gap-6 pt-6 border-t border-slate-200/80 max-w-md">
                 <div>
-                    <div class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">0{{ $totalFrames }}+</div>
+                    <div class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">0{{ $safeTotalFrames }}+</div>
                     <div class="font-mono text-[10px] font-medium text-slate-500 uppercase tracking-wider mt-1">Koleksi Frame</div>
                 </div>
                 <div>
@@ -75,7 +84,7 @@
 
                     <div id="demo-strip" class="animate-float w-44 p-2.5 rounded-xl shadow-[0_18px_36px_-8px_rgba(15,23,42,0.18)] border border-slate-200/70 transition-all duration-300" style="background-color: #FFFFFF;">
                         <div class="space-y-1.5">
-                            @foreach(array_slice($samplePortraits, 0, 3) as $idx => $imgUrl)
+                            @foreach(array_slice($safePortraits, 0, 3) as $idx => $imgUrl)
                                 <div class="aspect-[16/10] rounded-lg overflow-hidden bg-slate-200">
                                     <img src="{{ $imgUrl }}" alt="Demo Pose {{ $idx + 1 }}" loading="lazy"
                                          class="demo-photo w-full h-full object-cover transition-all duration-300">

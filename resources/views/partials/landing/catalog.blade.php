@@ -1,3 +1,8 @@
+@php
+    $frameList = $featuredFrames ?? $frames ?? $popularFrames ?? collect();
+    $frameCount = $totalFrames ?? (is_countable($frameList) ? count($frameList) : 0);
+@endphp
+
 <section id="frame-populer" class="max-w-7xl mx-auto px-6 pb-24">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
         <div>
@@ -6,19 +11,20 @@
         </div>
         <a href="{{ auth()->check() ? route('frames.index') : route('login') }}"
            class="font-mono text-xs font-semibold text-indigo-600 hover:text-indigo-800 inline-flex items-center gap-2">
-            <span>Jelajahi Semua ({{ $totalFrames }})</span>
+            <span>Jelajahi Semua ({{ $frameCount }})</span>
             <span>&rarr;</span>
         </a>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        @forelse($featuredFrames as $frame)
+        @forelse($frameList as $frame)
             <div class="luxury-card rounded-3xl p-4 flex flex-col">
                 <div class="relative aspect-[3/4] rounded-2xl bg-slate-100 border border-slate-200/70 overflow-hidden mb-4 flex items-center justify-center p-3">
-                    <img src="{{ $frame->preview_image_url }}" alt="{{ $frame->name }}" loading="lazy"
+                    <img src="{{ $frame->preview_image_url ?? $frame->image_url ?? asset('storage/' . ($frame->image_path ?? '')) }}"
+                         alt="{{ $frame->name }}" loading="lazy"
                          class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300">
                     <span class="absolute top-3 right-3 font-mono text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white/95 border border-slate-200 text-slate-800 shadow-xs">
-                        {{ $frame->total_slots }} Pose
+                        {{ $frame->total_slots ?? $frame->slots ?? 4 }} Pose
                     </span>
                 </div>
 
