@@ -98,6 +98,16 @@
             50% { transform: translate3d(0, -6px, 0) rotate(1.2deg); }
         }
         .animate-float { animation: floatY 6s ease-in-out infinite; }
+            .snaptic-logo-spin {
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .group:hover .snaptic-logo-spin {
+            transform: rotate(180deg);
+        }
+        .group:active .snaptic-logo-spin {
+            transform: rotate(360deg) scale(0.92);
+            transition-duration: 0.3s;
+        }
     </style>
     @stack('styles')
     <style>
@@ -124,11 +134,31 @@
         .group:hover .snaptic-frame-shadow {
             box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
         }
+            .snaptic-logo-spin {
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .group:hover .snaptic-logo-spin {
+            transform: rotate(180deg);
+        }
+        .group:active .snaptic-logo-spin {
+            transform: rotate(360deg) scale(0.92);
+            transition-duration: 0.3s;
+        }
     </style>
     <style>
         .snaptic-navbar-shadow {
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
             transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+            .snaptic-logo-spin {
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .group:hover .snaptic-logo-spin {
+            transform: rotate(180deg);
+        }
+        .group:active .snaptic-logo-spin {
+            transform: rotate(360deg) scale(0.92);
+            transition-duration: 0.3s;
         }
     </style>
 </head>
@@ -143,7 +173,7 @@
             <!-- Kiri: Brand / Logo (Playfair Display + Aksen Gold #C8A45D) -->
             <a href="{{ url('/') }}" class="inline-flex items-center gap-3 group shrink-0">
                 <span class="w-9 h-9 rounded-full bg-[#800020] flex items-center justify-center ring-1 ring-[#C8A45D]/60 group-hover:bg-[#59000A] transition-colors duration-300">
-                    <x-snaptic-icon name="aperture" class="w-4 h-4 text-[#C8A45D]" />
+                    <x-snaptic-icon name="aperture" class="w-4 h-4 text-[#C8A45D] snaptic-logo-spin" />
                 </span>
                 <span class="flex items-baseline gap-2">
                     <span class="font-serif italic text-2xl font-medium tracking-tight text-[#141B34]">Snaptic</span>
@@ -238,7 +268,7 @@
         <div class="max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
             <div class="flex items-center gap-3">
                 <span class="w-8 h-8 rounded-xl bg-[#800020] text-[#F8F8F6] flex items-center justify-center">
-                    <x-snaptic-icon name="aperture" class="w-4 h-4" />
+                    <x-snaptic-icon name="aperture" class="w-4 h-4 snaptic-logo-spin" />
                 </span>
                 <div>
                     <span class="font-serif italic text-xl text-[#141B34]">Snaptic</span>
