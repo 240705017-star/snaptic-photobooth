@@ -8,7 +8,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
@@ -25,74 +25,67 @@
     </script>
     <style>
         body {
-            background-color: #FAFAFC;
-            background-image:
-                radial-gradient(ellipse 75% 40% at 50% -5%, rgba(99, 102, 241, 0.08) 0%, transparent 65%),
-                radial-gradient(#E2E8F0 0.85px, transparent 0.85px);
-            background-size: 100% 100%, 22px 22px;
-            color: #111827;
+            background-color: #FAFAFA;
+            background-image: radial-gradient(#E4E4E7 0.9px, transparent 0.9px);
+            background-size: 20px 20px;
+            color: #09090B;
             overflow-x: hidden;
         }
-        /* Gen-Z Fresh Indigo-Slate Gradient */
+        /* Clean Gen-Z Monochrome Charcoal-Graphite Gradient */
         .text-studio-gradient {
-            background: linear-gradient(135deg, #111827 0%, #4F46E5 55%, #0EA5E9 100%);
+            background: linear-gradient(135deg, #09090B 0%, #3F3F46 55%, #71717A 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        /* Clean White Tactile Card */
+        /* Crisp White Studio Card */
         .luxury-card {
             background: #FFFFFF;
-            border: 1px solid #E5E7EB;
-            box-shadow:
-                0 14px 32px -12px rgba(15, 23, 42, 0.08),
-                0 2px 6px -1px rgba(15, 23, 42, 0.04);
-            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+            border: 1px solid #E4E4E7;
+            box-shadow: 0 12px 28px -10px rgba(9, 9, 11, 0.06);
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
         .luxury-card:hover {
-            transform: translateY(-3px);
-            border-color: #C7D2FE;
-            box-shadow:
-                0 22px 40px -12px rgba(79, 70, 229, 0.12),
-                0 4px 12px -2px rgba(15, 23, 42, 0.05);
+            transform: translateY(-2px);
+            border-color: #A1A1AA;
+            box-shadow: 0 18px 36px -12px rgba(9, 9, 11, 0.10);
         }
-        /* Crisp Charcoal Primary Button */
+        /* Solid Obsidian Primary Button */
         .btn-luxury-primary {
-            background: #111827;
+            background: #09090B;
             color: #FFFFFF;
-            box-shadow: 0 10px 22px -6px rgba(17, 24, 39, 0.35);
-            transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+            box-shadow: 0 6px 16px -4px rgba(9, 9, 11, 0.28);
+            transition: transform 0.15s ease, background-color 0.15s ease;
         }
-        .btn-luxury-primary:hover {
-            background: #1F2937;
-            box-shadow: 0 14px 26px -6px rgba(79, 70, 229, 0.28);
-        }
+        .btn-luxury-primary:hover { background: #27272A; }
         .btn-luxury-primary:active { transform: scale(0.97); }
 
-        /* Nav Tab: Kotak saat di-hover, Kotak Putih + Les Pembeda saat Active */
+        /* Nav Tab: Single-Line, Sharp Text, Hover Box & Obsidian Active Bottom Bar */
         .nav-tab {
             position: relative;
             display: inline-flex;
             align-items: center;
             gap: 0.45rem;
-            padding: 0.5rem 0.9rem;
-            border-radius: 0.75rem;
+            padding: 0.5rem 0.95rem;
+            border-radius: 0.65rem;
             border: 1px solid transparent;
-            color: #64748B;
+            color: #3F3F46;
             font-size: 0.8125rem;
             font-weight: 600;
-            transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+            white-space: nowrap;
+            line-height: 1;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
         }
         .nav-tab:hover {
-            color: #111827;
+            color: #09090B;
             background-color: #FFFFFF;
-            border-color: #E2E8F0;
+            border-color: #D4D4D8;
         }
         .nav-tab.is-active {
-            color: #111827;
+            color: #09090B;
             font-weight: 700;
             background-color: #FFFFFF;
-            border-color: #CBD5E1;
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+            border-color: #D4D4D8;
+            box-shadow: 0 2px 8px rgba(9, 9, 11, 0.06);
         }
         .nav-tab.is-active::after {
             content: '';
@@ -102,7 +95,7 @@
             bottom: -1px;
             height: 2.5px;
             border-radius: 9999px;
-            background: #4F46E5;
+            background: #09090B;
         }
 
         @keyframes floatY {
@@ -119,126 +112,121 @@
     </style>
     @stack('styles')
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
+<body class="min-h-screen flex flex-col antialiased selection:bg-zinc-900 selection:text-white">
 
-    <!-- Clean White Floating Pill Header (Balanced 3-Column Symmetry) -->
+    <!-- Clean Gen-Z Monochrome Floating Pill Header -->
     <header class="sticky top-0 z-50 pt-3.5 px-4 sm:px-6 pointer-events-none">
-        <div class="max-w-7xl mx-auto pointer-events-auto rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-[0_10px_28px_-8px_rgba(15,23,42,0.08)] px-4 sm:px-5 h-16 grid grid-cols-2 md:grid-cols-3 items-center gap-4">
+        <div class="max-w-7xl mx-auto pointer-events-auto rounded-2xl bg-white/95 backdrop-blur-md border border-zinc-200 shadow-[0_8px_24px_-6px_rgba(9,9,11,0.07)] px-4 sm:px-5 h-16 flex items-center justify-between gap-4">
 
             <!-- Left: Crisp Brand Identity -->
-            <div class="flex items-center justify-start">
-                <a href="{{ route('landing') }}" class="flex items-center gap-2.5 group shrink-0">
-                    <span class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-xs group-hover:bg-indigo-600 transition-colors">
-                        <x-snaptic-icon name="aperture" class="w-4.5 h-4.5 group-hover:rotate-45 transition-transform duration-500" />
-                    </span>
-                    <div class="flex items-center gap-2">
-                        <span class="font-display text-[20px] font-extrabold tracking-tight text-slate-900">Snaptic</span>
-                        <span class="hidden xl:inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200/80 font-mono text-[9px] font-semibold tracking-widest text-slate-500 uppercase">Studio</span>
-                    </div>
-                </a>
-            </div>
-
-            <!-- Center: True-Centered Navigation Pill -->
-            <nav class="hidden md:flex items-center justify-center">
-                <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-100/90 border border-slate-200/75">
-                    @guest
-                        <a href="{{ route('landing') }}#beranda" data-spy="beranda" class="nav-tab is-active">
-                            <x-snaptic-icon name="home" class="w-3.5 h-3.5" />
-                            <span>Beranda</span>
-                        </a>
-                        <a href="{{ route('landing') }}#fitur" data-spy="fitur" class="nav-tab">
-                            <x-snaptic-icon name="sparkle" class="w-3.5 h-3.5" />
-                            <span>Fitur</span>
-                        </a>
-                        <a href="{{ route('landing') }}#showcase" data-spy="showcase" class="nav-tab">
-                            <x-snaptic-icon name="camera" class="w-3.5 h-3.5" />
-                            <span>Hasil Cetak</span>
-                        </a>
-                        <a href="{{ route('landing') }}#frame-populer" data-spy="frame-populer" class="nav-tab">
-                            <x-snaptic-icon name="frames" class="w-3.5 h-3.5" />
-                            <span>Katalog</span>
-                        </a>
-                    @else
-                        <a href="{{ route('landing') }}" class="nav-tab {{ request()->routeIs('landing') ? 'is-active' : '' }}">
-                            <x-snaptic-icon name="home" class="w-3.5 h-3.5" />
-                            <span>Beranda</span>
-                        </a>
-                        <a href="{{ route('frames.index') }}" class="nav-tab {{ request()->routeIs('frames.*') ? 'is-active' : '' }}">
-                            <x-snaptic-icon name="frames" class="w-3.5 h-3.5" />
-                            <span>Koleksi Frame</span>
-                        </a>
-                        <a href="{{ route('photobooth.booth') }}" class="nav-tab {{ request()->routeIs('photobooth.*') ? 'is-active' : '' }}">
-                            <x-snaptic-icon name="camera" class="w-3.5 h-3.5" />
-                            <span>Bilik Foto</span>
-                        </a>
-                        <a href="{{ route('gallery.index') }}" class="nav-tab {{ request()->routeIs('gallery.*') ? 'is-active' : '' }}">
-                            <x-snaptic-icon name="gallery" class="w-3.5 h-3.5" />
-                            <span>Galeri Saya</span>
-                        </a>
-                    @endguest
+            <a href="{{ route('landing') }}" class="flex items-center gap-2.5 group shrink-0">
+                <span class="w-9 h-9 rounded-xl bg-zinc-950 text-white flex items-center justify-center group-hover:bg-zinc-800 transition-colors">
+                    <x-snaptic-icon name="aperture" class="w-5 h-5 group-hover:rotate-45 transition-transform duration-500" />
+                </span>
+                <div class="flex items-center gap-2">
+                    <span class="font-display text-[20px] font-extrabold tracking-tight text-zinc-950">Snaptic</span>
+                    <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md bg-zinc-100 border border-zinc-200 font-mono text-[9px] font-semibold tracking-widest text-zinc-700 uppercase">Studio</span>
                 </div>
+            </a>
+
+            <!-- Center: Single-Line Pill Navigation (Hover Box + Obsidian Active Bar) -->
+            <nav class="hidden md:flex items-center gap-1 p-1 rounded-xl bg-zinc-100 border border-zinc-200/80 shrink-0">
+                @guest
+                    <a href="{{ route('landing') }}#beranda" data-spy="beranda" class="nav-tab is-active">
+                        <x-snaptic-icon name="home" class="w-3.5 h-3.5" />
+                        <span>Beranda</span>
+                    </a>
+                    <a href="{{ route('landing') }}#fitur" data-spy="fitur" class="nav-tab">
+                        <x-snaptic-icon name="sparkle" class="w-3.5 h-3.5" />
+                        <span>Fitur</span>
+                    </a>
+                    <a href="{{ route('landing') }}#showcase" data-spy="showcase" class="nav-tab">
+                        <x-snaptic-icon name="camera" class="w-3.5 h-3.5" />
+                        <span>Hasil Cetak</span>
+                    </a>
+                    <a href="{{ route('landing') }}#frame-populer" data-spy="frame-populer" class="nav-tab">
+                        <x-snaptic-icon name="frames" class="w-3.5 h-3.5" />
+                        <span>Katalog</span>
+                    </a>
+                @else
+                    <a href="{{ route('landing') }}" class="nav-tab {{ request()->routeIs('landing') ? 'is-active' : '' }}">
+                        <x-snaptic-icon name="home" class="w-3.5 h-3.5" />
+                        <span>Beranda</span>
+                    </a>
+                    <a href="{{ route('frames.index') }}" class="nav-tab {{ request()->routeIs('frames.*') ? 'is-active' : '' }}">
+                        <x-snaptic-icon name="frames" class="w-3.5 h-3.5" />
+                        <span>Katalog Frame</span>
+                    </a>
+                    <a href="{{ route('photobooth.booth') }}" class="nav-tab {{ request()->routeIs('photobooth.*') ? 'is-active' : '' }}">
+                        <x-snaptic-icon name="camera" class="w-3.5 h-3.5" />
+                        <span>Bilik Foto</span>
+                    </a>
+                    <a href="{{ route('gallery.index') }}" class="nav-tab {{ request()->routeIs('gallery.*') ? 'is-active' : '' }}">
+                        <x-snaptic-icon name="gallery" class="w-3.5 h-3.5" />
+                        <span>Galeri Saya</span>
+                    </a>
+                @endguest
             </nav>
 
-            <!-- Right: Unified Action & Profile Capsule -->
-            <div class="flex items-center justify-end gap-2">
+            <!-- Right: Clean Action Button & Minimalist Account Pill -->
+            <div class="flex items-center gap-2.5 shrink-0">
                 @guest
-                    <a href="{{ route('login') }}" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+                    <a href="{{ route('login') }}" class="px-3.5 py-2 rounded-xl text-xs font-bold text-zinc-700 hover:text-zinc-950 hover:bg-zinc-100 whitespace-nowrap transition">
                         Masuk
                     </a>
-                    <a href="{{ route('register') }}" class="btn-luxury-primary inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold">
+                    <a href="{{ route('register') }}" class="btn-luxury-primary inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap">
                         <x-snaptic-icon name="plus" class="w-3.5 h-3.5" />
                         <span>Mulai Foto</span>
                     </a>
                 @else
-                    <!-- Unified Action + Account Capsule -->
-                    <div class="relative flex items-center gap-1.5 p-1 rounded-xl bg-slate-100/90 border border-slate-200/80" id="profile-dropdown-wrapper">
-                        <a href="{{ route('photobooth.booth') }}"
-                           class="btn-luxury-primary hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold">
-                            <x-snaptic-icon name="plus" class="w-3.5 h-3.5" />
-                            <span>Mulai Foto</span>
-                        </a>
+                    <a href="{{ route('photobooth.booth') }}"
+                       class="btn-luxury-primary hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap">
+                        <x-snaptic-icon name="plus" class="w-3.5 h-3.5" />
+                        <span>Mulai Foto</span>
+                    </a>
 
+                    <div class="relative" id="profile-dropdown-wrapper">
                         @php
                             $words = explode(' ', trim(auth()->user()->name));
                             $initials = strtoupper(substr($words[0], 0, 1) . (isset($words[1]) ? substr($words[1], 0, 1) : ''));
                         @endphp
                         <button type="button" id="profile-dropdown-btn"
-                                class="flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-lg bg-white border border-slate-200/90 hover:border-slate-300 shadow-2xs transition cursor-pointer">
-                            <span class="relative w-6 h-6 rounded-md bg-slate-900 text-white font-mono font-semibold text-[10px] flex items-center justify-center">
+                                class="flex items-center gap-2 p-1 pr-2.5 rounded-xl bg-zinc-50 border border-zinc-200 hover:border-zinc-400 transition cursor-pointer">
+                            <span class="relative w-7 h-7 rounded-lg bg-zinc-900 text-white font-mono font-semibold text-[11px] flex items-center justify-center">
                                 {{ $initials }}
                                 @if(auth()->user()->role === 'admin')
-                                    <span class="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white" title="Admin Studio"></span>
+                                    <span class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white" title="Admin Studio"></span>
                                 @endif
                             </span>
-                            <span class="hidden lg:inline text-xs font-semibold text-slate-800 max-w-[80px] truncate">{{ $words[0] }}</span>
-                            <svg class="w-3 h-3 text-slate-400" viewBox="0 0 20 20" fill="currentColor">
+                            <span class="hidden lg:inline text-xs font-bold text-zinc-800 max-w-[85px] truncate">{{ $words[0] }}</span>
+                            <svg class="w-3.5 h-3.5 text-zinc-500" viewBox="0 0 20 20" fill="currentColor">
                                 <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/>
                             </svg>
                         </button>
 
                         <div id="profile-dropdown-menu" class="hidden absolute right-0 top-full pt-2.5 w-60 z-50">
-                            <div class="bg-white border border-slate-200 rounded-2xl shadow-[0_20px_40px_-12px_rgba(15,23,42,0.16)] py-1.5 overflow-hidden">
-                                <div class="px-4 py-2.5 border-b border-slate-100">
+                            <div class="bg-white border border-zinc-200 rounded-2xl shadow-[0_20px_40px_-12px_rgba(9,9,11,0.14)] py-1.5 overflow-hidden">
+                                <div class="px-4 py-2.5 border-b border-zinc-100">
                                     <div class="flex items-center justify-between gap-2">
-                                        <p class="text-xs font-bold text-slate-900 truncate">{{ auth()->user()->name }}</p>
+                                        <p class="text-xs font-bold text-zinc-950 truncate">{{ auth()->user()->name }}</p>
                                         @if(auth()->user()->role === 'admin')
-                                            <span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-600 font-semibold">ADMIN</span>
+                                            <span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-zinc-100 text-zinc-800 font-semibold">ADMIN</span>
                                         @endif
                                     </div>
-                                    <p class="font-mono text-[10px] text-slate-500 truncate mt-0.5">{{ auth()->user()->email }}</p>
+                                    <p class="font-mono text-[10px] text-zinc-500 truncate mt-0.5">{{ auth()->user()->email }}</p>
                                 </div>
 
-                                <div class="md:hidden p-1.5 border-b border-slate-100 space-y-0.5">
-                                    <a href="{{ route('landing') }}" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50">Beranda</a>
-                                    <a href="{{ route('frames.index') }}" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50">Koleksi Frame</a>
-                                    <a href="{{ route('photobooth.booth') }}" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50">Bilik Foto</a>
-                                    <a href="{{ route('gallery.index') }}" class="block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-50">Galeri Saya</a>
+                                <div class="md:hidden p-1.5 border-b border-zinc-100 space-y-0.5">
+                                    <a href="{{ route('landing') }}" class="block px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-700 hover:bg-zinc-100">Beranda</a>
+                                    <a href="{{ route('frames.index') }}" class="block px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-700 hover:bg-zinc-100">Katalog Frame</a>
+                                    <a href="{{ route('photobooth.booth') }}" class="block px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-700 hover:bg-zinc-100">Bilik Foto</a>
+                                    <a href="{{ route('gallery.index') }}" class="block px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-700 hover:bg-zinc-100">Galeri Saya</a>
                                 </div>
 
                                 @if(auth()->user()->role === 'admin')
-                                    <div class="p-1.5 border-b border-slate-100">
+                                    <div class="p-1.5 border-b border-zinc-100">
                                         <a href="{{ route('admin.dashboard') }}"
-                                           class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-indigo-600 hover:bg-indigo-50 transition">
+                                           class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold text-zinc-900 hover:bg-zinc-100 transition">
                                             <span>Panel Admin Studio</span>
                                             <span class="font-mono">&rarr;</span>
                                         </a>
@@ -248,7 +236,7 @@
                                 <form method="POST" action="{{ route('logout') }}" class="p-1.5">
                                     @csrf
                                     <button type="submit"
-                                            class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 transition cursor-pointer">
+                                            class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 transition cursor-pointer">
                                         <span>Keluar Akun</span>
                                         <span class="font-mono">&rarr;</span>
                                     </button>
@@ -264,7 +252,7 @@
     <main class="flex-1">
         @if(session('success'))
             <div class="max-w-7xl mx-auto px-6 mt-6">
-                <div class="bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-3 rounded-2xl text-sm font-medium">
+                <div class="bg-emerald-50 border border-emerald-200 text-emerald-900 px-4 py-3 rounded-2xl text-sm font-semibold">
                     {{ session('success') }}
                 </div>
             </div>
@@ -273,24 +261,24 @@
         @yield('content')
     </main>
 
-    <!-- Clean White Studio Footer -->
-    <footer class="border-t border-slate-200/80 bg-white mt-24">
+    <!-- Clean Monochrome Studio Footer -->
+    <footer class="border-t border-zinc-200 bg-white mt-24">
         <div class="max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
             <div class="flex items-center gap-3">
-                <span class="w-8 h-8 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-600 flex items-center justify-center">
+                <span class="w-8 h-8 rounded-xl bg-zinc-950 text-white flex items-center justify-center">
                     <x-snaptic-icon name="aperture" class="w-4 h-4" />
                 </span>
                 <div>
-                    <span class="font-display text-base font-extrabold text-slate-900">Snaptic</span>
-                    <span class="font-mono text-[10px] text-slate-500 tracking-[0.2em] uppercase ml-2">Photobooth Studio</span>
+                    <span class="font-display text-base font-extrabold text-zinc-950">Snaptic</span>
+                    <span class="font-mono text-[10px] font-medium text-zinc-500 tracking-[0.2em] uppercase ml-2">Photobooth Studio</span>
                 </div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-center gap-5 font-mono text-xs text-slate-500">
+            <div class="flex flex-wrap items-center justify-center gap-5 font-mono text-xs font-medium text-zinc-600">
                 <span>1200 &times; 1750 Twin Strip</span>
-                <span class="text-slate-300">&bull;</span>
+                <span class="text-zinc-300">&bull;</span>
                 <span>Live Motion &amp; QR</span>
-                <span class="text-slate-300">&bull;</span>
+                <span class="text-zinc-300">&bull;</span>
                 <span>&copy; {{ date('Y') }} Snaptic Studio</span>
             </div>
         </div>
