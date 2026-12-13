@@ -1,7 +1,7 @@
 <section id="faq" class="max-w-4xl mx-auto px-6 pb-24">
     <div class="text-center mb-10">
-        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.25em] text-zinc-900 mb-2">Studio Guide</p>
-        <h2 class="font-display text-3xl font-extrabold text-slate-900">Pertanyaan Umum</h2>
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.25em] text-[#181512] mb-2">Studio Guide</p>
+        <h2 class="font-sans text-3xl font-semibold text-slate-900">Pertanyaan Umum</h2>
     </div>
 
     <div class="space-y-3">
@@ -17,9 +17,9 @@
             <details class="group luxury-card rounded-2xl p-5 cursor-pointer">
                 <summary class="flex items-center justify-between gap-4 font-semibold text-sm text-slate-900 list-none">
                     <span>{{ $item[0] }}</span>
-                    <span class="font-mono text-zinc-900 font-bold group-open:rotate-45 transition-transform">+</span>
+                    <span class="font-mono text-[#181512] font-bold group-open:rotate-45 transition-transform">+</span>
                 </summary>
-                <p class="text-sm text-zinc-700 mt-3 pt-3 border-t border-slate-100 leading-relaxed">
+                <p class="text-sm text-[#6E665F] mt-3 pt-3 border-t border-slate-100 leading-relaxed">
                     {{ $item[1] }}
                 </p>
             </details>
@@ -28,15 +28,15 @@
 
     <!-- Clean Final CTA Banner -->
     <div class="mt-20 luxury-card rounded-[2.25rem] p-8 sm:p-12 text-center space-y-6 bg-gradient-to-br from-white via-indigo-50/40 to-sky-50/40">
-        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.25em] text-zinc-900">Ready When You Are</p>
-        <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-slate-900">Siap masuk ke bilik foto?</h2>
-        <p class="text-zinc-700 text-sm sm:text-base max-w-lg mx-auto">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.25em] text-[#181512]">Ready When You Are</p>
+        <h2 class="font-sans text-3xl sm:text-5xl font-semibold text-slate-900">Siap masuk ke bilik foto?</h2>
+        <p class="text-[#6E665F] text-sm sm:text-base max-w-lg mx-auto">
             Pilih bingkai favoritmu, atur timer, dan abadikan ekspresi terbaik dalam hitungan detik.
         </p>
         <div>
             <a href="{{ auth()->check() ? route('photobooth.booth') : route('login') }}"
                class="btn-luxury-primary inline-flex items-center gap-2.5 px-8 py-4 rounded-2xl font-bold text-sm">
-                <x-snaptic-icon name="aperture" class="w-4 h-4 text-zinc-300" />
+                <x-snaptic-icon name="aperture" class="w-4 h-4 text-[#D6C3AA]" />
                 <span>Mulai Sesi Foto Sekarang</span>
             </a>
         </div>

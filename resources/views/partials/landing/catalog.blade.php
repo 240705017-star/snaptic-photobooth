@@ -6,11 +6,11 @@
 <section id="frame-populer" class="max-w-7xl mx-auto px-6 pb-24">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
         <div>
-            <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.25em] text-zinc-900 mb-2">Curated Frames</p>
-            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900">Koleksi Bingkai Pilihan</h2>
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.25em] text-[#181512] mb-2">Curated Frames</p>
+            <h2 class="font-sans text-3xl sm:text-4xl font-semibold text-slate-900">Koleksi Bingkai Pilihan</h2>
         </div>
         <a href="{{ auth()->check() ? route('frames.index') : route('login') }}"
-           class="font-mono text-xs font-semibold text-zinc-900 hover:text-zinc-950 inline-flex items-center gap-2">
+           class="font-mono text-xs font-semibold text-[#181512] hover:text-[#181512] inline-flex items-center gap-2">
             <span>Jelajahi Semua ({{ $frameCount }})</span>
             <span>&rarr;</span>
         </a>
@@ -30,8 +30,8 @@
 
                 <div class="flex-1 flex flex-col justify-between">
                     <div>
-                        <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-zinc-900">{{ $frame->category ?? 'Editorial' }}</p>
-                        <h3 class="font-display text-lg font-bold text-slate-900 mt-0.5 line-clamp-1">{{ $frame->name }}</h3>
+                        <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#181512]">{{ $frame->category ?? 'Editorial' }}</p>
+                        <h3 class="font-sans text-lg font-bold text-slate-900 mt-0.5 line-clamp-1">{{ $frame->name }}</h3>
                     </div>
 
                     <a href="{{ auth()->check() ? route('photobooth.booth', ['frame_id' => $frame->id]) : route('login') }}"
@@ -41,7 +41,7 @@
                 </div>
             </div>
         @empty
-            <div class="col-span-full luxury-card rounded-3xl p-10 text-center text-zinc-600 text-sm">
+            <div class="col-span-full luxury-card rounded-3xl p-10 text-center text-[#6E665F] text-sm">
                 Koleksi frame sedang disiapkan oleh studio.
             </div>
         @endforelse
