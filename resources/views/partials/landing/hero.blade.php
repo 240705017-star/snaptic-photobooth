@@ -18,13 +18,15 @@
 
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
                 <a href="{{ auth()->check() ? route('photobooth.booth') : route('login') }}"
-                   class="btn-luxury-primary group inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full font-bold text-sm">
+                   class="btn-luxury-primary group inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full font-bold text-sm">
+                    <x-snaptic-icon name="camera" class="w-4 h-4" />
                     <span>Masuk ke Bilik Foto</span>
-                    <span class="transition-transform group-hover:translate-x-1">&rarr;</span>
+                    <x-snaptic-icon name="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </a>
                 <a href="#frame-populer"
-                   class="inline-flex items-center justify-center px-7 py-4 rounded-full bg-[#1C0209] border border-[#E5C185]/35 text-[#FFF9EE] font-semibold text-sm shadow-[0_10px_24px_rgba(0,0,0,0.75)] hover:border-[#E5C185] transition">
-                    Lihat Katalog Frame
+                   class="group inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-[#1C0209] border border-[#E5C185]/35 text-[#FFF9EE] font-semibold text-sm shadow-[0_10px_24px_rgba(0,0,0,0.75)] hover:border-[#E5C185] transition">
+                    <x-snaptic-icon name="frames" class="w-4 h-4 text-[#E5C185] group-hover:scale-110 transition-transform" />
+                    <span>Lihat Katalog Frame</span>
                 </a>
             </div>
 
@@ -105,7 +107,7 @@
 
                     <button type="button" onclick="triggerMiniSnap()" title="Jepret Demo"
                             class="w-9 h-9 rounded-full btn-luxury-primary flex items-center justify-center font-bold text-sm cursor-pointer">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                        <x-snaptic-icon name="camera" class="w-4 h-4" />
                     </button>
                 </div>
             </div>

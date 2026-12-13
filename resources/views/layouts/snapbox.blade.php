@@ -127,15 +127,7 @@
             <!-- Brand Logo dengan Aperture Shutter Vector SVG -->
             <a href="{{ route('landing') }}" class="flex items-center gap-3.5 group shrink-0">
                 <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#3D0614] via-[#22020A] to-[#110104] border border-[#E5C185]/45 flex items-center justify-center shadow-[0_6px_16px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,248,235,0.2)] group-hover:border-[#E5C185] transition-all">
-                    <svg class="w-5 h-5 text-[#E5C185] group-hover:rotate-45 transition-transform duration-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="9.5"/>
-                        <line x1="14.31" y1="8" x2="20.05" y2="17.94"/>
-                        <line x1="9.69" y1="8" x2="21.17" y2="8"/>
-                        <line x1="7.38" y1="12" x2="13.12" y2="2.06"/>
-                        <line x1="9.69" y1="16" x2="3.95" y2="6.06"/>
-                        <line x1="14.31" y1="16" x2="2.83" y2="16"/>
-                        <line x1="16.62" y1="12" x2="10.88" y2="21.94"/>
-                    </svg>
+                    <x-snaptic-icon name="aperture" class="w-5 h-5 text-[#E5C185] group-hover:rotate-45 transition-transform duration-500" />
                 </div>
                 <div class="flex flex-col">
                     <span class="font-serif italic text-[22px] font-bold leading-none text-[#FFF9EE] tracking-tight">Snaptic</span>
@@ -249,15 +241,7 @@
         <div class="max-w-7xl mx-auto px-6 py-12 flex flex-col md:flex-row items-center justify-between gap-6">
             <div class="flex items-center gap-3.5">
                 <div class="w-9 h-9 rounded-xl bg-[#29040E] border border-[#E5C185]/45 flex items-center justify-center text-[#E5C185]">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                        <circle cx="12" cy="12" r="9.5"/>
-                        <line x1="14.31" y1="8" x2="20.05" y2="17.94"/>
-                        <line x1="9.69" y1="8" x2="21.17" y2="8"/>
-                        <line x1="7.38" y1="12" x2="13.12" y2="2.06"/>
-                        <line x1="9.69" y1="16" x2="3.95" y2="6.06"/>
-                        <line x1="14.31" y1="16" x2="2.83" y2="16"/>
-                        <line x1="16.62" y1="12" x2="10.88" y2="21.94"/>
-                    </svg>
+                    <x-snaptic-icon name="aperture" class="w-4 h-4" />
                 </div>
                 <div>
                     <div class="flex items-center gap-2">

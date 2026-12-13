@@ -6,7 +6,7 @@
         </div>
         <a href="{{ auth()->check() ? route('frames.index') : route('login') }}"
            class="btn-luxury-primary px-6 py-3 rounded-full text-xs font-bold self-start sm:self-auto">
-            Buka Semua Koleksi &rarr;
+            <span class="inline-flex items-center gap-2"><x-snaptic-icon name="frames" class="w-3.5 h-3.5" /><span>Buka Semua Koleksi</span><x-snaptic-icon name="arrow-right" class="w-3.5 h-3.5" /></span>
         </a>
     </div>
 
@@ -42,7 +42,7 @@
                         <p class="font-mono text-[10px] text-[#A89286] mt-0.5">{{ $frame->layout_type }} &bull; {{ $frame->slot_count }} Foto</p>
                     </div>
                     <span class="w-8 h-8 rounded-full bg-[#2B040F] border border-[#E5C185]/40 text-[#E5C185] flex items-center justify-center text-xs shadow group-hover:bg-[#E5C185] group-hover:text-[#190208] transition">
-                        &rarr;
+                        <x-snaptic-icon name="arrow-right" class="w-3.5 h-3.5" />
                     </span>
                 </div>
             </a>
