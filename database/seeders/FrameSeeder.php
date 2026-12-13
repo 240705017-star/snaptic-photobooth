@@ -25,6 +25,7 @@ class FrameSeeder extends Seeder
             'Retro Window Collage',
             'Snapbox Navy Lace',
             'Best Friends Pink Gingham',
+            'Snapbox Receipt Strip',
         ])->delete();
 
         // Generate seluruh 7 frame PNG + koordinat slot

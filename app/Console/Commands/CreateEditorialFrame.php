@@ -26,6 +26,7 @@ class CreateEditorialFrame extends Command
         $this->buildRetroWindowCollage();
         $this->buildKkStudioNavyLace();
         $this->buildBestFriendsPinkGingham();
+        $this->buildReceiptTwinStrip();
 
         $this->info('Semua 7 frame Snaptic berhasil di-generate dengan ornamen lengkap!');
     }
