@@ -1,6 +1,6 @@
 @extends('layouts.snapbox')
 
-@section('title', 'Koleksi Frame — Snaptic Maison Atelier')
+@section('title', 'Koleksi Frame â€” Snaptic Maison Atelier')
 
 @section('content')
 <div class="max-w-6xl mx-auto px-6 pt-12 pb-20">
@@ -54,7 +54,7 @@
                             @endforeach
 
                             <img src="{{ asset('storage/' . $frame->overlay_image) }}?v={{ time() }}"
-                                 alt="{{ $frame->name }}"
+                                 alt="{{ $frame- style="height:270px;width:100%;object-fit:contain;margin:0 auto;">name }}"
                                  class="relative w-full h-full object-cover z-10">
                         </div>
                     @else
@@ -76,7 +76,7 @@
                 <!-- Info & Tombol Pakai Frame -->
                 <div class="w-full text-center mt-6">
                     <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-[#CBB8AE]">
-                        {{ $frame->layout_type }} • {{ $frame->slot_count }} FOTO
+                        {{ $frame->layout_type }} â€¢ {{ $frame->slot_count }} FOTO
                     </span>
                     <h2 class="font-serif text-xl font-bold text-[#FCF6EC] mt-1">
                         {{ $frame->name }}
