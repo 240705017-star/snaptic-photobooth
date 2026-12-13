@@ -9,12 +9,12 @@
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
         <div>
             <p class="font-mono text-[10px] font-medium uppercase tracking-[0.25em] text-[#800020] mb-2">Koleksi Pilihan</p>
-            <h2 class="font-serif text-3xl sm:text-4xl font-medium text-[#000062]">
+            <h2 class="font-serif text-3xl sm:text-4xl font-medium text-[#141B34]">
                 Bingkai terkurasi, <span class="italic font-normal text-[#800020]">siap cetak.</span>
             </h2>
         </div>
         <a href="{{ auth()->check() ? route('frames.index') : route('login') }}"
-           class="font-mono text-xs font-medium text-[#800020] hover:text-[#000062] inline-flex items-center gap-2 transition">
+           class="font-mono text-xs font-medium text-[#800020] hover:text-[#141B34] inline-flex items-center gap-2 transition">
             <span>Lihat Semua ({{ $frameCount }})</span>
             <x-snaptic-icon name="arrow-right" class="w-3.5 h-3.5" />
         </a>
@@ -25,7 +25,7 @@
             @php
                 $poseCount = (int) ($frame->slot_count ?? (is_countable($frame->slots ?? null) ? count($frame->slots) : 4));
                 $bgColor = $frame->bg_color ?: '#FFFFFF';
-                $textColor = $frame->text_color ?: '#000062';
+                $textColor = $frame->text_color ?: '#141B34';
                 $layoutLabel = strtoupper(str_replace('_', ' ', $frame->layout_type ?? 'EDITORIAL'));
 
                 $rawOverlay = $frame->overlay_image ?? null;
@@ -42,7 +42,7 @@
 
             <div class="group flex flex-col">
                 <a href="{{ auth()->check() ? route('photobooth.booth', ['frame_id' => $frame->id]) : route('login') }}"
-                   class="relative aspect-[4/4.3] rounded-2xl bg-[#FFF8F0] border border-[#F7E7CE] snaptic-frame-shadow overflow-hidden mb-3.5 flex items-center justify-center p-5">
+                   class="relative aspect-[4/4.3] rounded-2xl bg-[#FFF8F0] border border-[#E7E2DA] snaptic-frame-shadow overflow-hidden mb-3.5 flex items-center justify-center p-5">
                     @if($resolvedImg)
                         <img src="{{ $resolvedImg }}"
                              alt="{{ $frame->name }}" loading="lazy"
@@ -52,7 +52,7 @@
 
                     <!-- Fallback preview menggunakan bg_color & text_color asli dari database -->
                     <div style="background-color: {{ $bgColor }}; color: {{ $textColor }};"
-                         class="{{ $resolvedImg ? 'hidden' : '' }} w-32 h-48 rounded-xl border border-[#F7E7CE] p-2.5 flex flex-col justify-between shadow-sm group-hover:scale-[1.03] transition-transform duration-300">
+                         class="{{ $resolvedImg ? 'hidden' : '' }} w-32 h-48 rounded-xl border border-[#E7E2DA] p-2.5 flex flex-col justify-between shadow-sm group-hover:scale-[1.03] transition-transform duration-300">
                         <div class="grid {{ $poseCount > 4 ? 'grid-cols-2 gap-1.5' : 'grid-cols-1 gap-1.5' }} flex-1">
                             @for($s = 0; $s < min($poseCount, 6); $s++)
                                 <div class="rounded-[4px] bg-[#FFF8F0]/90 border border-black/5"></div>
@@ -63,7 +63,7 @@
                         </div>
                     </div>
 
-                    <span class="absolute top-3.5 right-3.5 font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-[#F8F8F6] border border-[#F7E7CE] text-[#000062]">
+                    <span class="absolute top-3.5 right-3.5 font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-[#F8F8F6] border border-[#E7E2DA] text-[#141B34]">
                         {{ $poseCount }} Pose
                     </span>
                 </a>
@@ -71,18 +71,18 @@
                 <div class="flex items-center justify-between gap-3 px-0.5">
                     <div class="min-w-0">
                         <p class="font-mono text-[9px] uppercase tracking-[0.2em] text-[#36454F]">{{ $layoutLabel }}</p>
-                        <h3 class="text-sm font-semibold text-[#000062] truncate mt-0.5 group-hover:text-[#800020] transition-colors">{{ $frame->name }}</h3>
+                        <h3 class="text-sm font-semibold text-[#141B34] truncate mt-0.5 group-hover:text-[#800020] transition-colors">{{ $frame->name }}</h3>
                     </div>
 
                     <a href="{{ auth()->check() ? route('photobooth.booth', ['frame_id' => $frame->id]) : route('login') }}"
                        title="Gunakan Frame"
-                       class="w-8 h-8 rounded-full border border-[#F7E7CE] text-[#000062] flex items-center justify-center shrink-0 group-hover:bg-[#800020] group-hover:border-[#800020] group-hover:text-[#F8F8F6] transition-colors">
+                       class="w-8 h-8 rounded-full border border-[#E7E2DA] text-[#141B34] flex items-center justify-center shrink-0 group-hover:bg-[#800020] group-hover:border-[#800020] group-hover:text-[#F8F8F6] transition-colors">
                         <x-snaptic-icon name="arrow-right" class="w-3.5 h-3.5" />
                     </a>
                 </div>
             </div>
         @empty
-            <div class="col-span-full rounded-2xl border border-[#F7E7CE] bg-white p-10 text-center text-[#36454F] text-sm">
+            <div class="col-span-full rounded-2xl border border-[#E7E2DA] bg-white p-10 text-center text-[#36454F] text-sm">
                 Koleksi frame sedang disiapkan oleh studio.
             </div>
         @endforelse

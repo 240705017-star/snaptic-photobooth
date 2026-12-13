@@ -1,7 +1,7 @@
 <section id="faq" class="max-w-4xl mx-auto px-6 pb-12">
     <div class="text-center mb-10">
         <p class="font-mono text-[10px] font-medium uppercase tracking-[0.25em] text-[#800020] mb-2">Panduan Studio</p>
-        <h2 class="text-3xl font-semibold text-[#000062]">Pertanyaan Umum</h2>
+        <h2 class="text-3xl font-semibold text-[#141B34]">Pertanyaan Umum</h2>
     </div>
 
     <div class="space-y-3">
@@ -15,7 +15,7 @@
 
         @foreach($faqs as $item)
             <details class="group luxury-card snaptic-card-shadow rounded-2xl p-5 cursor-pointer">
-                <summary class="flex items-center justify-between gap-4 font-semibold text-sm text-[#000062] list-none">
+                <summary class="flex items-center justify-between gap-4 font-semibold text-sm text-[#141B34] list-none">
                     <span>{{ $item[0] }}</span>
                     <span class="w-6 h-6 rounded-full bg-[#FFF8F0] text-[#800020] flex items-center justify-center font-mono text-xs group-open:rotate-45 transition-transform">+</span>
                 </summary>
@@ -37,7 +37,7 @@
         </p>
         <div class="pt-2">
             <a href="{{ auth()->check() ? route('photobooth.booth') : route('login') }}"
-               class="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-[#F8F8F6] text-[#000062] font-semibold text-sm hover:bg-[#FFF8F0] transition">
+               class="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-[#F8F8F6] text-[#141B34] font-semibold text-sm hover:bg-[#FFF8F0] transition">
                 <x-snaptic-icon name="aperture" class="w-4 h-4 text-[#800020]" />
                 <span>Mulai Sesi Foto</span>
             </a>
