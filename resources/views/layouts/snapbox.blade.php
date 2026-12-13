@@ -108,7 +108,7 @@
     <header class="sticky top-0 z-50 pt-4 px-4 sm:px-6 pointer-events-none">
         <div class="max-w-6xl mx-auto h-16 px-4 sm:px-6 rounded-full bg-[#F8F5F0]/90 backdrop-blur-md border border-[#E2D9CE]/80 shadow-[0_12px_32px_-12px_rgba(27,20,22,0.08)] flex items-center justify-between gap-4 pointer-events-auto">
             <!-- Brand / Logo -->
-            <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5 group shrink-0">
+            <a href="{{ url('/') }}" class="inline-flex items-center gap-2.5 group shrink-0">
                 <span class="w-8 h-8 rounded-full bg-[#6E1F2F] text-[#F8F5F0] flex items-center justify-center group-hover:scale-105 transition-transform">
                     <x-snaptic-icon name="aperture" class="w-4 h-4" />
                 </span>
@@ -120,15 +120,15 @@
 
             <!-- Center Pill Navigation -->
             <nav class="hidden md:flex items-center gap-1 text-[13px] font-medium">
-                <a href="{{ route('home') }}"
-                   class="px-4 py-1.5 rounded-full inline-flex items-center gap-2 transition-colors {{ request()->routeIs('home') ? 'bg-[#EDE6DD] text-[#6E1F2F] font-semibold' : 'text-[#5C534E] hover:text-[#1B1416] hover:bg-[#EDE6DD]/50' }}">
-                    @if(request()->routeIs('home'))
+                <a href="{{ url('/') }}"
+                   class="px-4 py-1.5 rounded-full inline-flex items-center gap-2 transition-colors {{ request()->is('/') ? 'bg-[#EDE6DD] text-[#6E1F2F] font-semibold' : 'text-[#5C534E] hover:text-[#1B1416] hover:bg-[#EDE6DD]/50' }}">
+                    @if(request()->is('/'))
                         <span class="w-1.5 h-1.5 rounded-full bg-[#6E1F2F]"></span>
                     @endif
                     <span>Beranda</span>
                 </a>
 
-                <a href="{{ auth()->check() ? route('frames.index') : route('home') . '#katalog' }}"
+                <a href="{{ auth()->check() ? route('frames.index') : url('/') . '#katalog' }}"
                    class="px-4 py-1.5 rounded-full inline-flex items-center gap-2 transition-colors {{ request()->routeIs('frames.*') ? 'bg-[#EDE6DD] text-[#6E1F2F] font-semibold' : 'text-[#5C534E] hover:text-[#1B1416] hover:bg-[#EDE6DD]/50' }}">
                     @if(request()->routeIs('frames.*'))
                         <span class="w-1.5 h-1.5 rounded-full bg-[#6E1F2F]"></span>
