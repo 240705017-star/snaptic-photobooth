@@ -54,8 +54,8 @@
                             @endforeach
 
                             <img src="{{ asset('storage/' . $frame->overlay_image) }}?v={{ time() }}"
-                                 alt="{{ $frame- style="height:270px;width:100%;object-fit:contain;margin:0 auto;">name }}"
-                                 class="relative w-full h-full object-cover z-10">
+                                 alt="{{ $frame->name }}"
+                                 class="relative w-full h-[270px] object-contain mx-auto z-10">
                         </div>
                     @else
                         <div class="p-3 rounded-xl shadow-[0_18px_38px_rgba(0,0,0,0.85)]"
