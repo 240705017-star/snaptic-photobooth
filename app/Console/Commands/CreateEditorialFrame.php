@@ -798,8 +798,8 @@ class CreateEditorialFrame extends Command
 
     private function buildSuperDenimY2K(): void
     {
-        $width = 1200;
-        $height = 1750;
+        $width = 600;
+        $height = 1650;
         $img = $this->createTransparentCanvas($width, $height);
 
         $denimBase = imagecolorallocate($img, 50, 82, 126);
@@ -893,11 +893,11 @@ class CreateEditorialFrame extends Command
         imagefilledrectangle($img, 120, 1546, 480, 1608, $deepMagenta);
         imagesetthickness($img, 3);
         imagerectangle($img, 120, 1546, 480, 1608, $pinkFrame);
-        $this->drawCrispText($img, 300, 1564, 'SNAPBOX  â€¢  2026', $white, 3, 3);
+        $this->drawCrispText($img, 300, 1564, 'SNAPBOX  •  2026', $white, 3, 3);
 
         $this->saveFrameAsset($img, 'frames/super-denim-y2k.png', [
             'name'          => 'Super Denim Y2K',
-            'layout_type'   => 'Twin Strip 8',
+            'layout_type'   => 'Single Strip 4',
             'slot_count'    => 4,
             'bg_color'      => '#32527E',
             'text_color'    => '#FFFFFF',
@@ -1169,7 +1169,7 @@ class CreateEditorialFrame extends Command
     private function buildRetroWindowCollage(): void
     {
         $width = 1200;
-        $height = 1750;
+        $height = 1650;
         $img = $this->createTransparentCanvas($width, $height);
 
         $brownWall = imagecolorallocate($img, 84, 46, 22);
@@ -1244,11 +1244,11 @@ class CreateEditorialFrame extends Command
         imagefilledellipse($img, 1020, 1345, 42, 42, $white);
         imagefilledellipse($img, 1100, 1345, 42, 42, $white);
 
-        // Tombol Windows "START â€¢ SNAPBOX" di bawah
+        // Tombol Windows "START • SNAPBOX" di bawah
         imagefilledrectangle($img, 370, 1522, 800, 1598, $silver);
         imagesetthickness($img, 4);
         imagerectangle($img, 370, 1522, 800, 1598, $black);
-        $this->drawCrispText($img, 585, 1546, 'START  â€¢  SNAPBOX', $black, 3, 3);
+        $this->drawCrispText($img, 585, 1546, 'START  •  SNAPBOX', $black, 3, 3);
 
         $this->saveFrameAsset($img, 'frames/retro-window-collage.png', [
             'name'          => 'Retro Window Collage',
@@ -1348,7 +1348,7 @@ class CreateEditorialFrame extends Command
             imagefilledrectangle($img, $fx - 175, 1662, $fx + 175, 1714, $navyBase);
             imagesetthickness($img, 3);
             imagerectangle($img, $fx - 175, 1662, $fx + 175, 1714, $creamCard);
-            $this->drawCrispText($img, $fx, 1677, 'SNAPBOX  â€¢  LACE 2026', $creamCard, 2, 3);
+            $this->drawCrispText($img, $fx, 1677, 'SNAPBOX  •  LACE 2026', $creamCard, 2, 3);
         }
 
         $this->saveFrameAsset($img, 'frames/kk-studio-navy-lace.png', [
@@ -1562,8 +1562,8 @@ class CreateEditorialFrame extends Command
                 $pIdx++;
             }
 
-            // Footer SNAPBOX â€¢ HAVE A GREAT DAY! tajam
-            $this->drawCrispText($img, $centerX, 1676, 'SNAPBOX  â€¢  HAVE A GREAT DAY!', $inkBlack, 2, 3);
+            // Footer SNAPBOX • HAVE A GREAT DAY! tajam
+            $this->drawCrispText($img, $centerX, 1676, 'SNAPBOX  •  HAVE A GREAT DAY!', $inkBlack, 2, 3);
         }
 
         $this->saveFrameAsset($img, 'frames/receipt-twin-strip.png', [
@@ -1612,7 +1612,7 @@ class CreateEditorialFrame extends Command
             '8' => ['01110','10001','10001','01110','10001','10001','01110'],
             '!' => ['00100','00100','00100','00100','00100','00000','00100'],
             '.' => ['00000','00000','00000','00000','00000','01100','01100'],
-            'â€¢' => ['00000','00000','01110','01110','01110','00000','00000'],
+            '•' => ['00000','00000','01110','01110','01110','00000','00000'],
             ' ' => ['00000','00000','00000','00000','00000','00000','00000'],
         ];
 
