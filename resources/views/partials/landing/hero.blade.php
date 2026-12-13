@@ -12,18 +12,18 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <!-- Left Editorial Copy -->
         <div class="lg:col-span-7 space-y-6">
-            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#EDE6DD] border border-[#E2D9CE]">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#6E1F2F]"></span>
-                <span class="font-mono text-[10px] font-medium text-[#6E1F2F] uppercase tracking-[0.22em]">Koleksi Studio &bull; Self-Photo Booth</span>
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#FFF8F0] border border-[#F7E7CE]">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#800020]"></span>
+                <span class="font-mono text-[10px] font-medium text-[#800020] uppercase tracking-[0.22em]">Koleksi Studio &bull; Self-Photo Booth</span>
             </div>
 
-            <h1 class="font-serif text-4xl sm:text-6xl font-medium text-[#1B1416] leading-[1.08] tracking-tight">
+            <h1 class="font-serif text-4xl sm:text-6xl font-medium text-[#000062] leading-[1.08] tracking-tight">
                 Abadikan momen,<br>
-                <span class="font-serif italic font-normal text-[#6E1F2F] text-5xl sm:text-[68px]">dirancang rapi.</span>
+                <span class="font-serif italic font-normal text-[#800020] text-5xl sm:text-[68px]">dirancang rapi.</span>
             </h1>
 
-            <p class="text-[#9A8F89] text-base sm:text-lg max-w-xl leading-relaxed">
-                Bilik foto digital berestetika editorial yang hangat dan berkelas. Dilengkapi <strong class="text-[#1B1416] font-medium">Live Photo Motion</strong>, 8 filter sinematik, dan cetak Twin Strip HD dalam hitungan detik.
+            <p class="text-[#36454F] text-base sm:text-lg max-w-xl leading-relaxed">
+                Bilik foto digital berestetika editorial yang hangat dan berkelas. Dilengkapi <strong class="text-[#000062] font-medium">Live Photo Motion</strong>, 8 filter sinematik, dan cetak Twin Strip HD dalam hitungan detik.
             </p>
 
             <div class="flex flex-wrap items-center gap-3.5 pt-1">
@@ -34,24 +34,24 @@
                     <x-snaptic-icon name="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </a>
                 <a href="#katalog"
-                   class="group inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#EDE6DD] border border-[#E2D9CE] text-[#1B1416] font-medium text-sm hover:border-[#6E1F2F]/50 transition">
-                    <x-snaptic-icon name="frames" class="w-4 h-4 text-[#6E1F2F]" />
+                   class="group inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#FFF8F0] border border-[#F7E7CE] text-[#000062] font-medium text-sm hover:border-[#800020]/50 transition">
+                    <x-snaptic-icon name="frames" class="w-4 h-4 text-[#800020]" />
                     <span>Lihat Koleksi</span>
                 </a>
             </div>
 
-            <div class="grid grid-cols-3 gap-6 pt-6 border-t border-[#E2D9CE] max-w-md">
+            <div class="grid grid-cols-3 gap-6 pt-6 border-t border-[#F7E7CE] max-w-md">
                 <div>
-                    <div class="font-serif italic text-3xl sm:text-4xl text-[#1B1416]">0{{ $safeTotalFrames }}+</div>
-                    <div class="font-mono text-[10px] text-[#9A8F89] uppercase tracking-wider mt-1">Koleksi Frame</div>
+                    <div class="font-serif italic text-3xl sm:text-4xl text-[#000062]">0{{ $safeTotalFrames }}+</div>
+                    <div class="font-mono text-[10px] text-[#36454F] uppercase tracking-wider mt-1">Koleksi Frame</div>
                 </div>
                 <div>
-                    <div class="font-serif italic text-3xl sm:text-4xl text-[#6E1F2F]">Live</div>
-                    <div class="font-mono text-[10px] text-[#9A8F89] uppercase tracking-wider mt-1">Motion Clip</div>
+                    <div class="font-serif italic text-3xl sm:text-4xl text-[#800020]">Live</div>
+                    <div class="font-mono text-[10px] text-[#36454F] uppercase tracking-wider mt-1">Motion Clip</div>
                 </div>
                 <div>
-                    <div class="font-serif italic text-3xl sm:text-4xl text-[#1B1416]">QR</div>
-                    <div class="font-mono text-[10px] text-[#9A8F89] uppercase tracking-wider mt-1">Unduh ke HP</div>
+                    <div class="font-serif italic text-3xl sm:text-4xl text-[#000062]">QR</div>
+                    <div class="font-mono text-[10px] text-[#36454F] uppercase tracking-wider mt-1">Unduh ke HP</div>
                 </div>
             </div>
         </div>
@@ -59,37 +59,37 @@
         <!-- Right Interactive Mini Booth (Warm Sand & Burgundy Accent) -->
         <div class="lg:col-span-5 flex justify-center">
             <div class="relative w-full max-w-sm luxury-card rounded-[2rem] p-5">
-                <div class="flex items-center justify-between mb-3.5 pb-3 border-b border-[#EDE6DD]">
+                <div class="flex items-center justify-between mb-3.5 pb-3 border-b border-[#FFF8F0]">
                     <div class="flex items-center gap-2.5">
                         <button type="button" id="snaptic-mascot" onclick="triggerMiniSnap()" title="Uji kilat kamera"
-                                class="w-9 h-9 rounded-xl bg-[#6E1F2F] text-[#F8F5F0] flex items-center justify-center hover:bg-[#1B1416] transition cursor-pointer">
+                                class="w-9 h-9 rounded-xl bg-[#800020] text-[#F8F8F6] flex items-center justify-center hover:bg-[#000062] transition cursor-pointer">
                             <x-snaptic-icon name="aperture" class="w-4 h-4" />
                         </button>
                         <div>
-                            <p class="font-serif italic text-lg leading-none text-[#1B1416]">Snaptic Mini Booth</p>
-                            <p class="font-mono text-[9px] text-[#9A8F89] mt-1">Klik shutter untuk uji kilat</p>
+                            <p class="font-serif italic text-lg leading-none text-[#000062]">Snaptic Mini Booth</p>
+                            <p class="font-mono text-[9px] text-[#36454F] mt-1">Klik shutter untuk uji kilat</p>
                         </div>
                     </div>
-                    <span id="demo-pose-badge" data-count="1" class="font-mono text-[10px] px-2.5 py-1 rounded-full bg-[#EDE6DD] text-[#6E1F2F] font-medium">
+                    <span id="demo-pose-badge" data-count="1" class="font-mono text-[10px] px-2.5 py-1 rounded-full bg-[#FFF8F0] text-[#800020] font-medium">
                         Pose #1/4
                     </span>
                 </div>
 
                 <!-- Warm Sand Chamber -->
-                <div class="relative bg-[#EDE6DD] rounded-2xl p-4 border border-[#E2D9CE] flex flex-col items-center overflow-hidden">
+                <div class="relative bg-[#FFF8F0] rounded-2xl p-4 border border-[#F7E7CE] flex flex-col items-center overflow-hidden">
                     <div id="demo-flash" class="pointer-events-none absolute inset-0 bg-white opacity-0 transition-opacity duration-150 z-20"></div>
                     <div class="w-44 h-1.5 rounded-full bg-[#D6CCC0] mb-3"></div>
 
-                    <div id="demo-strip" class="animate-float w-44 p-2.5 rounded-xl shadow-[0_18px_36px_-10px_rgba(27,20,22,0.16)] border border-[#E2D9CE] transition-all duration-300" style="background-color: #FFFFFF;">
+                    <div id="demo-strip" class="animate-float w-44 p-2.5 rounded-xl shadow-[0_18px_36px_-10px_rgba(27,20,22,0.16)] border border-[#F7E7CE] transition-all duration-300" style="background-color: #FFFFFF;">
                         <div class="space-y-1.5">
                             @foreach(array_slice($safePortraits, 0, 3) as $idx => $imgUrl)
-                                <div class="aspect-[16/10] rounded-lg overflow-hidden bg-[#F8F5F0]">
+                                <div class="aspect-[16/10] rounded-lg overflow-hidden bg-[#F8F8F6]">
                                     <img src="{{ $imgUrl }}" alt="Demo Pose {{ $idx + 1 }}" loading="lazy"
                                          class="demo-photo w-full h-full object-cover transition-all duration-300">
                                 </div>
                             @endforeach
                         </div>
-                        <div id="demo-strip-label" class="text-center font-serif italic text-xs tracking-[0.18em] mt-2 text-[#1B1416]">
+                        <div id="demo-strip-label" class="text-center font-serif italic text-xs tracking-[0.18em] mt-2 text-[#000062]">
                             SNAPTIC &bull; {{ date('Y') }}
                         </div>
                     </div>
@@ -98,15 +98,15 @@
                 <!-- Controls (Ivory, Burgundy, Espresso Paper Swatches + Filters + Burgundy Shutter) -->
                 <div class="mt-4 flex items-center justify-between gap-2">
                     <div class="flex items-center gap-1.5" title="Ganti warna kertas strip">
-                        <button type="button" onclick="setDemoPaper('#FFFFFF','#1B1416')" class="w-5 h-5 rounded-full bg-[#FFFFFF] border border-[#C9BCAF] hover:scale-110 transition cursor-pointer"></button>
-                        <button type="button" onclick="setDemoPaper('#6E1F2F','#F8F5F0')" class="w-5 h-5 rounded-full bg-[#6E1F2F] border border-[#C9BCAF] hover:scale-110 transition cursor-pointer"></button>
-                        <button type="button" onclick="setDemoPaper('#EDE6DD','#1B1416')" class="w-5 h-5 rounded-full bg-[#EDE6DD] border border-[#C9BCAF] hover:scale-110 transition cursor-pointer"></button>
+                        <button type="button" onclick="setDemoPaper('#FFFFFF','#000062')" class="w-5 h-5 rounded-full bg-[#FFFFFF] border border-[#A37E2C] hover:scale-110 transition cursor-pointer"></button>
+                        <button type="button" onclick="setDemoPaper('#800020','#F8F8F6')" class="w-5 h-5 rounded-full bg-[#800020] border border-[#A37E2C] hover:scale-110 transition cursor-pointer"></button>
+                        <button type="button" onclick="setDemoPaper('#FFF8F0','#000062')" class="w-5 h-5 rounded-full bg-[#FFF8F0] border border-[#A37E2C] hover:scale-110 transition cursor-pointer"></button>
                     </div>
 
                     <div class="flex items-center gap-1 text-[10px] font-mono">
-                        <button type="button" onclick="setDemoFilter('none')" class="px-2 py-1 rounded-full bg-[#EDE6DD] text-[#1B1416] hover:bg-[#6E1F2F] hover:text-[#F8F5F0] transition cursor-pointer">Normal</button>
-                        <button type="button" onclick="setDemoFilter('sepia(0.35) contrast(1.08)')" class="px-2 py-1 rounded-full bg-[#EDE6DD] text-[#1B1416] hover:bg-[#6E1F2F] hover:text-[#F8F5F0] transition cursor-pointer">Vintage</button>
-                        <button type="button" onclick="setDemoFilter('grayscale(1) contrast(1.25)')" class="px-2 py-1 rounded-full bg-[#EDE6DD] text-[#1B1416] hover:bg-[#6E1F2F] hover:text-[#F8F5F0] transition cursor-pointer">Noir</button>
+                        <button type="button" onclick="setDemoFilter('none')" class="px-2 py-1 rounded-full bg-[#FFF8F0] text-[#000062] hover:bg-[#800020] hover:text-[#F8F8F6] transition cursor-pointer">Normal</button>
+                        <button type="button" onclick="setDemoFilter('sepia(0.35) contrast(1.08)')" class="px-2 py-1 rounded-full bg-[#FFF8F0] text-[#000062] hover:bg-[#800020] hover:text-[#F8F8F6] transition cursor-pointer">Vintage</button>
+                        <button type="button" onclick="setDemoFilter('grayscale(1) contrast(1.25)')" class="px-2 py-1 rounded-full bg-[#FFF8F0] text-[#000062] hover:bg-[#800020] hover:text-[#F8F8F6] transition cursor-pointer">Noir</button>
                     </div>
 
                     <button type="button" onclick="triggerMiniSnap()" title="Jepret Demo"
