@@ -42,7 +42,7 @@
 
             <div class="group flex flex-col">
                 <a href="{{ auth()->check() ? route('photobooth.booth', ['frame_id' => $frame->id]) : route('login') }}"
-                   class="relative aspect-[4/4.3] rounded-2xl bg-[#FFF8F0]/70 border border-[#F7E7CE] overflow-hidden mb-3.5 flex items-center justify-center p-5 transition-all duration-300 group-hover:bg-[#FFF8F0] group-hover:border-[#A37E2C] group-hover:shadow-[0_18px_36px_-16px_rgba(110,31,47,0.16)]">
+                   class="relative aspect-[4/4.3] rounded-2xl bg-[#FFF8F0] border border-[#F7E7CE] snaptic-frame-shadow overflow-hidden mb-3.5 flex items-center justify-center p-5">
                     @if($resolvedImg)
                         <img src="{{ $resolvedImg }}"
                              alt="{{ $frame->name }}" loading="lazy"

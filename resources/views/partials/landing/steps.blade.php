@@ -10,19 +10,19 @@
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="luxury-card rounded-3xl p-6">
+        <div class="luxury-card snaptic-card-shadow rounded-3xl p-6">
             <div class="font-mono text-xs text-[#E5C185] mb-2">LANGKAH 01</div>
             <h3 class="font-serif text-xl font-bold text-[#FCF6EC]">Pilih Template Frame</h3>
             <p class="text-xs text-[#CBB8AE] mt-2 leading-relaxed">Tentukan desain Twin Strip atau Grid favorit dari katalog tematik yang sudah dikurasi.</p>
         </div>
 
-        <div class="luxury-card rounded-3xl p-6">
+        <div class="luxury-card snaptic-card-shadow rounded-3xl p-6">
             <div class="font-mono text-xs text-[#E5C185] mb-2">LANGKAH 02</div>
             <h3 class="font-serif text-xl font-bold text-[#FCF6EC]">Atur Filter &amp; Berpose</h3>
             <p class="text-xs text-[#CBB8AE] mt-2 leading-relaxed">Pilih timer 1s/3s/5s dan filter warna, lalu ambil pose atau ulangi jepretan hingga puas.</p>
         </div>
 
-        <div class="luxury-card rounded-3xl p-6">
+        <div class="luxury-card snaptic-card-shadow rounded-3xl p-6">
             <div class="font-mono text-xs text-[#E5C185] mb-2">LANGKAH 03</div>
             <h3 class="font-serif text-xl font-bold text-[#FCF6EC]">Cetak, GIF &amp; Scan QR</h3>
             <p class="text-xs text-[#CBB8AE] mt-2 leading-relaxed">Unduh strip resolusi penuh, animasi GIF, atau scan QR untuk menyimpan ke galeri HP.</p>

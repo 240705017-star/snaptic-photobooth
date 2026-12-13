@@ -58,11 +58,11 @@
 
         <!-- Right Interactive Mini Booth (Warm Sand & Burgundy Accent) -->
         <div class="lg:col-span-5 flex justify-center">
-            <div class="relative w-full max-w-sm luxury-card rounded-[2rem] p-5">
+            <div class="relative w-full max-w-sm luxury-card snaptic-card-shadow rounded-[2rem] p-5">
                 <div class="flex items-center justify-between mb-3.5 pb-3 border-b border-[#FFF8F0]">
                     <div class="flex items-center gap-2.5">
                         <button type="button" id="snaptic-mascot" onclick="triggerMiniSnap()" title="Uji kilat kamera"
-                                class="w-9 h-9 rounded-xl bg-[#800020] text-[#F8F8F6] flex items-center justify-center hover:bg-[#000062] transition cursor-pointer">
+                                class="w-9 h-9 rounded-xl bg-[#800020] text-[#FFFFFF] snaptic-cta-shadow snaptic-cta-shadow flex items-center justify-center hover:bg-[#000062] transition cursor-pointer">
                             <x-snaptic-icon name="aperture" class="w-4 h-4" />
                         </button>
                         <div>

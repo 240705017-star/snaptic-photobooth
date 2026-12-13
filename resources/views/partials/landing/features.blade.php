@@ -14,7 +14,7 @@
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div class="bg-[#F8F8F6] border border-[#F7E7CE] rounded-3xl p-7 space-y-3">
-                <div class="w-10 h-10 rounded-full bg-[#800020] text-[#F8F8F6] flex items-center justify-center font-mono text-xs font-medium">01</div>
+                <div class="w-10 h-10 rounded-full bg-[#800020] text-[#FFFFFF] snaptic-cta-shadow snaptic-cta-shadow flex items-center justify-center font-mono text-xs font-medium">01</div>
                 <h3 class="text-lg font-semibold text-[#000062]">Live Photo Motion</h3>
                 <p class="text-sm text-[#6B615C] leading-relaxed">
                     Setiap pose merekam klip gerak lembut 2 detik yang hidup di dalam bingkai—siap dibagikan ke Instagram Story &amp; Reels.
@@ -22,7 +22,7 @@
             </div>
 
             <div class="bg-[#F8F8F6] border border-[#F7E7CE] rounded-3xl p-7 space-y-3">
-                <div class="w-10 h-10 rounded-full bg-[#800020] text-[#F8F8F6] flex items-center justify-center font-mono text-xs font-medium">02</div>
+                <div class="w-10 h-10 rounded-full bg-[#800020] text-[#FFFFFF] snaptic-cta-shadow snaptic-cta-shadow flex items-center justify-center font-mono text-xs font-medium">02</div>
                 <h3 class="text-lg font-semibold text-[#000062]">8 Filter Sinematik</h3>
                 <p class="text-sm text-[#6B615C] leading-relaxed">
                     Dari <em class="text-[#000062]">Soft Glow</em>, <em class="text-[#000062]">Vintage Film</em>, hingga <em class="text-[#000062]">Classic Noir</em>—langsung terlihat di layar kamera sebelum rana ditekan.
@@ -30,7 +30,7 @@
             </div>
 
             <div class="bg-[#F8F8F6] border border-[#F7E7CE] rounded-3xl p-7 space-y-3">
-                <div class="w-10 h-10 rounded-full bg-[#800020] text-[#F8F8F6] flex items-center justify-center font-mono text-xs font-medium">03</div>
+                <div class="w-10 h-10 rounded-full bg-[#800020] text-[#FFFFFF] snaptic-cta-shadow snaptic-cta-shadow flex items-center justify-center font-mono text-xs font-medium">03</div>
                 <h3 class="text-lg font-semibold text-[#000062]">Twin Strip &amp; QR Instan</h3>
                 <p class="text-sm text-[#6B615C] leading-relaxed">
                     Cetakan ganda 1200&times;1750 resolusi tinggi dengan kode QR instan untuk diunduh langsung ke ponsel.

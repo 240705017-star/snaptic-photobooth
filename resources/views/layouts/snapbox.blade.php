@@ -100,6 +100,31 @@
         .animate-float { animation: floatY 6s ease-in-out infinite; }
     </style>
     @stack('styles')
+    <style>
+        .snaptic-card-shadow {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .snaptic-card-shadow:hover {
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+        .snaptic-cta-shadow {
+            box-shadow: 0 8px 20px rgba(128, 0, 32, 0.3);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+        }
+        .snaptic-cta-shadow:hover {
+            box-shadow: 0 10px 24px rgba(128, 0, 32, 0.38);
+            transform: translateY(-1px);
+        }
+        .snaptic-frame-shadow {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, background-color 0.35s ease;
+        }
+        .group:hover .snaptic-frame-shadow {
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+        }
+    </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-[#800020] selection:text-[#F8F8F6]">
 
@@ -159,7 +184,7 @@
             <!-- Right Burgundy CTA & Account Pill -->
             <div class="flex items-center gap-2.5 shrink-0">
                 <a href="{{ auth()->check() ? route('photobooth.booth') : route('login') }}"
-                   class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#800020] text-[#FFFFFF] text-xs font-medium hover:bg-[#59000A] transition shadow-2xs">
+                   class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#800020] text-[#FFFFFF] text-xs font-medium hover:bg-[#59000A] snaptic-cta-shadow">
                     <x-snaptic-icon name="plus" class="w-3.5 h-3.5" />
                     <span>Mulai Foto</span>
                 </a>
@@ -172,7 +197,7 @@
                             ->take(2)
                             ->implode('');
                     @endphp
-                    <div class="inline-flex items-center gap-1 p-1 pr-3 rounded-full bg-[#FFF8F0] border border-[#A37E2C]/35">
+                    <div class="inline-flex items-center gap-1 p-1 pr-3 rounded-full bg-[#FFF8F0] border border-[#F7E7CE] snaptic-card-shadow">
                         <span class="w-7 h-7 rounded-full bg-[#000062] text-[#FFFFFF] font-mono text-[10px] font-semibold flex items-center justify-center">
                             {{ $initials ?: 'U' }}
                         </span>
@@ -189,7 +214,7 @@
                     </div>
                 @else
                     <a href="{{ route('login') }}"
-                       class="px-4 py-2.5 rounded-full bg-[#FFF8F0] border border-[#A37E2C]/35 text-[#36454F] text-xs font-medium hover:text-[#000062] transition">
+                       class="px-4 py-2.5 rounded-full bg-[#FFF8F0] border border-[#F7E7CE] snaptic-card-shadow text-[#36454F] text-xs font-medium hover:text-[#000062] transition">
                         Masuk
                     </a>
                 @endauth
