@@ -1,6 +1,6 @@
 <section id="faq" class="max-w-4xl mx-auto px-6 py-16 border-t border-white/[0.07]">
     <div class="text-center mb-10">
-        <span class="font-mono text-[10px] uppercase tracking-[0.26em] text-[#818CF8]">Studio Guide</span>
+        <span class="font-mono text-[10px] uppercase tracking-[0.26em] text-[#94A3B8]">Studio Guide</span>
         <h2 class="font-serif text-3xl font-bold text-[#FFFFFF] mt-1">Pertanyaan yang Sering Ditanyakan</h2>
     </div>
 
@@ -8,7 +8,7 @@
         <details class="luxury-card rounded-2xl p-5 group cursor-pointer" open>
             <summary class="font-serif text-base font-bold text-[#FFFFFF] flex items-center justify-between list-none">
                 <span>Bagaimana cara kerja fitur Live Photo di Snaptic?</span>
-                <span class="font-mono text-xs text-[#818CF8] group-open:rotate-45 transition-transform">+</span>
+                <span class="font-mono text-xs text-[#94A3B8] group-open:rotate-45 transition-transform">+</span>
             </summary>
             <p class="text-xs text-[#A1A1AA] mt-3 leading-relaxed">
                 Saat tombol <strong>Live Photo</strong> aktif di panel Settings bilik kamera, sistem otomatis merekam klip video gerak pendek di setiap hitungan mundur sehingga kamu bisa memutar ulang momen ekspresimu atau mengunduh klipnya.
@@ -18,7 +18,7 @@
         <details class="luxury-card rounded-2xl p-5 group cursor-pointer">
             <summary class="font-serif text-base font-bold text-[#FFFFFF] flex items-center justify-between list-none">
                 <span>Apakah bisa mengunggah foto dari galeri HP/Laptop?</span>
-                <span class="font-mono text-xs text-[#818CF8] group-open:rotate-45 transition-transform">+</span>
+                <span class="font-mono text-xs text-[#94A3B8] group-open:rotate-45 transition-transform">+</span>
             </summary>
             <p class="text-xs text-[#A1A1AA] mt-3 leading-relaxed">
                 Bisa! Di bilik pemotretan tersedia mode <strong>Upload</strong> di sebelah tombol Webcam. Semua foto yang diunggah tetap otomatis mendapatkan efek filter pilihanmu dan masuk ke bingkai dengan rapi.
@@ -28,7 +28,7 @@
         <details class="luxury-card rounded-2xl p-5 group cursor-pointer">
             <summary class="font-serif text-base font-bold text-[#FFFFFF] flex items-center justify-between list-none">
                 <span>Apakah hasil cetakan tersimpan di akun saya?</span>
-                <span class="font-mono text-xs text-[#818CF8] group-open:rotate-45 transition-transform">+</span>
+                <span class="font-mono text-xs text-[#94A3B8] group-open:rotate-45 transition-transform">+</span>
             </summary>
             <p class="text-xs text-[#A1A1AA] mt-3 leading-relaxed">
                 Ya, seluruh hasil cetakanmu tersimpan otomatis di halaman <strong>Galeri Saya</strong> dan dilengkapi kode QR unik untuk langsung diunduh ke ponsel kapan saja.
@@ -37,8 +37,8 @@
     </div>
 
     <!-- Final CTA Banner -->
-    <div class="mt-14 luxury-card rounded-[2rem] p-8 sm:p-10 text-center border border-[#818CF8]/40 shadow-[0_24px_48px_rgba(0,0,0,0.95)]">
-        <span class="inline-block px-3 py-1 rounded-full bg-[#151824] border border-[#818CF8]/35 font-mono text-[10px] text-[#818CF8] uppercase tracking-[0.24em]">
+    <div class="mt-14 luxury-card rounded-[2rem] p-8 sm:p-10 text-center border border-[#94A3B8]/40 shadow-[0_24px_48px_rgba(0,0,0,0.95)]">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#1A1E2B] border border-[#94A3B8]/35 font-mono text-[10px] text-[#94A3B8] uppercase tracking-[0.24em]">
             Ready When You Are • ‿ •
         </span>
         <h3 class="font-serif text-3xl sm:text-4xl font-bold text-[#FFFFFF] mt-3">
