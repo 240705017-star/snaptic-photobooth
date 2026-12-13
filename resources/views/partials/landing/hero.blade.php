@@ -13,13 +13,13 @@
         <!-- Left Editorial Copy -->
         <div class="lg:col-span-7 space-y-6">
             <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#FFF8F0] border border-[#E7E2DA]">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#800020]"></span>
-                <span class="font-mono text-[10px] font-medium text-[#800020] uppercase tracking-[0.22em]">Koleksi Studio &bull; Self-Photo Booth</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#4E131D]"></span>
+                <span class="font-mono text-[10px] font-medium text-[#4E131D] uppercase tracking-[0.22em]">Koleksi Studio &bull; Self-Photo Booth</span>
             </div>
 
             <h1 class="font-serif text-4xl sm:text-6xl font-medium text-[#141B34] leading-[1.08] tracking-tight">
                 Abadikan momen,<br>
-                <span class="font-serif italic font-normal text-[#800020] text-5xl sm:text-[68px]">dalam bingkai.</span>
+                <span class="font-serif italic font-normal text-[#4E131D] text-5xl sm:text-[68px]">dalam bingkai.</span>
             </h1>
 
             <p class="text-[#36454F] text-base sm:text-lg max-w-xl leading-relaxed">
@@ -34,8 +34,8 @@
                     <x-snaptic-icon name="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </a>
                 <a href="#katalog"
-                   class="group inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#FFF8F0] border border-[#E7E2DA] text-[#141B34] font-medium text-sm hover:border-[#800020]/50 transition">
-                    <x-snaptic-icon name="frames" class="w-4 h-4 text-[#800020]" />
+                   class="group inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#FFF8F0] border border-[#E7E2DA] text-[#141B34] font-medium text-sm hover:border-[#4E131D]/50 transition">
+                    <x-snaptic-icon name="frames" class="w-4 h-4 text-[#4E131D]" />
                     <span>Lihat Koleksi</span>
                 </a>
             </div>
@@ -46,7 +46,7 @@
                     <div class="font-mono text-[10px] text-[#36454F] uppercase tracking-wider mt-1">Koleksi Frame</div>
                 </div>
                 <div>
-                    <div class="font-serif italic text-3xl sm:text-4xl text-[#800020]">Live</div>
+                    <div class="font-serif italic text-3xl sm:text-4xl text-[#4E131D]">Live</div>
                     <div class="font-mono text-[10px] text-[#36454F] uppercase tracking-wider mt-1">Motion Clip</div>
                 </div>
                 <div>
@@ -62,7 +62,7 @@
                 <div class="flex items-center justify-between mb-3.5 pb-3 border-b border-[#FFF8F0]">
                     <div class="flex items-center gap-2.5">
                         <button type="button" id="snaptic-mascot" onclick="triggerMiniSnap()" title="Uji kilat kamera"
-                                class="w-9 h-9 rounded-xl bg-[#800020] text-[#FFFFFF] snaptic-cta-shadow snaptic-cta-shadow flex items-center justify-center hover:bg-[#141B34] transition cursor-pointer">
+                                class="w-9 h-9 rounded-xl bg-[#4E131D] text-[#FFFFFF] snaptic-cta-shadow snaptic-cta-shadow flex items-center justify-center hover:bg-[#141B34] transition cursor-pointer">
                             <x-snaptic-icon name="aperture" class="w-4 h-4" />
                         </button>
                         <div>
@@ -70,7 +70,7 @@
                             <p class="font-mono text-[9px] text-[#36454F] mt-1">Klik shutter untuk uji kilat</p>
                         </div>
                     </div>
-                    <span id="demo-pose-badge" data-count="1" class="font-mono text-[10px] px-2.5 py-1 rounded-full bg-[#FFF8F0] text-[#800020] font-medium">
+                    <span id="demo-pose-badge" data-count="1" class="font-mono text-[10px] px-2.5 py-1 rounded-full bg-[#FFF8F0] text-[#4E131D] font-medium">
                         Pose #1/4
                     </span>
                 </div>
@@ -99,14 +99,14 @@
                 <div class="mt-4 flex items-center justify-between gap-2">
                     <div class="flex items-center gap-1.5" title="Ganti warna kertas strip">
                         <button type="button" onclick="setDemoPaper('#FFFFFF','#141B34')" class="w-5 h-5 rounded-full bg-[#FFFFFF] border border-[#9E7B36] hover:scale-110 transition cursor-pointer"></button>
-                        <button type="button" onclick="setDemoPaper('#800020','#F8F8F6')" class="w-5 h-5 rounded-full bg-[#800020] border border-[#9E7B36] hover:scale-110 transition cursor-pointer"></button>
+                        <button type="button" onclick="setDemoPaper('#4E131D','#F8F8F6')" class="w-5 h-5 rounded-full bg-[#4E131D] border border-[#9E7B36] hover:scale-110 transition cursor-pointer"></button>
                         <button type="button" onclick="setDemoPaper('#FFF8F0','#141B34')" class="w-5 h-5 rounded-full bg-[#FFF8F0] border border-[#9E7B36] hover:scale-110 transition cursor-pointer"></button>
                     </div>
 
                     <div class="flex items-center gap-1 text-[10px] font-mono">
-                        <button type="button" onclick="setDemoFilter('none')" class="px-2 py-1 rounded-full bg-[#FFF8F0] text-[#141B34] hover:bg-[#800020] hover:text-[#F8F8F6] transition cursor-pointer">Normal</button>
-                        <button type="button" onclick="setDemoFilter('sepia(0.35) contrast(1.08)')" class="px-2 py-1 rounded-full bg-[#FFF8F0] text-[#141B34] hover:bg-[#800020] hover:text-[#F8F8F6] transition cursor-pointer">Vintage</button>
-                        <button type="button" onclick="setDemoFilter('grayscale(1) contrast(1.25)')" class="px-2 py-1 rounded-full bg-[#FFF8F0] text-[#141B34] hover:bg-[#800020] hover:text-[#F8F8F6] transition cursor-pointer">Noir</button>
+                        <button type="button" onclick="setDemoFilter('none')" class="px-2 py-1 rounded-full bg-[#FFF8F0] text-[#141B34] hover:bg-[#4E131D] hover:text-[#F8F8F6] transition cursor-pointer">Normal</button>
+                        <button type="button" onclick="setDemoFilter('sepia(0.35) contrast(1.08)')" class="px-2 py-1 rounded-full bg-[#FFF8F0] text-[#141B34] hover:bg-[#4E131D] hover:text-[#F8F8F6] transition cursor-pointer">Vintage</button>
+                        <button type="button" onclick="setDemoFilter('grayscale(1) contrast(1.25)')" class="px-2 py-1 rounded-full bg-[#FFF8F0] text-[#141B34] hover:bg-[#4E131D] hover:text-[#F8F8F6] transition cursor-pointer">Noir</button>
                     </div>
 
                     <button type="button" onclick="triggerMiniSnap()" title="Jepret Demo"

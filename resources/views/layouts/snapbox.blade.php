@@ -27,7 +27,7 @@
             --bg-ivory: #F8F8F6;
             --surface-sand: #FFF8F0;
             --ink-primary: #141B34;
-            --accent-burgundy: #800020;
+            --accent-burgundy: #4E131D;
             --accent-burgundy-hover: #581724;
             --text-muted: #36454F;
             --border-sand: #F7E7CE;
@@ -120,11 +120,11 @@
             transform: translateY(-2px);
         }
         .snaptic-cta-shadow {
-            box-shadow: 0 8px 20px rgba(128, 0, 32, 0.3);
+            box-shadow: 0 8px 20px rgba(78, 19, 29, 0.28);
             transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
         }
         .snaptic-cta-shadow:hover {
-            box-shadow: 0 10px 24px rgba(128, 0, 32, 0.38);
+            box-shadow: 0 10px 24px rgba(78, 19, 29, 0.36);
             transform: translateY(-1px);
         }
         .snaptic-frame-shadow {
@@ -162,17 +162,17 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-[#800020] selection:text-[#F8F8F6]">
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#4E131D] selection:text-[#F8F8F6]">
 
     <!-- Clean Ivory & Burgundy Sticky Header -->
         <!-- Floating Editorial Pill Navbar -->
         <!-- Clean 60-30-10 Editorial Navbar (White/Ivory + Charcoal/Navy + Burgundy/Gold) -->
-        <!-- Luxury Floating Clean Navbar (#FFFFFF + #F7E7CE + #800020 + #C8A45D + #36454F) -->
+        <!-- Luxury Floating Clean Navbar (#FFFFFF + #F7E7CE + #4E131D + #C8A45D + #36454F) -->
     <header class="sticky top-0 z-50 pt-3.5 px-4 sm:px-6 pointer-events-none">
         <div class="max-w-7xl mx-auto h-16 px-4 sm:px-6 rounded-full bg-[#FFFFFF]/95 backdrop-blur-md border border-[#E7E2DA] snaptic-navbar-shadow flex items-center justify-between gap-4 pointer-events-auto">
             <!-- Kiri: Brand / Logo (Playfair Display + Aksen Gold #C8A45D) -->
             <a href="{{ url('/') }}" class="inline-flex items-center gap-3 group shrink-0">
-                <span class="w-9 h-9 rounded-full bg-[#800020] flex items-center justify-center ring-1 ring-[#C8A45D]/60 group-hover:bg-[#59000A] transition-colors duration-300">
+                <span class="w-9 h-9 rounded-full bg-[#4E131D] flex items-center justify-center ring-1 ring-[#C8A45D]/60 group-hover:bg-[#3A0D15] transition-colors duration-300">
                     <x-snaptic-icon name="aperture" class="w-4 h-4 text-[#C8A45D] snaptic-logo-spin" />
                 </span>
                 <span class="flex items-baseline gap-2">
@@ -184,36 +184,36 @@
             <!-- Tengah: Menu Utama Aplikasi (Font Inter, Ikon Minimalis #36454F, Tanpa Garis Bawah) -->
             <nav class="hidden md:flex items-center gap-1.5 text-[14px] font-medium">
                 <a href="{{ url('/') }}"
-                   class="px-4 py-2 rounded-full inline-flex items-center gap-2 transition-all duration-300 {{ request()->is('/') ? 'bg-[#F5EFEA] text-[#800020] font-semibold' : 'text-[#36454F] hover:text-[#141B34] hover:bg-[#F5EFEA]/60' }}">
-                    <x-snaptic-icon name="home" class="w-4 h-4 {{ request()->is('/') ? 'text-[#800020]' : 'text-[#36454F]' }}" />
+                   class="px-4 py-2 rounded-full inline-flex items-center gap-2 transition-all duration-300 {{ request()->is('/') ? 'bg-[#F5EFEA] text-[#4E131D] font-semibold' : 'text-[#36454F] hover:text-[#141B34] hover:bg-[#F5EFEA]/60' }}">
+                    <x-snaptic-icon name="home" class="w-4 h-4 {{ request()->is('/') ? 'text-[#4E131D]' : 'text-[#36454F]' }}" />
                     <span>Beranda</span>
                 </a>
 
                 <a href="{{ auth()->check() ? route('frames.index') : url('/#katalog') }}"
-                   class="px-4 py-2 rounded-full inline-flex items-center gap-2 transition-all duration-300 {{ request()->routeIs('frames.*') ? 'bg-[#F5EFEA] text-[#800020] font-semibold' : 'text-[#36454F] hover:text-[#141B34] hover:bg-[#F5EFEA]/60' }}">
-                    <x-snaptic-icon name="frames" class="w-4 h-4 {{ request()->routeIs('frames.*') ? 'text-[#800020]' : 'text-[#36454F]' }}" />
+                   class="px-4 py-2 rounded-full inline-flex items-center gap-2 transition-all duration-300 {{ request()->routeIs('frames.*') ? 'bg-[#F5EFEA] text-[#4E131D] font-semibold' : 'text-[#36454F] hover:text-[#141B34] hover:bg-[#F5EFEA]/60' }}">
+                    <x-snaptic-icon name="frames" class="w-4 h-4 {{ request()->routeIs('frames.*') ? 'text-[#4E131D]' : 'text-[#36454F]' }}" />
                     <span>Katalog Frame</span>
                 </a>
 
                 <a href="{{ auth()->check() ? route('photobooth.booth') : route('login') }}"
-                   class="px-4 py-2 rounded-full inline-flex items-center gap-2 transition-all duration-300 {{ request()->routeIs('photobooth.*') ? 'bg-[#F5EFEA] text-[#800020] font-semibold' : 'text-[#36454F] hover:text-[#141B34] hover:bg-[#F5EFEA]/60' }}">
-                    <x-snaptic-icon name="camera" class="w-4 h-4 {{ request()->routeIs('photobooth.*') ? 'text-[#800020]' : 'text-[#36454F]' }}" />
+                   class="px-4 py-2 rounded-full inline-flex items-center gap-2 transition-all duration-300 {{ request()->routeIs('photobooth.*') ? 'bg-[#F5EFEA] text-[#4E131D] font-semibold' : 'text-[#36454F] hover:text-[#141B34] hover:bg-[#F5EFEA]/60' }}">
+                    <x-snaptic-icon name="camera" class="w-4 h-4 {{ request()->routeIs('photobooth.*') ? 'text-[#4E131D]' : 'text-[#36454F]' }}" />
                     <span>Bilik Foto</span>
                 </a>
 
                 @auth
                     <a href="{{ route('gallery.index') }}"
-                       class="px-4 py-2 rounded-full inline-flex items-center gap-2 transition-all duration-300 {{ request()->routeIs('gallery.*') ? 'bg-[#F5EFEA] text-[#800020] font-semibold' : 'text-[#36454F] hover:text-[#141B34] hover:bg-[#F5EFEA]/60' }}">
-                        <x-snaptic-icon name="gallery" class="w-4 h-4 {{ request()->routeIs('gallery.*') ? 'text-[#800020]' : 'text-[#36454F]' }}" />
+                       class="px-4 py-2 rounded-full inline-flex items-center gap-2 transition-all duration-300 {{ request()->routeIs('gallery.*') ? 'bg-[#F5EFEA] text-[#4E131D] font-semibold' : 'text-[#36454F] hover:text-[#141B34] hover:bg-[#F5EFEA]/60' }}">
+                        <x-snaptic-icon name="gallery" class="w-4 h-4 {{ request()->routeIs('gallery.*') ? 'text-[#4E131D]' : 'text-[#36454F]' }}" />
                         <span>Galeri Saya</span>
                     </a>
                 @endauth
             </nav>
 
-            <!-- Kanan: Tombol CTA Utama Burgundy (#800020) & Profil Pengguna -->
+            <!-- Kanan: Tombol CTA Utama Burgundy (#4E131D) & Profil Pengguna -->
             <div class="flex items-center gap-2.5 shrink-0">
                 <a href="{{ auth()->check() ? route('photobooth.booth') : route('login') }}"
-                   class="inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full bg-[#800020] text-[#FFFFFF] text-[13px] font-medium hover:bg-[#59000A] snaptic-cta-shadow">
+                   class="inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full bg-[#4E131D] text-[#FFFFFF] text-[13px] font-medium hover:bg-[#3A0D15] snaptic-cta-shadow">
                     <x-snaptic-icon name="plus" class="w-3.5 h-3.5 text-[#FFFFFF]" />
                     <span>Mulai Foto</span>
                 </a>
@@ -236,7 +236,7 @@
                         <form method="POST" action="{{ route('logout') }}" class="inline">
                             @csrf
                             <button type="submit" title="Keluar"
-                                    class="ml-0.5 text-xs font-mono text-[#36454F] hover:text-[#800020] transition-colors cursor-pointer">
+                                    class="ml-0.5 text-xs font-mono text-[#36454F] hover:text-[#4E131D] transition-colors cursor-pointer">
                                 &times;
                             </button>
                         </form>
@@ -267,7 +267,7 @@
     <footer class="border-t border-[#E7E2DA] bg-[#FFF8F0]/55 mt-20">
         <div class="max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
             <div class="flex items-center gap-3">
-                <span class="w-8 h-8 rounded-xl bg-[#800020] text-[#F8F8F6] flex items-center justify-center">
+                <span class="w-8 h-8 rounded-xl bg-[#4E131D] text-[#F8F8F6] flex items-center justify-center">
                     <x-snaptic-icon name="aperture" class="w-4 h-4 snaptic-logo-spin" />
                 </span>
                 <div>

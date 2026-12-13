@@ -8,13 +8,13 @@
 <section id="katalog" class="max-w-7xl mx-auto px-6 pb-24">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
         <div>
-            <p class="font-mono text-[10px] font-medium uppercase tracking-[0.25em] text-[#800020] mb-2">Koleksi Pilihan</p>
+            <p class="font-mono text-[10px] font-medium uppercase tracking-[0.25em] text-[#4E131D] mb-2">Koleksi Pilihan</p>
             <h2 class="font-serif text-3xl sm:text-4xl font-medium text-[#141B34]">
-                Bingkai terkurasi, <span class="italic font-normal text-[#800020]">siap cetak.</span>
+                Bingkai terkurasi, <span class="italic font-normal text-[#4E131D]">siap cetak.</span>
             </h2>
         </div>
         <a href="{{ auth()->check() ? route('frames.index') : route('login') }}"
-           class="font-mono text-xs font-medium text-[#800020] hover:text-[#141B34] inline-flex items-center gap-2 transition">
+           class="font-mono text-xs font-medium text-[#4E131D] hover:text-[#141B34] inline-flex items-center gap-2 transition">
             <span>Lihat Semua ({{ $frameCount }})</span>
             <x-snaptic-icon name="arrow-right" class="w-3.5 h-3.5" />
         </a>
@@ -71,12 +71,12 @@
                 <div class="flex items-center justify-between gap-3 px-0.5">
                     <div class="min-w-0">
                         <p class="font-mono text-[9px] uppercase tracking-[0.2em] text-[#36454F]">{{ $layoutLabel }}</p>
-                        <h3 class="text-sm font-semibold text-[#141B34] truncate mt-0.5 group-hover:text-[#800020] transition-colors">{{ $frame->name }}</h3>
+                        <h3 class="text-sm font-semibold text-[#141B34] truncate mt-0.5 group-hover:text-[#4E131D] transition-colors">{{ $frame->name }}</h3>
                     </div>
 
                     <a href="{{ auth()->check() ? route('photobooth.booth', ['frame_id' => $frame->id]) : route('login') }}"
                        title="Gunakan Frame"
-                       class="w-8 h-8 rounded-full border border-[#E7E2DA] text-[#141B34] flex items-center justify-center shrink-0 group-hover:bg-[#800020] group-hover:border-[#800020] group-hover:text-[#F8F8F6] transition-colors">
+                       class="w-8 h-8 rounded-full border border-[#E7E2DA] text-[#141B34] flex items-center justify-center shrink-0 group-hover:bg-[#4E131D] group-hover:border-[#4E131D] group-hover:text-[#F8F8F6] transition-colors">
                         <x-snaptic-icon name="arrow-right" class="w-3.5 h-3.5" />
                     </a>
                 </div>
