@@ -3,81 +3,193 @@
 @section('title', 'Bilik Foto — Snaptic Maison Atelier')
 
 @section('content')
-<div class="max-w-6xl mx-auto px-6 pt-10 pb-16">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-16">
+    <!-- Header Bar -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
         <div>
             <span class="font-mono text-[10px] uppercase tracking-[0.26em] text-[#E5C185]">Live Studio Session</span>
-            <h1 class="font-serif text-4xl font-bold text-[#FCF6EC] tracking-tight mt-1">Bilik Pemotretan</h1>
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-[#FCF6EC] tracking-tight mt-0.5">Bilik Pemotretan</h1>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+            <!-- Mode Switcher Webcam / Upload -->
+            <div class="inline-flex items-center p-1 rounded-full bg-[#160207] border border-[#E5C185]/25">
+                <button type="button" id="btn-mode-webcam" onclick="setMode('webcam')"
+                        class="px-5 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-[#FCF6EC] to-[#EAD5B5] text-[#190208] shadow transition cursor-pointer">
+                    Webcam
+                </button>
+                <button type="button" id="btn-mode-upload" onclick="setMode('upload')"
+                        class="px-5 py-1.5 rounded-full text-xs font-semibold text-[#CBB8AE] hover:text-[#FCF6EC] transition cursor-pointer">
+                    Upload
+                </button>
+            </div>
+
+            <!-- Dropdown Ganti Frame -->
+            <form method="GET" action="{{ route('photobooth.booth') }}" class="flex items-center">
+                <select name="frame_id" onchange="this.form.submit()"
+                        class="px-4 py-2 rounded-full bg-[#160207] border border-[#E5C185]/35 text-xs font-medium text-[#FCF6EC] focus:outline-none focus:border-[#E5C185] shadow-md cursor-pointer">
+                    @foreach($frames as $f)
+                        <option value="{{ $f->id }}" class="bg-[#160207] text-[#FCF6EC]" {{ $f->id === $selectedFrame->id ? 'selected' : '' }}>
+                            Frame: {{ $f->name }} ({{ $f->slot_count }} foto)
+                        </option>
+                    @endforeach
+                </select>
+            </form>
         </div>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-6 items-start">
-        <!-- KOLOM KIRI: Area Kamera / Upload & Kontrol -->
-        <div class="lg:col-span-8">
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                <div class="flex items-center gap-2">
-                    <button type="button" id="btn-mode-webcam" onclick="setMode('webcam')"
-                            class="px-5 py-2 rounded-full text-xs font-bold bg-gradient-to-r from-[#FCF6EC] to-[#EAD5B5] text-[#190208] shadow-md transition cursor-pointer">
-                        Webcam
-                    </button>
-                    <button type="button" id="btn-mode-upload" onclick="setMode('upload')"
-                            class="px-5 py-2 rounded-full text-xs font-semibold bg-[#160207] border border-[#E5C185]/25 text-[#CBB8AE] hover:border-[#E5C185]/60 hover:text-[#FCF6EC] transition cursor-pointer">
-                        Upload
-                    </button>
-                </div>
+    <!-- GRID UTAMA 3 KOLOM: Settings (Kiri) | Kamera & Filter (Tengah) | Hasil Strip (Kanan) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-                <!-- Dropdown Ganti Frame -->
-                <form method="GET" action="{{ route('photobooth.booth') }}" class="flex items-center">
-                    <select name="frame_id" onchange="this.form.submit()"
-                            class="px-4 py-2 rounded-full bg-[#160207] border border-[#E5C185]/35 text-xs font-medium text-[#FCF6EC] focus:outline-none focus:border-[#E5C185] shadow-md cursor-pointer">
-                        @foreach($frames as $f)
-                            <option value="{{ $f->id }}" class="bg-[#160207] text-[#FCF6EC]" {{ $f->id === $selectedFrame->id ? 'selected' : '' }}>
-                                Frame: {{ $f->name }} ({{ $f->slot_count }} foto)
-                            </option>
-                        @endforeach
-                    </select>
-                </form>
+        <!-- KOLOM 1 (KIRI): PANEL SETTINGS PROFESIONAL -->
+        <aside id="studio-settings-panel" class="lg:col-span-3 luxury-card rounded-3xl p-5 border border-[#E5C185]/25 space-y-5">
+            <div class="flex items-center justify-between border-b border-[#E5C185]/15 pb-3">
+                <h2 class="font-serif text-lg font-bold text-[#FCF6EC]">Settings</h2>
+                <span class="font-mono text-[10px] uppercase tracking-widest text-[#E5C185]/80">Studio Pro</span>
             </div>
 
-            <!-- Box Kamera / Area Upload -->
-            <div class="relative w-full aspect-[4/3] bg-[#080002] border border-[#E5C185]/25 rounded-3xl overflow-hidden flex items-center justify-center shadow-[0_28px_60px_rgba(0,0,0,0.95)]">
-                <!-- Mode Webcam (Default Mirror Aktif) -->
-                <div id="webcam-container" class="w-full h-full relative">
-                    <video id="video" autoplay playsinline class="w-full h-full object-cover -scale-x-100 transition-transform duration-200"></video>
+            <!-- 1. Delay Timer (1s / 3s / 5s) -->
+            <div class="space-y-2.5">
+                <div class="flex items-center gap-2 text-xs font-semibold text-[#EADBD0]">
+                    <span class="w-6 h-6 rounded-lg bg-[#E5C185]/15 border border-[#E5C185]/30 flex items-center justify-center text-[#E5C185]">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 3h6"/></svg>
+                    </span>
+                    <span>Delay</span>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-[#0D0104] border border-[#E5C185]/20">
+                    <button type="button" data-delay="1" onclick="setDelay(1)"
+                            class="delay-btn py-2 rounded-xl text-xs font-bold text-[#CBB8AE] hover:text-[#FCF6EC] transition cursor-pointer">
+                        1s
+                    </button>
+                    <button type="button" data-delay="3" onclick="setDelay(3)"
+                            class="delay-btn py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-[#FCF6EC] to-[#E5C185] text-[#190208] shadow transition cursor-pointer">
+                        3s
+                    </button>
+                    <button type="button" data-delay="5" onclick="setDelay(5)"
+                            class="delay-btn py-2 rounded-xl text-xs font-bold text-[#CBB8AE] hover:text-[#FCF6EC] transition cursor-pointer">
+                        5s
+                    </button>
+                </div>
+            </div>
 
-                    <!-- Badge Status & Target Foto -->
-                    <div class="absolute top-4 left-4 flex items-center gap-2 z-20">
-                        <span id="camera-status" class="font-mono text-[11px] text-[#F2E2C9] bg-[#160207]/85 border border-[#E5C185]/30 px-3.5 py-1 rounded-full">
-                            Menghubungkan kamera...
+            <!-- 2. Camera Switcher (Front / Back) -->
+            <div class="space-y-2.5">
+                <div class="flex items-center gap-2 text-xs font-semibold text-[#EADBD0]">
+                    <span class="w-6 h-6 rounded-lg bg-[#E5C185]/15 border border-[#E5C185]/30 flex items-center justify-center text-[#E5C185]">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                    </span>
+                    <span>Camera</span>
+                </div>
+                <button type="button" id="btn-switch-camera" onclick="switchCamera()"
+                        class="w-full py-2.5 px-4 rounded-xl bg-[#0D0104] border border-[#E5C185]/30 hover:border-[#E5C185] text-xs font-semibold text-[#FCF6EC] flex items-center justify-center gap-2 transition cursor-pointer">
+                    <svg class="w-4 h-4 text-[#E5C185]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 7h-3l-2-2H9L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M9 13l3-3 3 3M12 10v6"/></svg>
+                    <span id="camera-facing-label">Front</span>
+                </button>
+            </div>
+
+            <!-- 3. Mirror Toggle Switch -->
+            <div class="flex items-center justify-between pt-2 border-t border-[#E5C185]/15">
+                <div class="flex items-center gap-2 text-xs font-semibold text-[#EADBD0]">
+                    <span class="w-6 h-6 rounded-lg bg-[#E5C185]/15 border border-[#E5C185]/30 flex items-center justify-center text-[#E5C185]">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v18M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>
+                    </span>
+                    <span>Mirror</span>
+                </div>
+                <button type="button" id="toggle-mirror" role="switch" aria-checked="true" onclick="toggleMirror()"
+                        class="relative inline-flex h-6 w-11 items-center rounded-full bg-[#E5C185] transition-colors cursor-pointer">
+                    <span id="knob-mirror" class="inline-block h-4 w-4 transform rounded-full bg-[#190208] transition-transform translate-x-6 shadow"></span>
+                </button>
+            </div>
+
+            <!-- 4. Live Photo Toggle Switch -->
+            <div class="space-y-1.5 pt-2 border-t border-[#E5C185]/15">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2 text-xs font-semibold text-[#EADBD0]">
+                        <span class="w-6 h-6 rounded-lg bg-[#E5C185]/15 border border-[#E5C185]/30 flex items-center justify-center text-[#E5C185]">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
                         </span>
-                        <span id="target-slot-badge" class="font-mono text-[11px] font-bold text-[#190208] bg-[#E5C185] px-3.5 py-1 rounded-full shadow">
-                            Foto #1 / {{ $selectedFrame->slot_count }}
+                        <span>Live Photo</span>
+                    </div>
+                    <button type="button" id="toggle-live" role="switch" aria-checked="true" onclick="toggleLivePhoto()"
+                            class="relative inline-flex h-6 w-11 items-center rounded-full bg-[#E5C185] transition-colors cursor-pointer">
+                        <span id="knob-live" class="inline-block h-4 w-4 transform rounded-full bg-[#190208] transition-transform translate-x-6 shadow"></span>
+                    </button>
+                </div>
+                <p id="live-status-hint" class="text-[11px] text-[#CBB8AE]/80 leading-relaxed">
+                    Merekam klip gerak 2 detik otomatis pada setiap jepretan.
+                </p>
+            </div>
+
+            <!-- Quick Action Mulai Sesi -->
+            <div class="pt-2">
+                <button type="button" id="btn-start-session" onclick="triggerNextCapture()"
+                        class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#FFF6E8] via-[#E5C185] to-[#D6B682] text-[#190208] text-xs font-bold shadow-lg hover:brightness-105 active:scale-95 transition cursor-pointer">
+                    Mulai Sesi (<span id="btn-delay-text">3s</span>)
+                </button>
+            </div>
+        </aside>
+
+        <!-- KOLOM 2 (TENGAH): VIEWPORT KAMERA & CAROUSEL FILTER -->
+        <div class="lg:col-span-6 space-y-4">
+            <!-- Box Kamera / Area Upload -->
+            <div class="relative w-full aspect-[4/3] bg-[#080002] border border-[#E5C185]/30 rounded-3xl overflow-hidden flex items-center justify-center shadow-[0_28px_60px_rgba(0,0,0,0.95)]">
+                <!-- Mode Webcam -->
+                <div id="webcam-container" class="w-full h-full relative">
+                    <video id="video" autoplay playsinline muted class="w-full h-full object-cover -scale-x-100 transition-all duration-200"></video>
+
+                    <!-- Overlay Efek Khusus (Rainbow / Neon Vignette) -->
+                    <div id="filter-overlay-fx" class="pointer-events-none absolute inset-0 transition-opacity duration-300 opacity-0"></div>
+
+                    <!-- Top Bar Badges -->
+                    <div class="absolute top-3.5 inset-x-3.5 flex items-center justify-between gap-2 z-20">
+                        <div class="flex items-center gap-2">
+                            <span id="camera-status" class="font-mono text-[10px] text-[#F2E2C9] bg-[#160207]/85 backdrop-blur-md border border-[#E5C185]/30 px-3 py-1 rounded-full">
+                                Menghubungkan...
+                            </span>
+                            <span id="live-pill-badge" class="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#190208] bg-[#E5C185] px-2.5 py-1 rounded-full shadow">
+                                <span class="w-1.5 h-1.5 rounded-full bg-red-600 animate-ping"></span>
+                                LIVE
+                            </span>
+                        </div>
+
+                        <span id="target-slot-badge" class="font-mono text-[10px] font-bold text-[#FCF6EC] bg-[#160207]/85 backdrop-blur-md border border-[#E5C185]/40 px-3 py-1 rounded-full shadow">
+                            0 / {{ $selectedFrame->slot_count }} Foto
                         </span>
                     </div>
 
                     <!-- Countdown Overlay -->
-                    <div id="countdown-overlay" class="hidden absolute inset-0 flex flex-col items-center justify-center bg-[#0B0103]/35 z-20 pointer-events-none">
-                        <span id="countdown-number" class="font-serif italic text-8xl font-bold text-[#FCF6EC] drop-shadow-[0_6px_24px_rgba(0,0,0,0.9)]">5</span>
+                    <div id="countdown-overlay" class="hidden absolute inset-0 flex flex-col items-center justify-center bg-[#0B0103]/40 backdrop-blur-[2px] z-20 pointer-events-none">
+                        <span id="countdown-number" class="font-serif italic text-8xl font-bold text-[#FCF6EC] drop-shadow-[0_6px_24px_rgba(0,0,0,0.95)]">3</span>
                         <span id="countdown-label" class="font-mono text-xs uppercase tracking-[0.25em] text-[#E5C185] mt-2 drop-shadow">Bersiap Foto #1...</span>
                     </div>
 
                     <!-- Flash Overlay -->
                     <div id="flash-overlay" class="hidden absolute inset-0 bg-[#FFF8EB] transition-opacity duration-200 z-30 pointer-events-none"></div>
 
-                    <!-- Panel Keputusan di Bawah Wajah Setelah Setiap 1 Snap -->
-                    <div id="snap-decision-bar" class="hidden absolute inset-x-0 bottom-5 px-6 flex flex-col items-center z-30">
-                        <div class="bg-[#160207]/90 backdrop-blur-md border border-[#E5C185]/50 rounded-2xl px-5 py-3.5 shadow-[0_18px_40px_rgba(0,0,0,0.95)] flex flex-col sm:flex-row items-center gap-3">
-                            <span id="snap-decision-text" class="font-mono text-xs text-[#FCF6EC] mr-1">
+                    <!-- Tombol Shutter Bulat di Bawah Tengah (Seperti Studio Booth) -->
+                    <div id="shutter-bar" class="absolute inset-x-0 bottom-4 flex items-center justify-center z-20">
+                        <button type="button" id="btn-shutter" onclick="triggerNextCapture()" title="Ambil Foto"
+                                class="w-14 h-14 rounded-full bg-gradient-to-tr from-[#D6B682] via-[#E5C185] to-[#FFF6E8] p-1 shadow-[0_10px_30px_rgba(0,0,0,0.9)] hover:scale-105 active:scale-95 transition cursor-pointer flex items-center justify-center">
+                            <span class="w-full h-full rounded-full border-2 border-[#190208]/80 flex items-center justify-center text-[#190208]">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                            </span>
+                        </button>
+                    </div>
+
+                    <!-- Panel Keputusan Setelah Tiap Snap -->
+                    <div id="snap-decision-bar" class="hidden absolute inset-x-0 bottom-4 px-4 flex flex-col items-center z-30">
+                        <div class="bg-[#160207]/95 backdrop-blur-md border border-[#E5C185]/50 rounded-2xl px-4 py-3 shadow-[0_18px_40px_rgba(0,0,0,0.95)] flex flex-wrap items-center justify-center gap-3">
+                            <span id="snap-decision-text" class="font-mono text-xs text-[#FCF6EC]">
                                 Foto #1 tersimpan!
                             </span>
-                            <div class="flex items-center gap-3">
+                            <div class="flex items-center gap-2">
                                 <button type="button" onclick="retakeLastSnap()"
-                                        class="px-5 py-2.5 rounded-full bg-[#24030B] border border-[#E5C185]/60 text-xs font-bold text-[#FCF6EC] hover:bg-[#3A0613] transition cursor-pointer">
+                                        class="px-4 py-2 rounded-full bg-[#24030B] border border-[#E5C185]/60 text-xs font-bold text-[#FCF6EC] hover:bg-[#3A0613] transition cursor-pointer">
                                     Ulangi
                                 </button>
                                 <button type="button" id="btn-continue-snap" onclick="continueNextSnap()"
-                                        class="px-6 py-2.5 rounded-full bg-gradient-to-r from-[#FCF6EC] via-[#EAD5B5] to-[#D6B682] text-[#190208] text-xs font-bold shadow-lg hover:-translate-y-0.5 active:scale-95 transition cursor-pointer">
-                                    Lanjutkan (5s)
+                                        class="px-5 py-2 rounded-full bg-gradient-to-r from-[#FCF6EC] via-[#EAD5B5] to-[#D6B682] text-[#190208] text-xs font-bold shadow-lg hover:-translate-y-0.5 active:scale-95 transition cursor-pointer">
+                                    Lanjutkan (3s)
                                 </button>
                             </div>
                         </div>
@@ -87,7 +199,7 @@
                 <!-- Mode Upload Galeri -->
                 <div id="upload-container" class="hidden w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-[#24030B] to-[#0D0104]">
                     <p class="font-serif text-lg text-[#FCF6EC] font-semibold">Pilih foto dari perangkatmu untuk mengisi slot</p>
-                    <p class="text-xs text-[#CBB8AE] mt-1.5">Bisa pilih 1 foto atau langsung beberapa foto sekaligus</p>
+                    <p class="text-xs text-[#CBB8AE] mt-1.5">Filter aktif tetap diterapkan otomatis ke foto yang diunggah</p>
                     <label class="mt-6 px-7 py-3 rounded-full bg-gradient-to-r from-[#FCF6EC] via-[#EAD5B5] to-[#D6B682] text-[#190208] text-xs font-bold cursor-pointer shadow-lg hover:-translate-y-0.5 active:scale-95 transition">
                         Pilih File Foto
                         <input type="file" id="file-input" accept="image/*" multiple class="hidden">
@@ -95,32 +207,44 @@
                 </div>
             </div>
 
-            <!-- Kontrol Bawah Kamera -->
-            <div id="webcam-controls" class="flex flex-wrap items-center justify-center gap-4 mt-6">
-                <span class="px-5 py-3 rounded-full bg-[#160207] border border-[#E5C185]/30 text-xs font-semibold text-[#EADBD0]">
-                    Timer Otomatis: 5 Detik
-                </span>
+            <!-- CAROUSEL FILTER REAL-TIME (Bawah Kamera) -->
+            <div class="luxury-card rounded-3xl px-4 py-3.5 border border-[#E5C185]/25">
+                <div class="flex items-center justify-between gap-2">
+                    <button type="button" onclick="scrollFilters(-1)" aria-label="Filter Sebelumnya"
+                            class="w-8 h-8 rounded-full bg-[#0D0104] border border-[#E5C185]/30 text-[#E5C185] hover:border-[#E5C185] flex items-center justify-center shrink-0 transition cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+                    </button>
 
-                <button type="button" id="btn-start-session" onclick="triggerNextCapture()" title="Mulai Sesi Foto"
-                        class="px-7 py-3.5 rounded-full bg-gradient-to-r from-[#FFF6E8] via-[#E5C185] to-[#D6B682] text-[#190208] text-xs font-bold shadow-[0_12px_30px_rgba(0,0,0,0.9)] hover:scale-105 active:scale-95 transition cursor-pointer">
-                    Mulai Sesi Foto (5s)
-                </button>
+                    <div id="filter-carousel" class="flex items-center gap-3 overflow-x-auto no-scrollbar py-1 px-1 scroll-smooth">
+                        <!-- Diisi otomatis oleh JS -->
+                    </div>
 
-                <button type="button" id="btn-mirror" onclick="toggleMirror()"
-                        class="px-5 py-3 rounded-full bg-[#160207] border border-[#E5C185]/60 text-xs font-semibold text-[#E5C185] hover:border-[#E5C185] transition cursor-pointer">
-                    Mirror: Aktif
-                </button>
+                    <button type="button" onclick="scrollFilters(1)" aria-label="Filter Berikutnya"
+                            class="w-8 h-8 rounded-full bg-[#0D0104] border border-[#E5C185]/30 text-[#E5C185] hover:border-[#E5C185] flex items-center justify-center shrink-0 transition cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+                    </button>
+                </div>
+
+                <!-- Pagination Dots -->
+                <div id="filter-dots" class="flex items-center justify-center gap-1.5 mt-2.5"></div>
             </div>
         </div>
 
-        <!-- KOLOM KANAN: Live Preview Hasil Strip -->
-        <div class="lg:col-span-4 luxury-card rounded-3xl p-6 flex flex-col items-center">
-            <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-[#E5C185]">Live Preview</span>
-            <h2 class="font-serif text-xl font-bold text-[#FCF6EC] mt-0.5 mb-4">Hasil Cetakan</h2>
+        <!-- KOLOM 3 (KANAN): LIVE PREVIEW & PHOTOS -->
+        <div class="lg:col-span-3 luxury-card rounded-3xl p-5 border border-[#E5C185]/25 flex flex-col items-center">
+            <div class="w-full flex items-center justify-between border-b border-[#E5C185]/15 pb-3 mb-4">
+                <div>
+                    <span class="font-mono text-[9px] uppercase tracking-[0.22em] text-[#E5C185]">Photos</span>
+                    <h2 class="font-serif text-lg font-bold text-[#FCF6EC]">Hasil Cetakan</h2>
+                </div>
+                <span id="slot-counter" class="font-mono text-xs font-bold text-[#E5C185]">
+                    0/{{ $selectedFrame->slot_count }}
+                </span>
+            </div>
 
             @if($selectedFrame->overlay_image)
                 <div id="strip-preview-box"
-                     class="relative w-64 rounded-xl overflow-hidden border border-[#E5C185]/45 shadow-[0_28px_55px_rgba(0,0,0,0.95)]"
+                     class="relative w-52 rounded-xl overflow-hidden border border-[#E5C185]/45 shadow-[0_24px_50px_rgba(0,0,0,0.95)]"
                      style="aspect-ratio: {{ $selectedFrame->canvas_width }} / {{ $selectedFrame->canvas_height }}; background-color: {{ $selectedFrame->bg_color }};">
 
                     @foreach($selectedFrame->slots as $index => $slot)
@@ -131,9 +255,15 @@
                             $heightPct = ($slot->height / $selectedFrame->canvas_height) * 100;
                         @endphp
                         <div id="slot-box-{{ $index }}"
-                             class="absolute overflow-hidden flex items-center justify-center bg-black/20 border border-dashed border-[#E5C185]/70 z-10 transition-all"
+                             onclick="previewSlotLive({{ $index }})"
+                             title="Klik untuk putar Live Photo slot #{{ $slot->slot_number }}"
+                             class="group absolute overflow-hidden flex items-center justify-center bg-black/25 border border-dashed border-[#E5C185]/70 z-10 transition-all cursor-pointer"
                              style="left: {{ $leftPct }}%; top: {{ $topPct }}%; width: {{ $widthPct }}%; height: {{ $heightPct }}%;">
                             <img id="slot-img-{{ $index }}" src="" alt="" class="hidden w-full h-full object-cover">
+                            <video id="slot-vid-{{ $index }}" muted loop playsinline class="hidden absolute inset-0 w-full h-full object-cover z-10"></video>
+                            <span id="slot-live-tag-{{ $index }}" class="hidden absolute top-1 left-1 px-1.5 py-0.5 rounded bg-[#E5C185] text-[#190208] font-mono text-[8px] font-extrabold z-20">
+                                LIVE
+                            </span>
                             <span id="slot-label-{{ $index }}" class="font-mono text-[10px] font-bold text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] z-30">
                                 {{ $slot->slot_number }}
                             </span>
@@ -145,13 +275,18 @@
                          class="absolute inset-0 w-full h-full object-cover pointer-events-none z-20">
                 </div>
             @else
-                <div id="strip-preview-box" class="p-3 rounded-xl shadow-[0_28px_55px_rgba(0,0,0,0.95)] transition-all"
+                <div id="strip-preview-box" class="p-3 rounded-xl shadow-[0_24px_50px_rgba(0,0,0,0.95)] transition-all"
                      style="background-color: {{ $selectedFrame->bg_color }};">
-                    <div class="{{ $selectedFrame->layout_type === 'Grid 2x2' ? 'grid grid-cols-2 gap-2 w-64' : 'space-y-2 w-44' }}">
+                    <div class="{{ $selectedFrame->layout_type === 'Grid 2x2' ? 'grid grid-cols-2 gap-2 w-52' : 'space-y-2 w-40' }}">
                         @foreach($selectedFrame->slots as $index => $slot)
                             <div id="slot-box-{{ $index }}"
-                                 class="relative aspect-[4/3] rounded overflow-hidden flex items-center justify-center border border-dashed border-[#E5C185]/70 bg-black/25">
+                                 onclick="previewSlotLive({{ $index }})"
+                                 class="relative aspect-[4/3] rounded overflow-hidden flex items-center justify-center border border-dashed border-[#E5C185]/70 bg-black/25 cursor-pointer">
                                 <img id="slot-img-{{ $index }}" src="" alt="" class="hidden w-full h-full object-cover">
+                                <video id="slot-vid-{{ $index }}" muted loop playsinline class="hidden absolute inset-0 w-full h-full object-cover z-10"></video>
+                                <span id="slot-live-tag-{{ $index }}" class="hidden absolute top-1 left-1 px-1.5 py-0.5 rounded bg-[#E5C185] text-[#190208] font-mono text-[8px] font-extrabold z-20">
+                                    LIVE
+                                </span>
                                 <span id="slot-label-{{ $index }}" class="font-mono text-[11px] font-semibold text-[#E5C185]">
                                     Slot {{ $slot->slot_number }}
                                 </span>
@@ -160,43 +295,72 @@
                     </div>
                     <div class="text-center text-[9px] font-serif italic font-bold tracking-[0.25em] mt-2.5"
                          style="color: {{ $selectedFrame->text_color }};">
-                        SNAPTIC
+                        SNAPBOX
                     </div>
                 </div>
             @endif
 
-            <p id="slot-counter" class="font-mono text-xs text-[#CBB8AE] mt-4">
-                0 dari {{ $selectedFrame->slot_count }} foto
-            </p>
+            <!-- Tombol Reset & Aksi -->
+            <div class="w-full mt-4 space-y-2.5">
+                <button type="button" id="btn-reset-all" onclick="resetAllPhotos()"
+                        class="w-full py-2 rounded-full border border-[#E5C185]/30 text-xs font-semibold text-[#CBB8AE] hover:text-[#FCF6EC] hover:border-[#E5C185]/60 transition cursor-pointer">
+                    Reset
+                </button>
 
-            <!-- Tombol Simpan Hasil -->
-            <div class="w-full mt-4">
+                <button type="button" id="btn-download-live" onclick="downloadLiveClip()" class="hidden w-full py-2.5 rounded-full bg-[#24030B] border border-[#E5C185]/50 text-xs font-bold text-[#E5C185] hover:bg-[#3A0613] transition cursor-pointer">
+                    Unduh Klip Live Photo
+                </button>
+
                 <button type="button" id="btn-save" onclick="savePhotostrip()" disabled
-                        class="btn-luxury-primary w-full py-3.5 rounded-full font-bold text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
-                    Simpan Hasil
+                        class="btn-luxury-primary w-full py-3 rounded-full font-bold text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                    Complete 0/{{ $selectedFrame->slot_count }}
                 </button>
             </div>
         </div>
+
     </div>
 </div>
 
 <!-- Hidden Canvas untuk Penggabungan Gambar Resolusi Penuh -->
 <canvas id="capture-canvas" class="hidden"></canvas>
 <canvas id="final-canvas" width="{{ $selectedFrame->canvas_width }}" height="{{ $selectedFrame->canvas_height }}" class="hidden"></canvas>
+
+<style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
 @endsection
 
 @push('scripts')
 <script>
     const frameConfig = @json($selectedFrame);
     const totalSlots = frameConfig.slot_count;
-    const TIMER_SECONDS = 5;
 
+    let timerSeconds = 3;
+    let facingMode = 'user';
+    let currentStream = null;
     let capturedPhotos = [];
+    let capturedLiveClips = [];
     let isCapturing = false;
     let isMirrored = true;
+    let isLivePhotoEnabled = true;
     let currentMode = 'webcam';
 
+    // Preset Filter Profesional (CSS + Canvas Filter)
+    const FILTERS = [
+        { id: 'none',    name: 'None',    css: 'none',                                                   swatch: 'from-zinc-200 to-zinc-400',     overlay: '' },
+        { id: 'vintage', name: 'Vintage', css: 'sepia(0.42) contrast(1.08) brightness(1.03) saturate(0.85)', swatch: 'from-amber-200 to-amber-600',   overlay: 'bg-amber-500/10' },
+        { id: 'neon',    name: 'Neon',    css: 'contrast(1.25) saturate(1.65) hue-rotate(-15deg)',       swatch: 'from-cyan-400 to-blue-600',     overlay: 'bg-gradient-to-tr from-fuchsia-600/15 via-transparent to-cyan-400/15' },
+        { id: 'rainbow', name: 'Rainbow', css: 'saturate(1.45) contrast(1.12) brightness(1.05)',         swatch: 'from-pink-400 via-purple-400 to-indigo-500', overlay: 'bg-gradient-to-r from-rose-500/20 via-amber-300/15 to-sky-500/20' },
+        { id: 'noir',    name: 'Noir',    css: 'grayscale(1) contrast(1.3) brightness(0.98)',            swatch: 'from-neutral-600 to-neutral-950', overlay: '' },
+        { id: 'warm',    name: 'Warm',    css: 'sepia(0.22) saturate(1.3) brightness(1.06)',             swatch: 'from-orange-300 to-rose-500',   overlay: 'bg-orange-400/10' },
+        { id: 'glow',    name: 'Glow',    css: 'brightness(1.12) contrast(0.95) saturate(1.15)',         swatch: 'from-rose-100 to-amber-200',    overlay: 'bg-white/10' },
+        { id: 'sepia',   name: 'Sepia',   css: 'sepia(0.75) contrast(1.05)',                             swatch: 'from-yellow-700 to-stone-900',  overlay: '' },
+    ];
+    let activeFilter = FILTERS[0];
+
     const video = document.getElementById('video');
+    const filterOverlayFx = document.getElementById('filter-overlay-fx');
     const statusBadge = document.getElementById('camera-status');
     const targetSlotBadge = document.getElementById('target-slot-badge');
     const countdownOverlay = document.getElementById('countdown-overlay');
@@ -208,34 +372,134 @@
     const btnContinueSnap = document.getElementById('btn-continue-snap');
     const btnStartSession = document.getElementById('btn-start-session');
 
+    // Render Filter Carousel & Dots
+    function initFilterCarousel() {
+        const carousel = document.getElementById('filter-carousel');
+        const dots = document.getElementById('filter-dots');
+        carousel.innerHTML = '';
+        dots.innerHTML = '';
+
+        FILTERS.forEach((flt, idx) => {
+            const isSelected = flt.id === activeFilter.id;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.onclick = () => selectFilter(idx);
+            btn.className = `flex flex-col items-center gap-1.5 px-2.5 py-2 rounded-2xl border transition shrink-0 cursor-pointer ${
+                isSelected
+                    ? 'bg-[#24030B] border-[#E5C185] shadow-[0_0_15px_rgba(229,193,133,0.3)]'
+                    : 'bg-[#0D0104]/80 border-[#E5C185]/15 hover:border-[#E5C185]/45'
+            }`;
+            btn.innerHTML = `
+                <span class="w-9 h-9 rounded-xl bg-gradient-to-br ${flt.swatch} flex items-center justify-center shadow-inner border border-white/25">
+                    <span class="w-3 h-3 rounded-full bg-white/80 shadow"></span>
+                </span>
+                <span class="text-[10px] font-semibold ${isSelected ? 'text-[#E5C185]' : 'text-[#CBB8AE]'}">${flt.name}</span>
+            `;
+            carousel.appendChild(btn);
+
+            const dot = document.createElement('span');
+            dot.className = `h-1.5 rounded-full transition-all ${isSelected ? 'w-4 bg-[#E5C185]' : 'w-1.5 bg-[#E5C185]/25'}`;
+            dots.appendChild(dot);
+        });
+    }
+
+    function selectFilter(index) {
+        activeFilter = FILTERS[index] || FILTERS[0];
+        video.style.filter = activeFilter.css;
+
+        if (activeFilter.overlay) {
+            filterOverlayFx.className = `pointer-events-none absolute inset-0 transition-opacity duration-300 opacity-100 ${activeFilter.overlay}`;
+        } else {
+            filterOverlayFx.className = 'pointer-events-none absolute inset-0 transition-opacity duration-300 opacity-0';
+        }
+        initFilterCarousel();
+    }
+
+    function scrollFilters(dir) {
+        const carousel = document.getElementById('filter-carousel');
+        carousel.scrollBy({ left: dir * 180, behavior: 'smooth' });
+    }
+
+    // Inisialisasi & Switch Kamera
     async function initCamera() {
         try {
+            if (currentStream) {
+                currentStream.getTracks().forEach(t => t.stop());
+            }
             const stream = await navigator.mediaDevices.getUserMedia({
-                video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 960 } },
+                video: { facingMode: facingMode, width: { ideal: 1280 }, height: { ideal: 960 } },
                 audio: false
             });
+            currentStream = stream;
             video.srcObject = stream;
-            statusBadge.textContent = 'Kamera aktif';
+            statusBadge.textContent = facingMode === 'user' ? 'Front Cam aktif' : 'Back Cam aktif';
         } catch (err) {
-            statusBadge.textContent = 'Kamera tidak tersedia — gunakan mode Upload';
+            statusBadge.textContent = 'Kamera tidak tersedia — mode Upload';
             console.error(err);
         }
     }
-    initCamera();
-    updateUIState();
+
+    async function switchCamera() {
+        facingMode = facingMode === 'user' ? 'environment' : 'user';
+        document.getElementById('camera-facing-label').textContent = facingMode === 'user' ? 'Front' : 'Back';
+        // Matikan mirror otomatis saat kamera belakang aktif
+        if (facingMode === 'environment' && isMirrored) {
+            toggleMirror();
+        } else if (facingMode === 'user' && !isMirrored) {
+            toggleMirror();
+        }
+        await initCamera();
+    }
+
+    function setDelay(sec) {
+        timerSeconds = sec;
+        document.getElementById('btn-delay-text').textContent = `${sec}s`;
+        document.querySelectorAll('.delay-btn').forEach(btn => {
+            const val = parseInt(btn.dataset.delay, 10);
+            if (val === sec) {
+                btn.className = 'delay-btn py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-[#FCF6EC] to-[#E5C185] text-[#190208] shadow transition cursor-pointer';
+            } else {
+                btn.className = 'delay-btn py-2 rounded-xl text-xs font-bold text-[#CBB8AE] hover:text-[#FCF6EC] transition cursor-pointer';
+            }
+        });
+    }
 
     function toggleMirror() {
         isMirrored = !isMirrored;
-        const btnMirror = document.getElementById('btn-mirror');
+        const btn = document.getElementById('toggle-mirror');
+        const knob = document.getElementById('knob-mirror');
+        btn.setAttribute('aria-checked', isMirrored);
 
         if (isMirrored) {
             video.classList.add('-scale-x-100');
-            btnMirror.textContent = 'Mirror: Aktif';
-            btnMirror.className = 'px-5 py-3 rounded-full bg-[#160207] border border-[#E5C185]/60 text-xs font-semibold text-[#E5C185] hover:border-[#E5C185] transition cursor-pointer';
+            btn.classList.replace('bg-[#24030B]', 'bg-[#E5C185]');
+            knob.classList.replace('translate-x-1', 'translate-x-6');
+            knob.classList.replace('bg-[#E5C185]', 'bg-[#190208]');
         } else {
             video.classList.remove('-scale-x-100');
-            btnMirror.textContent = 'Mirror: Mati';
-            btnMirror.className = 'px-5 py-3 rounded-full bg-[#160207] border border-[#E5C185]/30 text-xs font-semibold text-[#EADBD0] hover:border-[#E5C185] transition cursor-pointer';
+            btn.classList.replace('bg-[#E5C185]', 'bg-[#24030B]');
+            knob.classList.replace('translate-x-6', 'translate-x-1');
+            knob.classList.replace('bg-[#190208]', 'bg-[#E5C185]');
+        }
+    }
+
+    function toggleLivePhoto() {
+        isLivePhotoEnabled = !isLivePhotoEnabled;
+        const btn = document.getElementById('toggle-live');
+        const knob = document.getElementById('knob-live');
+        const badge = document.getElementById('live-pill-badge');
+        btn.setAttribute('aria-checked', isLivePhotoEnabled);
+
+        if (isLivePhotoEnabled) {
+            btn.classList.replace('bg-[#24030B]', 'bg-[#E5C185]');
+            knob.classList.replace('translate-x-1', 'translate-x-6');
+            knob.classList.replace('bg-[#E5C185]', 'bg-[#190208]');
+            badge.classList.remove('hidden');
+        } else {
+            btn.classList.replace('bg-[#E5C185]', 'bg-[#24030B]');
+            knob.classList.replace('translate-x-6', 'translate-x-1');
+            knob.classList.replace('bg-[#190208]', 'bg-[#E5C185]');
+            badge.classList.add('hidden');
         }
     }
 
@@ -243,16 +507,38 @@
         currentMode = mode;
         const isCam = mode === 'webcam';
         document.getElementById('webcam-container').classList.toggle('hidden', !isCam);
-        document.getElementById('webcam-controls').classList.toggle('hidden', !isCam);
         document.getElementById('upload-container').classList.toggle('hidden', isCam);
 
         document.getElementById('btn-mode-webcam').className = isCam
-            ? 'px-5 py-2 rounded-full text-xs font-bold bg-gradient-to-r from-[#FCF6EC] to-[#EAD5B5] text-[#190208] shadow-md transition cursor-pointer'
-            : 'px-5 py-2 rounded-full text-xs font-semibold bg-[#160207] border border-[#E5C185]/25 text-[#CBB8AE] hover:border-[#E5C185]/60 hover:text-[#FCF6EC] transition cursor-pointer';
+            ? 'px-5 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-[#FCF6EC] to-[#EAD5B5] text-[#190208] shadow transition cursor-pointer'
+            : 'px-5 py-1.5 rounded-full text-xs font-semibold text-[#CBB8AE] hover:text-[#FCF6EC] transition cursor-pointer';
 
         document.getElementById('btn-mode-upload').className = !isCam
-            ? 'px-5 py-2 rounded-full text-xs font-bold bg-gradient-to-r from-[#FCF6EC] to-[#EAD5B5] text-[#190208] shadow-md transition cursor-pointer'
-            : 'px-5 py-2 rounded-full text-xs font-semibold bg-[#160207] border border-[#E5C185]/25 text-[#CBB8AE] hover:border-[#E5C185]/60 hover:text-[#FCF6EC] transition cursor-pointer';
+            ? 'px-5 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-[#FCF6EC] to-[#EAD5B5] text-[#190208] shadow transition cursor-pointer'
+            : 'px-5 py-1.5 rounded-full text-xs font-semibold text-[#CBB8AE] hover:text-[#FCF6EC] transition cursor-pointer';
+    }
+
+    // Rekam Klip Gerak Live Photo selama countdown + momen snap
+    function startLiveClipRecorder() {
+        if (!isLivePhotoEnabled || !currentStream || typeof MediaRecorder === 'undefined') return null;
+        try {
+            const chunks = [];
+            const recorder = new MediaRecorder(currentStream, { mimeType: 'video/webm' });
+            recorder.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+            recorder.start();
+            return {
+                stop: () => new Promise(resolve => {
+                    recorder.onstop = () => {
+                        const blob = new Blob(chunks, { type: 'video/webm' });
+                        resolve(URL.createObjectURL(blob));
+                    };
+                    if (recorder.state !== 'inactive') recorder.stop();
+                    else resolve(null);
+                })
+            };
+        } catch (e) {
+            return null;
+        }
     }
 
     function runCountdown(seconds, nextNumber) {
@@ -276,7 +562,7 @@
         });
     }
 
-    function snapFromVideo() {
+    function snapFromVideo(liveClipUrl = null) {
         const capCanvas = document.getElementById('capture-canvas');
         const rawW = video.videoWidth || 800;
         const rawH = video.videoHeight || 600;
@@ -286,6 +572,7 @@
         const ctx = capCanvas.getContext('2d');
 
         ctx.save();
+        ctx.filter = activeFilter.css || 'none';
         if (isMirrored) {
             ctx.translate(capCanvas.width, 0);
             ctx.scale(-1, 1);
@@ -296,17 +583,27 @@
         flashOverlay.classList.remove('hidden');
         setTimeout(() => flashOverlay.classList.add('hidden'), 180);
 
-        addPhotoToSlot(capCanvas.toDataURL('image/jpeg', 0.78));
+        addPhotoToSlot(capCanvas.toDataURL('image/jpeg', 0.82), liveClipUrl);
     }
 
     async function triggerNextCapture() {
         if (isCapturing || capturedPhotos.length >= totalSlots) return;
         isCapturing = true;
-        btnStartSession.classList.add('hidden');
+        document.getElementById('shutter-bar').classList.add('hidden');
 
         const nextSlotNum = frameConfig.slots[capturedPhotos.length]?.slot_number ?? (capturedPhotos.length + 1);
-        await runCountdown(TIMER_SECONDS, nextSlotNum);
-        snapFromVideo();
+        const recorder = startLiveClipRecorder();
+
+        await runCountdown(timerSeconds, nextSlotNum);
+
+        // Beri jeda 350ms setelah hitungan 0 agar gerakan ekspresi akhir ikut terekam di Live Photo
+        let liveUrl = null;
+        if (recorder) {
+            await new Promise(r => setTimeout(r, 350));
+            liveUrl = await recorder.stop();
+        }
+
+        snapFromVideo(liveUrl);
 
         isCapturing = false;
         showSnapDecisionBar();
@@ -327,9 +624,10 @@
             btnContinueSnap.textContent = 'Selesai';
             btnContinueSnap.onclick = () => {
                 decisionBar.classList.add('hidden');
+                document.getElementById('shutter-bar').classList.remove('hidden');
             };
         } else {
-            btnContinueSnap.textContent = 'Lanjutkan (5s)';
+            btnContinueSnap.textContent = `Lanjutkan (${timerSeconds}s)`;
             btnContinueSnap.onclick = () => continueNextSnap();
         }
 
@@ -338,12 +636,11 @@
 
     async function retakeLastSnap() {
         if (isCapturing || capturedPhotos.length === 0) return;
-
         const removeIdx = capturedPhotos.length - 1;
         capturedPhotos.pop();
+        capturedLiveClips.pop();
         renderSlot(removeIdx);
         updateUIState();
-
         await triggerNextCapture();
     }
 
@@ -352,30 +649,56 @@
         await triggerNextCapture();
     }
 
+    function resetAllPhotos() {
+        if (isCapturing) return;
+        capturedPhotos = [];
+        capturedLiveClips = [];
+        for (let i = 0; i < totalSlots; i++) renderSlot(i);
+        decisionBar.classList.add('hidden');
+        document.getElementById('shutter-bar').classList.remove('hidden');
+        updateUIState();
+    }
+
     document.getElementById('file-input').addEventListener('change', function (e) {
         const files = Array.from(e.target.files);
         files.forEach(file => {
             if (capturedPhotos.length >= totalSlots) return;
             const reader = new FileReader();
-            reader.onload = ev => addPhotoToSlot(ev.target.result);
+            reader.onload = ev => {
+                const img = new Image();
+                img.onload = () => {
+                    const capCanvas = document.getElementById('capture-canvas');
+                    capCanvas.width = img.width;
+                    capCanvas.height = img.height;
+                    const ctx = capCanvas.getContext('2d');
+                    ctx.filter = activeFilter.css || 'none';
+                    ctx.drawImage(img, 0, 0);
+                    addPhotoToSlot(capCanvas.toDataURL('image/jpeg', 0.85), null);
+                };
+                img.src = ev.target.result;
+            };
             reader.readAsDataURL(file);
         });
         e.target.value = '';
     });
 
-    function addPhotoToSlot(dataUrl) {
+    function addPhotoToSlot(dataUrl, liveClipUrl = null) {
         if (capturedPhotos.length >= totalSlots) return;
         const idx = capturedPhotos.length;
         capturedPhotos.push(dataUrl);
+        capturedLiveClips.push(liveClipUrl);
         renderSlot(idx);
         updateUIState();
     }
 
     function renderSlot(idx) {
         const imgEl = document.getElementById(`slot-img-${idx}`);
+        const vidEl = document.getElementById(`slot-vid-${idx}`);
+        const liveTag = document.getElementById(`slot-live-tag-${idx}`);
         const labelEl = document.getElementById(`slot-label-${idx}`);
         const boxEl = document.getElementById(`slot-box-${idx}`);
         const photo = capturedPhotos[idx];
+        const liveUrl = capturedLiveClips[idx];
 
         if (!imgEl || !labelEl || !boxEl) return;
 
@@ -385,41 +708,66 @@
             labelEl.classList.add('hidden');
             boxEl.classList.remove('border-dashed', 'ring-2', 'ring-[#E5C185]');
             boxEl.classList.add('border-transparent');
+
+            if (liveUrl && vidEl && liveTag) {
+                vidEl.src = liveUrl;
+                vidEl.style.filter = activeFilter.css || 'none';
+                if (isMirrored) vidEl.classList.add('-scale-x-100');
+                vidEl.classList.remove('hidden');
+                vidEl.play().catch(() => {});
+                liveTag.classList.remove('hidden');
+            }
         } else {
             imgEl.src = '';
             imgEl.classList.add('hidden');
+            if (vidEl) { vidEl.pause(); vidEl.src = ''; vidEl.classList.add('hidden'); }
+            if (liveTag) liveTag.classList.add('hidden');
             labelEl.classList.remove('hidden');
             boxEl.classList.add('border-dashed');
             boxEl.classList.remove('border-transparent');
         }
     }
 
+    function previewSlotLive(idx) {
+        const vidEl = document.getElementById(`slot-vid-${idx}`);
+        if (vidEl && vidEl.src) {
+            vidEl.currentTime = 0;
+            vidEl.play().catch(() => {});
+        }
+    }
+
+    function downloadLiveClip() {
+        const latestClip = [...capturedLiveClips].reverse().find(Boolean);
+        if (!latestClip) return;
+        const a = document.createElement('a');
+        a.href = latestClip;
+        a.download = `snapbox-live-${Date.now()}.webm`;
+        a.click();
+    }
+
     function updateUIState() {
         const filledCount = capturedPhotos.length;
-        document.getElementById('slot-counter').textContent = `${filledCount} dari ${totalSlots} foto`;
-        document.getElementById('btn-save').disabled = filledCount < totalSlots;
+        document.getElementById('slot-counter').textContent = `${filledCount}/${totalSlots}`;
+        const saveBtn = document.getElementById('btn-save');
+        saveBtn.disabled = filledCount < totalSlots;
+        saveBtn.textContent = filledCount < totalSlots
+            ? `Complete ${filledCount}/${totalSlots}`
+            : `Complete ${totalSlots}/${totalSlots} — Simpan`;
+
+        const hasLive = capturedLiveClips.some(Boolean);
+        document.getElementById('btn-download-live').classList.toggle('hidden', !hasLive);
 
         for (let i = 0; i < totalSlots; i++) {
             const boxEl = document.getElementById(`slot-box-${i}`);
             if (!boxEl) continue;
-            if (i === filledCount) {
-                boxEl.classList.add('ring-2', 'ring-[#E5C185]');
-            } else {
-                boxEl.classList.remove('ring-2', 'ring-[#E5C185]');
-            }
+            if (i === filledCount) boxEl.classList.add('ring-2', 'ring-[#E5C185]');
+            else boxEl.classList.remove('ring-2', 'ring-[#E5C185]');
         }
 
         if (targetSlotBadge) {
-            if (filledCount < totalSlots) {
-                const slotNumber = frameConfig.slots[filledCount]?.slot_number ?? (filledCount + 1);
-                targetSlotBadge.textContent = `Foto #${slotNumber} / ${totalSlots}`;
-                targetSlotBadge.classList.remove('bg-emerald-400');
-                targetSlotBadge.classList.add('bg-[#E5C185]');
-            } else {
-                targetSlotBadge.textContent = 'Semua foto lengkap';
-                targetSlotBadge.classList.remove('bg-[#E5C185]');
-                targetSlotBadge.classList.add('bg-emerald-400');
-            }
+            targetSlotBadge.textContent = filledCount < totalSlots
+                ? `${filledCount} / ${totalSlots} Foto`
+                : 'Lengkap!';
         }
     }
 
@@ -474,7 +822,7 @@
                 ctx.fillStyle = frameConfig.text_color;
                 ctx.font = 'bold 22px "Plus Jakarta Sans", sans-serif';
                 ctx.textAlign = 'center';
-                ctx.fillText('S N A P T I C', canvas.width / 2, canvas.height - 28);
+                ctx.fillText('S N A P B O X', canvas.width / 2, canvas.height - 28);
             }
 
             const finalDataUrl = canvas.toDataURL('image/jpeg', 0.88);
@@ -499,14 +847,18 @@
             } else {
                 alert(result.message || 'Gagal menyimpan foto.');
                 saveBtn.disabled = false;
-                saveBtn.textContent = 'Simpan Hasil';
+                saveBtn.textContent = `Complete ${totalSlots}/${totalSlots} — Simpan`;
             }
         } catch (err) {
             console.error(err);
             alert('Terjadi kesalahan saat memproses foto.');
             saveBtn.disabled = false;
-            saveBtn.textContent = 'Simpan Hasil';
+            saveBtn.textContent = `Complete ${totalSlots}/${totalSlots} — Simpan`;
         }
     }
+
+    initFilterCarousel();
+    initCamera();
+    updateUIState();
 </script>
 @endpush
