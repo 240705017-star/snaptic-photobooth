@@ -1,18 +1,22 @@
 <!DOCTYPE html>
-<html lang="id" class="dark">
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar — SnapBox Maison Atelier</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>Daftar Akun — Snaptic Studio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                        serif: ['Fraunces', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
                         mono: ['JetBrains Mono', 'monospace'],
                     }
                 }
@@ -20,200 +24,223 @@
         }
     </script>
     <style>
-        body {
-            background:
-                radial-gradient(circle at 25% 25%, rgba(82, 8, 26, 0.5) 0%, transparent 55%),
-                linear-gradient(160deg, #24030B 0%, #120105 50%, #080002 100%);
-            background-color: #0B0103;
-            color: #F6EFE6;
-            overflow-x: hidden;
+        body.snaptic-canvas {
+            background-color: #F7F3EC;
+            background-image:
+                radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.85) 0%, transparent 45%),
+                radial-gradient(circle at 82% 85%, rgba(235, 227, 215, 0.55) 0%, transparent 50%);
+            box-shadow: inset 0 0 90px rgba(20, 27, 52, 0.045);
         }
-        .text-gold-gradient {
-            background: linear-gradient(135deg, #FFF6E8 0%, #E5C185 50%, #B3863E 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        .snaptic-cta-shadow {
+            box-shadow: 0 8px 20px rgba(78, 19, 29, 0.28);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
         }
-        .luxury-panel {
-            background: linear-gradient(155deg, #2D0510 0%, #150206 65%, #0D0104 100%);
-            border: 1px solid rgba(229, 193, 133, 0.28);
-            box-shadow:
-                0 35px 75px -12px rgba(0, 0, 0, 0.96),
-                0 14px 32px -6px rgba(58, 5, 19, 0.55),
-                inset 0 1px 0 0 rgba(255, 246, 232, 0.16);
+        .snaptic-cta-shadow:hover {
+            box-shadow: 0 10px 24px rgba(78, 19, 29, 0.36);
+            transform: translateY(-1px);
         }
-        .btn-luxury-primary {
-            background: linear-gradient(135deg, #FCF6EC 0%, #EAD5B5 55%, #D6B682 100%);
-            color: #190208;
-            box-shadow:
-                0 14px 30px -6px rgba(0, 0, 0, 0.85),
-                0 4px 16px -2px rgba(229, 193, 133, 0.28),
-                inset 0 1px 0 0 #FFFFFF;
-            transition: transform 0.2s ease, box-shadow 0.25s ease;
+        .snaptic-logo-spin {
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .btn-luxury-primary:active {
-            transform: scale(0.97);
+        .group:hover .snaptic-logo-spin {
+            transform: rotate(180deg);
         }
-        .bg-atelier-grid {
-            background-size: 76px 76px;
-            background-image: 
-                linear-gradient(to right, rgba(229, 193, 133, 0.035) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(229, 193, 133, 0.035) 1px, transparent 1px);
+        .group:active .snaptic-logo-spin {
+            transform: rotate(360deg) scale(0.92);
+            transition-duration: 0.3s;
         }
-        @keyframes cardSlideIn {
-            from { opacity: 0; transform: translateX(20px) scale(0.985); }
-            to { opacity: 1; transform: translateX(0) scale(1); }
-        }
-        @keyframes floatLeft {
-            0%, 100% { transform: translateY(0px) rotate(-5.5deg); }
-            50% { transform: translateY(-9px) rotate(-4deg); }
-        }
-        @keyframes floatRight {
-            0%, 100% { transform: translateY(0px) rotate(6.5deg); }
-            50% { transform: translateY(-7px) rotate(8deg); }
-        }
-        .animate-card-in { animation: cardSlideIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        .animate-float-left { animation: floatLeft 6.5s ease-in-out infinite; }
-        .animate-float-right { animation: floatRight 7.5s ease-in-out infinite; }
     </style>
 </head>
-<body class="min-h-screen text-[#F6EFE6] grid grid-cols-1 lg:grid-cols-2 antialiased selection:bg-[#E5C185] selection:text-[#140106]">
+<body class="snaptic-canvas min-h-screen text-[#36454F] font-sans antialiased flex flex-col">
 
-    <!-- KOLOM KIRI: Deep Burgundy Showcase -->
-    <div class="hidden lg:flex relative flex-col items-center justify-center border-r border-[#E5C185]/15 p-12 overflow-hidden">
-        <div class="absolute inset-0 bg-atelier-grid pointer-events-none"></div>
-
-        <a href="{{ route('landing') }}" class="absolute top-8 left-8 z-20 font-mono text-[11px] tracking-[0.2em] text-[#CBB8AE] hover:text-[#FCF6EC] transition">
-            &larr; BERANDA
+    <!-- Top Back Navigation (Sejajar lurus max-w-6xl dengan konten di bawah) -->
+    <div class="w-full max-w-6xl mx-auto px-6 pt-7">
+        <a href="{{ url('/') }}" class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-[#36454F] hover:text-[#4E131D] transition-colors">
+            <span>&larr;</span>
+            <span>Beranda</span>
         </a>
-
-        <div onclick="triggerAuthFlash()" title="Klik untuk simulasi lampu studio!"
-             class="relative z-10 flex items-center justify-center mb-10 cursor-pointer select-none">
-            <div id="auth-flash" class="pointer-events-none absolute -inset-10 bg-[#FFF8EB] opacity-0 rounded-3xl z-30 transition-opacity duration-150"></div>
-
-            <div class="animate-float-left w-40 bg-gradient-to-b from-[#3B0714] to-[#160106] border border-[#E5C185]/45 p-3 rounded-xl shadow-[0_34px_70px_rgba(0,0,0,0.98),inset_0_1px_0_rgba(255,255,255,0.18)]">
-                <div class="flex justify-between font-mono text-[7px] text-[#E5C185] mb-1.5">
-                    <span>VELVET 01</span><span>24</span>
-                </div>
-                <div class="space-y-2">
-                    <div class="h-20 rounded bg-gradient-to-br from-[#4F0A1B] to-[#23030B] flex items-end p-1.5"><span class="font-serif italic text-[10px] text-[#FCF6EC]/85">I</span></div>
-                    <div class="h-20 rounded bg-gradient-to-br from-[#5B0C20] to-[#2B040E] flex items-end p-1.5"><span class="font-serif italic text-[10px] text-[#FCF6EC]/85">II</span></div>
-                    <div class="h-20 rounded bg-gradient-to-br from-[#440817] to-[#1C0209] flex items-end p-1.5"><span class="font-serif italic text-[10px] text-[#FCF6EC]/85">III</span></div>
-                </div>
-                <div class="flex justify-between mt-2.5 font-serif italic text-[9px] font-bold tracking-widest text-[#FCF6EC]">
-                    <span>SNAPBOX</span><span class="font-mono not-italic text-[#E5C185]">ATELIER</span>
-                </div>
-            </div>
-
-            <div class="animate-float-right w-40 bg-gradient-to-b from-[#FCF6EC] to-[#EAD7BA] border border-[#C59B52]/65 p-3 rounded-xl shadow-[0_36px_75px_rgba(0,0,0,0.99),inset_0_1px_0_#FFFFFF] -ml-6 mt-12">
-                <div class="flex justify-between font-mono text-[7px] text-[#7D5E46] mb-1.5">
-                    <span>ARCHIVAL</span><span>12.26</span>
-                </div>
-                <div class="space-y-2">
-                    <div class="h-20 rounded bg-gradient-to-br from-[#E9D6BE] to-[#D4B696] flex items-end p-1.5"><span class="font-serif italic text-[10px] text-[#3B0714]">I</span></div>
-                    <div class="h-20 rounded bg-gradient-to-br from-[#E1C4AC] to-[#C89F84] flex items-end p-1.5"><span class="font-serif italic text-[10px] text-[#3B0714]">II</span></div>
-                    <div class="h-20 rounded bg-gradient-to-br from-[#ECDBC7] to-[#D8C0A6] flex items-end p-1.5"><span class="font-serif italic text-[10px] text-[#3B0714]">III</span></div>
-                </div>
-                <div class="flex justify-between mt-2.5 font-serif italic text-[9px] font-bold tracking-widest text-[#190208]">
-                    <span>SNAPBOX</span><span class="font-mono not-italic text-[#5B0C20]">STUDIO</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="relative z-10 text-center max-w-sm">
-            <h2 class="font-serif text-3xl font-bold text-[#FCF6EC] leading-snug drop-shadow-[0_6px_18px_rgba(0,0,0,0.8)]">
-                Abadikan momen,<br>
-                <span class="italic font-normal text-gold-gradient">satu strip sekali.</span>
-            </h2>
-            <p class="text-xs text-[#CBB8AE] mt-2.5 leading-relaxed">
-                Buat akun gratis untuk menyimpan semua cetakan foto strip ke galeri pribadimu.
-            </p>
-        </div>
     </div>
 
-    <!-- KOLOM KANAN: Form Daftar -->
-    <div class="flex items-center justify-center p-6 sm:p-12">
-        <div class="animate-card-in luxury-panel w-full max-w-md rounded-3xl p-8 sm:p-10">
-            <!-- Current Page Breadcrumb Indicator -->
-            <div class="flex items-center justify-between">
-                <a href="{{ route('landing') }}" class="inline-flex items-center gap-2.5">
-                    <span class="w-2 h-2 rounded-full bg-[#E5C185]"></span>
-                    <span class="font-serif italic text-2xl font-bold text-[#FCF6EC]">SnapBox</span>
-                </a>
-                <span class="font-mono text-[9px] tracking-[0.24em] uppercase px-3 py-1 rounded-full bg-[#24030B] border border-[#E5C185]/35 text-[#E5C185]">
-                    Pendaftaran
-                </span>
-            </div>
+    <!-- Main Split Editorial Container -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
-            <h1 class="font-serif text-3xl font-bold text-[#FCF6EC] mt-5 tracking-tight">Buat akun baru</h1>
-            <p class="text-sm text-[#CBB8AE] mt-1">Gratis, tidak sampai satu menit.</p>
-
-            @if($errors->any())
-                <div class="mt-5 p-3.5 rounded-2xl bg-rose-950/85 border border-rose-400/35 text-rose-200 text-xs">
-                    {{ $errors->first() }}
-                </div>
-            @endif
-
-            <form method="POST" action="{{ route('register') }}" id="register-form" class="mt-6 space-y-4">
-                @csrf
-                <div>
-                    <label class="block text-xs font-medium text-[#EADBD0] mb-1.5">Nama lengkap</label>
-                    <input type="text" name="name" value="{{ old('name') }}" required autofocus placeholder="Rani Aulia"
-                           class="w-full px-4 py-3 rounded-xl bg-[#0D0104] border border-[#E5C185]/25 text-sm text-[#FCF6EC] placeholder-[#7D645B] shadow-inner focus:outline-none focus:border-[#E5C185] transition">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-medium text-[#EADBD0] mb-1.5">Email</label>
-                    <input type="email" name="email" value="{{ old('email') }}" required placeholder="kamu@email.com"
-                           class="w-full px-4 py-3 rounded-xl bg-[#0D0104] border border-[#E5C185]/25 text-sm text-[#FCF6EC] placeholder-[#7D645B] shadow-inner focus:outline-none focus:border-[#E5C185] transition">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-medium text-[#EADBD0] mb-1.5">Password</label>
-                    <div class="relative">
-                        <input type="password" id="reg-password" name="password" required placeholder="Minimal 8 karakter"
-                               class="w-full px-4 py-3 pr-14 rounded-xl bg-[#0D0104] border border-[#E5C185]/25 text-sm text-[#FCF6EC] placeholder-[#7D645B] shadow-inner focus:outline-none focus:border-[#E5C185] transition">
-                        <button type="button" onclick="togglePass('reg-password')" class="absolute right-3.5 top-1/2 -translate-y-1/2 font-mono text-[10px] text-[#9E877C] hover:text-[#FCF6EC]">
-                            LIHAT
-                        </button>
+        <!-- Left Editorial Showcase -->
+        <div class="lg:col-span-6 flex flex-col items-center text-center">
+            <!-- Dual Strip Preview Card -->
+            <div class="relative w-72 sm:w-80 h-72 mb-8 flex items-center justify-center">
+                <!-- Back Oxblood Strip -->
+                <div class="w-36 sm:w-40 rounded-2xl bg-[#4E131D] p-3 border border-[#C8A45D]/40 shadow-[0_18px_36px_-10px_rgba(78,19,29,0.35)] -rotate-6 -translate-x-8 translate-y-2">
+                    <div class="flex items-center justify-between font-mono text-[7px] tracking-widest text-[#FFF8F0]/75 mb-2">
+                        <span>VELVET 01</span>
+                        <span>24</span>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="h-14 rounded-lg bg-[#3A0D15] border border-[#C8A45D]/20 flex items-end p-1.5 font-serif italic text-[9px] text-[#FFF8F0]/60">I</div>
+                        <div class="h-14 rounded-lg bg-[#3A0D15] border border-[#C8A45D]/20 flex items-end p-1.5 font-serif italic text-[9px] text-[#FFF8F0]/60">II</div>
+                        <div class="h-14 rounded-lg bg-[#3A0D15] border border-[#C8A45D]/20 flex items-end p-1.5 font-serif italic text-[9px] text-[#FFF8F0]/60">III</div>
+                    </div>
+                    <div class="mt-2.5 flex items-center justify-between font-mono text-[7px] tracking-[0.22em] text-[#C8A45D]">
+                        <span>SNAPTIC</span>
+                        <span>2026</span>
                     </div>
                 </div>
 
-                <div>
-                    <label class="block text-xs font-medium text-[#EADBD0] mb-1.5">Konfirmasi password</label>
-                    <input type="password" name="password_confirmation" required placeholder="Ulangi password"
-                           class="w-full px-4 py-3 rounded-xl bg-[#0D0104] border border-[#E5C185]/25 text-sm text-[#FCF6EC] placeholder-[#7D645B] shadow-inner focus:outline-none focus:border-[#E5C185] transition">
+                <!-- Front Pure White Archival Strip -->
+                <div class="w-36 sm:w-40 rounded-2xl bg-[#FFFFFF] p-3 border border-[#E7E2DA] shadow-[0_18px_36px_-10px_rgba(20,27,52,0.14)] rotate-6 translate-x-8 -translate-y-1">
+                    <div class="flex items-center justify-between font-mono text-[7px] tracking-widest text-[#36454F]/70 mb-2">
+                        <span>ARCHIVAL</span>
+                        <span>12.26</span>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="h-14 rounded-lg bg-[#F7F3EC] border border-[#E7E2DA] flex items-end p-1.5 font-serif italic text-[9px] text-[#36454F]/60">I</div>
+                        <div class="h-14 rounded-lg bg-[#F7F3EC] border border-[#E7E2DA] flex items-end p-1.5 font-serif italic text-[9px] text-[#36454F]/60">II</div>
+                        <div class="h-14 rounded-lg bg-[#F7F3EC] border border-[#E7E2DA] flex items-end p-1.5 font-serif italic text-[9px] text-[#36454F]/60">III</div>
+                    </div>
+                    <div class="mt-2.5 flex items-center justify-between font-mono text-[7px] tracking-[0.22em] text-[#141B34] font-semibold">
+                        <span>SNAPTIC</span>
+                        <span>STUDIO</span>
+                    </div>
                 </div>
+            </div>
 
-                <button type="submit" id="btn-reg-submit"
-                        class="btn-luxury-primary w-full py-3.5 rounded-full font-bold text-sm mt-2">
-                    <span id="btn-reg-text">Daftar Sekarang</span>
-                </button>
-            </form>
-
-            <p class="text-center text-xs text-[#CBB8AE] mt-6">
-                Sudah punya akun?
-                <a href="{{ route('login') }}" class="text-[#E5C185] hover:text-[#FCF6EC] font-semibold underline underline-offset-4">Masuk</a>
+            <h1 class="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-[#141B34] leading-tight">
+                Abadikan momen,<br>
+                <span class="italic font-normal text-[#4E131D]">dalam bingkai.</span>
+            </h1>
+            <p class="mt-3 text-sm text-[#36454F] max-w-sm leading-relaxed">
+                Buat akun gratis untuk menyimpan semua cetakan foto strip HD dan Live Motion ke galeri pribadimu.
             </p>
         </div>
-    </div>
+
+        <!-- Right Pure White Editorial Register Card -->
+        <div class="lg:col-span-6 flex justify-center">
+            <div class="w-full max-w-md rounded-3xl bg-[#FFFFFF] border border-[#E7E2DA] p-7 sm:p-9 shadow-[0_14px_36px_-8px_rgba(20,27,52,0.1),0_4px_12px_rgba(78,19,29,0.04)]">
+
+                <!-- Brand Header (Consistent with Navbar & Login) -->
+                <div class="flex items-center justify-between mb-6">
+                    <a href="{{ url('/') }}" class="inline-flex items-center gap-2.5 group">
+                        <span class="w-8 h-8 rounded-full bg-[#4E131D] flex items-center justify-center ring-1 ring-[#C8A45D]/60 group-hover:bg-[#3A0D15] transition-colors">
+                            <x-snaptic-icon name="aperture" class="w-4 h-4 text-[#C8A45D] snaptic-logo-spin" />
+                        </span>
+                        <span class="flex items-baseline gap-1.5">
+                            <span class="font-serif italic text-xl font-medium tracking-tight text-[#141B34]">Snaptic</span>
+                            <span class="font-mono text-[8px] uppercase tracking-[0.26em] text-[#9E7B36] font-semibold">Studio</span>
+                        </span>
+                    </a>
+
+                    <span class="px-3 py-1 rounded-full bg-[#F7F3EC] border border-[#E7E2DA] font-mono text-[9px] uppercase tracking-[0.2em] text-[#36454F]">
+                        Pendaftaran
+                    </span>
+                </div>
+
+                <h2 class="font-serif text-2xl sm:text-[26px] font-medium text-[#141B34] tracking-tight">
+                    Buat akun baru
+                </h2>
+                <p class="mt-1 text-xs sm:text-sm text-[#36454F]">
+                    Gratis, tidak sampai satu menit.
+                </p>
+
+                @if ($errors->any())
+                    <div class="mt-4 rounded-xl bg-[#4E131D]/8 border border-[#4E131D]/25 px-4 py-3 text-xs text-[#4E131D]">
+                        {{ $errors->first() }}
+                    </div>
+                @endif
+
+                <form method="POST" action="{{ route('register') }}" class="mt-5 space-y-4">
+                    @csrf
+
+                    <!-- Nama Lengkap -->
+                    <div>
+                        <label for="name" class="block text-xs font-medium text-[#141B34] mb-1.5">Nama lengkap</label>
+                        <input id="name" type="text" name="name" value="{{ old('name') }}" required autofocus
+                               placeholder="Rani Aulia"
+                               class="w-full h-11 px-4 rounded-xl bg-[#F7F3EC]/65 border border-[#E7E2DA] text-sm text-[#141B34] placeholder-[#36454F]/45 focus:outline-none focus:bg-[#FFFFFF] focus:border-[#4E131D] focus:ring-2 focus:ring-[#4E131D]/15 transition-all">
+                    </div>
+
+                    <!-- Email -->
+                    <div>
+                        <label for="email" class="block text-xs font-medium text-[#141B34] mb-1.5">Email</label>
+                        <input id="email" type="email" name="email" value="{{ old('email') }}" required
+                               placeholder="kamu@email.com"
+                               class="w-full h-11 px-4 rounded-xl bg-[#F7F3EC]/65 border border-[#E7E2DA] text-sm text-[#141B34] placeholder-[#36454F]/45 focus:outline-none focus:bg-[#FFFFFF] focus:border-[#4E131D] focus:ring-2 focus:ring-[#4E131D]/15 transition-all">
+                    </div>
+
+                    <!-- Password with Eye Icon Toggle -->
+                    <div>
+                        <label for="password" class="block text-xs font-medium text-[#141B34] mb-1.5">Password</label>
+                        <div class="relative">
+                            <input id="password" type="password" name="password" required
+                                   placeholder="Minimal 8 karakter"
+                                   class="w-full h-11 pl-4 pr-11 rounded-xl bg-[#F7F3EC]/65 border border-[#E7E2DA] text-sm text-[#141B34] placeholder-[#36454F]/45 focus:outline-none focus:bg-[#FFFFFF] focus:border-[#4E131D] focus:ring-2 focus:ring-[#4E131D]/15 transition-all">
+                            <button type="button" data-toggle-pwd="password" aria-label="Tampilkan atau sembunyikan password"
+                                    class="absolute inset-y-0 right-0 px-3.5 flex items-center justify-center text-[#36454F]/70 hover:text-[#4E131D] transition-colors cursor-pointer">
+                                <svg data-eye-open class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                                <svg data-eye-off class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/>
+                                    <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/>
+                                    <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/>
+                                    <path d="m2 2 20 20"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Konfirmasi Password with Eye Icon Toggle -->
+                    <div>
+                        <label for="password_confirmation" class="block text-xs font-medium text-[#141B34] mb-1.5">Konfirmasi password</label>
+                        <div class="relative">
+                            <input id="password_confirmation" type="password" name="password_confirmation" required
+                                   placeholder="Ulangi password"
+                                   class="w-full h-11 pl-4 pr-11 rounded-xl bg-[#F7F3EC]/65 border border-[#E7E2DA] text-sm text-[#141B34] placeholder-[#36454F]/45 focus:outline-none focus:bg-[#FFFFFF] focus:border-[#4E131D] focus:ring-2 focus:ring-[#4E131D]/15 transition-all">
+                            <button type="button" data-toggle-pwd="password_confirmation" aria-label="Tampilkan atau sembunyikan konfirmasi password"
+                                    class="absolute inset-y-0 right-0 px-3.5 flex items-center justify-center text-[#36454F]/70 hover:text-[#4E131D] transition-colors cursor-pointer">
+                                <svg data-eye-open class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                                <svg data-eye-off class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/>
+                                    <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/>
+                                    <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/>
+                                    <path d="m2 2 20 20"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Primary Burgundy CTA -->
+                    <button type="submit"
+                            class="w-full h-11 mt-2 rounded-full bg-[#4E131D] text-[#FFFFFF] text-sm font-medium hover:bg-[#3A0D15] snaptic-cta-shadow cursor-pointer">
+                        Daftar Sekarang
+                    </button>
+                </form>
+
+                <p class="mt-5 text-center text-xs text-[#36454F]">
+                    Sudah punya akun?
+                    <a href="{{ route('login') }}" class="font-semibold text-[#4E131D] hover:underline">Masuk</a>
+                </p>
+            </div>
+        </div>
+    </main>
 
     <script>
-        document.getElementById('register-form').addEventListener('submit', function () {
-            const btn = document.getElementById('btn-reg-submit');
-            const txt = document.getElementById('btn-reg-text');
-            btn.style.opacity = '0.85';
-            txt.textContent = 'Mendaftarkan Akun...';
-        });
+        document.querySelectorAll('[data-toggle-pwd]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const targetId = btn.getAttribute('data-toggle-pwd');
+                const input = document.getElementById(targetId);
+                const eyeOpen = btn.querySelector('[data-eye-open]');
+                const eyeOff = btn.querySelector('[data-eye-off]');
+                if (!input) return;
 
-        function triggerAuthFlash() {
-            const flash = document.getElementById('auth-flash');
-            flash.style.opacity = '0.8';
-            setTimeout(() => flash.style.opacity = '0', 150);
-        }
-        function togglePass(id) {
-            const input = document.getElementById(id);
-            input.type = input.type === 'password' ? 'text' : 'password';
-        }
+                const isHidden = input.type === 'password';
+                input.type = isHidden ? 'text' : 'password';
+                eyeOpen.classList.toggle('hidden', isHidden);
+                eyeOff.classList.toggle('hidden', !isHidden);
+            });
+        });
     </script>
 </body>
 </html>

@@ -54,7 +54,7 @@
 <body class="snaptic-canvas min-h-screen text-[#36454F] font-sans antialiased flex flex-col">
 
     <!-- Top Back Navigation -->
-    <div class="w-full max-w-7xl mx-auto px-6 pt-6">
+    <div class="w-full max-w-6xl mx-auto px-6 pt-7">
         <a href="{{ url('/') }}" class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-[#36454F] hover:text-[#4E131D] transition-colors">
             <span>&larr;</span>
             <span>Beranda</span>
