@@ -3,26 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Snaptic Studio — Admin Control Room')</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>@yield('title', 'Snaptic — Admin Control Room')</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="preconnect" href="https://unpkg.com" crossorigin>
-    <script defer src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
-    <script defer src="{{ asset('js/snaptic-motion.js') }}?v=2026v5"></script>
-    <link rel="stylesheet" href="{{ asset('snaptic-layout-lock.css') }}?v=4">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
                         mono: ['JetBrains Mono', 'monospace'],
                     }
                 }
@@ -30,166 +23,172 @@
         }
     </script>
     <style>
-        html { color-scheme: light; }
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #FAF6F0;
-            color: #141B34;
+        :root {
+            --bg-ivory: #F7F3EC;
+            --surface-sand: #FFF8F0;
+            --ink-primary: #141B34;
+            --accent-burgundy: #4E131D;
+            --accent-burgundy-hover: #3A0D15;
+            --text-muted: #36454F;
+            --border-sand: #E7E2DA;
+        }
+        html.lenis, html.lenis body { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto !important; }
+        body.snaptic-canvas {
+            background-color: #F7F3EC;
+            background-image:
+                radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.85) 0%, transparent 45%),
+                radial-gradient(circle at 82% 38%, rgba(235, 227, 215, 0.55) 0%, transparent 50%),
+                radial-gradient(circle at 50% 85%, rgba(235, 227, 215, 0.5) 0%, transparent 55%);
+            color: var(--ink-primary);
+            overflow-x: hidden;
         }
         .luxury-card {
             background: #FFFFFF;
-            border: 1px solid #E7E2DA;
-            box-shadow: 0 10px 30px -12px rgba(20, 27, 52, 0.06);
+            border: 1px solid var(--border-sand);
+            box-shadow: 0 10px 28px -14px rgba(20, 27, 52, 0.08);
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
         }
-        main h1 {
-            font-family: 'Playfair Display', Georgia, serif !important;
-            color: #141B34 !important;
-            letter-spacing: -0.02em;
+        .luxury-card:hover {
+            border-color: rgba(78, 19, 29, 0.35);
+            box-shadow: 0 18px 36px -14px rgba(78, 19, 29, 0.12);
         }
-        main h2, main h3 {
-            font-family: 'Playfair Display', Georgia, serif !important;
-            color: #141B34 !important;
-        }
+        .snaptic-navbar-shadow { box-shadow: 0 6px 20px -6px rgba(20, 27, 52, 0.08); }
+        .snaptic-cta-shadow { box-shadow: 0 8px 20px rgba(78, 19, 29, 0.25); }
+        .snaptic-logo-spin { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+        .group:hover .snaptic-logo-spin { transform: rotate(180deg); }
+        .group:active .snaptic-logo-spin { transform: rotate(360deg) scale(0.92); transition-duration: 0.25s; }
+        /* Penyelarasan otomatis kelas lama di sub-halaman admin */
+        main h1, main h2, main h3 { font-family: 'Playfair Display', serif !important; color: #141B34 !important; }
         main .bg-\[\#13161C\], main .bg-\[\#0E1015\], main .bg-\[\#0B0D11\], main .bg-\[\#190208\], main .bg-\[\#0D0104\], main .bg-\[\#0B0103\], main .bg-\[\#1F242D\], main .bg-\[\#181B22\] {
             background: #FFFFFF !important;
             border-color: #E7E2DA !important;
             color: #141B34 !important;
-            box-shadow: 0 10px 30px -12px rgba(20, 27, 52, 0.06) !important;
+            box-shadow: 0 10px 28px -14px rgba(20, 27, 52, 0.08) !important;
         }
         main .border-\[\#222631\], main .border-\[\#2A2F3D\], main .border-\[\#E5C185\]\/18, main .border-\[\#E5C185\]\/22, main .border-\[\#E5C185\]\/25, main .border-\[\#E5C185\]\/30 {
             border-color: #E7E2DA !important;
         }
         main .bg-\[\#D4FF33\], main a[href*="frames/create"], main button[type="submit"]:not([class*="red"]):not([class*="rose"]) {
-            background: #4E131D !important;
+            background-color: #4E131D !important;
             color: #FFFFFF !important;
             border-color: #4E131D !important;
-            box-shadow: 0 10px 24px -8px rgba(78, 19, 29, 0.35) !important;
+            box-shadow: 0 8px 20px rgba(78, 19, 29, 0.25) !important;
         }
         main .bg-\[\#D4FF33\]:hover, main a[href*="frames/create"]:hover, main button[type="submit"]:not([class*="red"]):not([class*="rose"]):hover {
-            background: #661926 !important;
+            background-color: #3A0D15 !important;
         }
-        main .text-\[\#D4FF33\], main .text-\[\#E5C185\] {
-            color: #4E131D !important;
-        }
-        main .text-\[\#FCF6EC\], main .text-white:not(button):not(a) {
-            color: #141B34 !important;
-        }
+        main .text-\[\#D4FF33\], main .text-\[\#E5C185\] { color: #4E131D !important; }
+        main .text-\[\#FCF6EC\], main .text-white:not(button):not(a) { color: #141B34 !important; }
         main a[href*="frames/create"], main a[href*="frames/create"] *, main button[type="submit"]:not([class*="red"]):not([class*="rose"]), main button[type="submit"]:not([class*="red"]):not([class*="rose"]) * {
             color: #FFFFFF !important;
         }
-        main .text-gray-400, main .text-gray-500, main .text-\[\#CBB8AE\], main .text-\[\#CBB8AE\]\/70, main .text-\[\#CBB8AE\]\/80 {
-            color: #36454F !important;
-        }
-        main span.rounded-full, main .rounded-full.border {
-            background-color: #FFF8F0 !important;
-            border-color: #E7E2DA !important;
-            color: #4E131D !important;
-        }
-        main [style*="height:"][class*="rounded"] {
-            background: linear-gradient(180deg, #4E131D 0%, #6D1D2B 100%) !important;
-            border-color: rgba(78, 19, 29, 0.2) !important;
-        }
+        main .text-gray-400, main .text-gray-500, main .text-\[\#CBB8AE\], main .text-\[\#CBB8AE\]\/70, main .text-\[\#CBB8AE\]\/80 { color: #36454F !important; }
         main input[type="text"], main input[type="number"], main input[type="email"], main input[type="password"], main input[type="file"], main select, main textarea {
             color-scheme: light;
             background-color: #F5EFEA !important;
             border: 1px solid #E7E2DA !important;
             color: #141B34 !important;
         }
-        main select option, main select optgroup {
-            background-color: #FFFFFF !important;
-            color: #141B34 !important;
-        }
-        main input:focus, main select:focus, main textarea:focus {
-            background-color: #FFF8F0 !important;
-            border-color: #4E131D !important;
-            outline: none !important;
-        }
+        main select option, main select optgroup { background-color: #FFFFFF !important; color: #141B34 !important; }
+        main input:focus, main select:focus, main textarea:focus { background-color: #FFF8F0 !important; border-color: #4E131D !important; outline: none !important; }
         main thead tr { background-color: #FAF6F0 !important; border-color: #E7E2DA !important; }
         main tbody tr { border-color: #E7E2DA !important; }
         main tbody tr:hover { background-color: #FFF8F0 !important; }
     </style>
+    @stack('styles')
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+    <script defer src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+    <script defer src="{{ asset('js/snaptic-motion.js') }}?v=2026v6"></script>
+    <link rel="stylesheet" href="{{ asset('snaptic-layout-lock.css') }}?v=5">
 </head>
-<body class="admin-shell min-h-screen flex flex-col antialiased selection:bg-[#4E131D] selection:text-[#FFFFFF]">
+<body class="snaptic-canvas min-h-screen flex flex-col antialiased selection:bg-[#4E131D] selection:text-[#F8F8F6] overflow-x-hidden">
 
-    <!-- Floating Pill Navbar: Geometris, warna, font, dan dropdown kembar identik dengan Beranda -->
-    <header class="snaptic-fixed-header fixed top-0 inset-x-0 z-50 pt-5">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="h-16 px-4 sm:px-6 rounded-full bg-[#FFFFFF]/95 backdrop-blur-xl border border-[#E7E2DA] shadow-[0_10px_35px_-10px_rgba(20,27,52,0.1)] flex items-center justify-between gap-4">
-                <!-- Brand -->
-                <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 group shrink-0">
-                    <span class="w-9 h-9 rounded-full bg-[#4E131D] text-[#FFFFFF] flex items-center justify-center shadow-sm ring-1 ring-[#FFFFFF]/25 transition-transform duration-500 group-hover:rotate-90">
-                        <x-snaptic-icon name="aperture" class="w-4 h-4 text-[#FFFFFF]" />
-                    </span>
-                    <span class="flex items-baseline gap-1.5">
-                        <span class="font-serif italic text-xl font-bold text-[#141B34] tracking-tight">Snaptic</span>
-                        <span class="font-mono text-[9px] uppercase tracking-[0.22em] text-[#4E131D] font-semibold">STUDIO</span>
-                    </span>
+    <!-- Floating Editorial Pill Navbar (100% identik dengan halaman user) -->
+    <header class="sticky top-0 z-50 pt-3.5 px-4 sm:px-6 pointer-events-none">
+        <div class="max-w-7xl mx-auto h-16 px-4 sm:px-6 rounded-full bg-[#FFFFFF]/95 backdrop-blur-md border border-[#E7E2DA] snaptic-navbar-shadow flex items-center justify-between gap-4 pointer-events-auto">
+            <!-- Brand -->
+            <a href="{{ route('admin.dashboard') }}" class="inline-flex items-center gap-3 group shrink-0">
+                <span class="w-9 h-9 rounded-full bg-[#4E131D] flex items-center justify-center ring-1 ring-[#FFFFFF]/25 group-hover:bg-[#3A0D15] transition-colors duration-300">
+                    <x-snaptic-icon name="aperture" class="w-4 h-4 text-[#FFFFFF] snaptic-logo-spin" />
+                </span>
+                <span class="flex items-baseline gap-2">
+                    <span class="font-serif italic text-2xl font-medium tracking-tight text-[#141B34]">Snaptic</span>
+                    <span class="font-mono text-[9px] uppercase tracking-[0.28em] text-[#4E131D] font-semibold hidden sm:inline">Studio</span>
+                </span>
+            </a>
+
+            <!-- Menu Utama Admin dengan Gliding Hover Pill (Motion Layout) -->
+            <nav id="snaptic-nav-list" class="relative hidden md:flex items-center gap-1 text-[14px] font-medium">
+                <span id="snaptic-nav-glide" aria-hidden="true" class="pointer-events-none absolute top-0 left-0 h-full rounded-full bg-[#F5EFEA] opacity-0"></span>
+
+                <a href="{{ route('admin.dashboard') }}" data-nav-item
+                   class="relative z-10 px-4 py-2 rounded-full inline-flex items-center gap-2 transition-colors duration-200 {{ request()->routeIs('admin.dashboard') ? 'bg-[#F5EFEA] text-[#4E131D] font-semibold' : 'text-[#36454F] hover:text-[#141B34]' }}">
+                    <x-snaptic-icon name="home" class="w-4 h-4 {{ request()->routeIs('admin.dashboard') ? 'text-[#4E131D]' : 'text-[#36454F]' }}" />
+                    <span>Dashboard</span>
                 </a>
 
-                <!-- Menu Tengah -->
-                <nav id="snaptic-nav-list" class="hidden md:flex items-center gap-1 relative text-xs">
-                    <div id="snaptic-nav-glide" aria-hidden="true" class="pointer-events-none absolute top-0 bottom-0 left-0 rounded-full bg-[#F5EFEA] opacity-0"></div>
+                <a href="{{ route('admin.frames.index') }}" data-nav-item
+                   class="relative z-10 px-4 py-2 rounded-full inline-flex items-center gap-2 transition-colors duration-200 {{ request()->routeIs('admin.frames.*') ? 'bg-[#F5EFEA] text-[#4E131D] font-semibold' : 'text-[#36454F] hover:text-[#141B34]' }}">
+                    <x-snaptic-icon name="frames" class="w-4 h-4 {{ request()->routeIs('admin.frames.*') ? 'text-[#4E131D]' : 'text-[#36454F]' }}" />
+                    <span>Kelola Frame</span>
+                </a>
 
-                    <a href="{{ route('admin.dashboard') }}" data-nav-item
-                       class="relative z-10 px-4 py-2 rounded-full inline-flex items-center gap-2 transition-colors {{ request()->routeIs('admin.dashboard') ? 'bg-[#F5EFEA] text-[#4E131D] font-semibold' : 'text-[#36454F] hover:text-[#141B34]' }}">
-                        <x-snaptic-icon name="home" class="w-4 h-4 {{ request()->routeIs('admin.dashboard') ? 'text-[#4E131D]' : 'text-[#36454F]' }}" />
-                        <span>Dashboard</span>
-                    </a>
+                <a href="{{ route('admin.users') }}" data-nav-item
+                   class="relative z-10 px-4 py-2 rounded-full inline-flex items-center gap-2 transition-colors duration-200 {{ request()->routeIs('admin.users') ? 'bg-[#F5EFEA] text-[#4E131D] font-semibold' : 'text-[#36454F] hover:text-[#141B34]' }}">
+                    <svg class="w-4 h-4 {{ request()->routeIs('admin.users') ? 'text-[#4E131D]' : 'text-[#36454F]' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                    </svg>
+                    <span>Pengguna</span>
+                </a>
 
-                    <a href="{{ route('admin.frames.index') }}" data-nav-item
-                       class="relative z-10 px-4 py-2 rounded-full inline-flex items-center gap-2 transition-colors {{ request()->routeIs('admin.frames.*') ? 'bg-[#F5EFEA] text-[#4E131D] font-semibold' : 'text-[#36454F] hover:text-[#141B34]' }}">
-                        <svg class="w-4 h-4 {{ request()->routeIs('admin.frames.*') ? 'text-[#4E131D]' : 'text-[#36454F]' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>
-                        </svg>
-                        <span>Kelola Frame</span>
-                    </a>
+                <a href="{{ route('admin.photos') }}" data-nav-item
+                   class="relative z-10 px-4 py-2 rounded-full inline-flex items-center gap-2 transition-colors duration-200 {{ request()->routeIs('admin.photos') ? 'bg-[#F5EFEA] text-[#4E131D] font-semibold' : 'text-[#36454F] hover:text-[#141B34]' }}">
+                    <x-snaptic-icon name="gallery" class="w-4 h-4 {{ request()->routeIs('admin.photos') ? 'text-[#4E131D]' : 'text-[#36454F]' }}" />
+                    <span>Hasil Foto</span>
+                </a>
+            </nav>
 
-                    <a href="{{ route('admin.users') }}" data-nav-item
-                       class="relative z-10 px-4 py-2 rounded-full inline-flex items-center gap-2 transition-colors {{ request()->routeIs('admin.users') ? 'bg-[#F5EFEA] text-[#4E131D] font-semibold' : 'text-[#36454F] hover:text-[#141B34]' }}">
-                        <svg class="w-4 h-4 {{ request()->routeIs('admin.users') ? 'text-[#4E131D]' : 'text-[#36454F]' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="8" r="3.5"/><path d="M5 19.5c1.6-3.2 4.2-4.8 7-4.8s5.4 1.6 7 4.8"/>
-                        </svg>
-                        <span>Pengguna</span>
-                    </a>
+            <!-- CTA & Profil (Identik 100% dengan halaman user) -->
+            <div class="flex items-center gap-2.5 shrink-0">
+                <a href="{{ route('admin.frames.create') }}"
+                   class="inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full bg-[#4E131D] text-[#FFFFFF] text-[13px] font-medium hover:bg-[#3A0D15] snaptic-cta-shadow">
+                    <x-snaptic-icon name="plus" class="w-3.5 h-3.5 text-[#FFFFFF]" />
+                    <span>Tambah Frame</span>
+                </a>
 
-                    <a href="{{ route('admin.photos') }}" data-nav-item
-                       class="relative z-10 px-4 py-2 rounded-full inline-flex items-center gap-2 transition-colors {{ request()->routeIs('admin.photos') ? 'bg-[#F5EFEA] text-[#4E131D] font-semibold' : 'text-[#36454F] hover:text-[#141B34]' }}">
-                        <x-snaptic-icon name="gallery" class="w-4 h-4 {{ request()->routeIs('admin.photos') ? 'text-[#4E131D]' : 'text-[#36454F]' }}" />
-                        <span>Hasil Foto</span>
-                    </a>
-                </nav>
-
-                <!-- Aksi Kanan: Identik dengan Beranda -->
-                <div class="flex items-center gap-2.5 shrink-0">
-                    <a href="{{ route('admin.frames.create') }}" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#4E131D] text-[#FFFFFF] text-xs font-medium shadow-sm hover:bg-[#661926] transition">
-                        <span>+ Frame Baru</span>
-                    </a>
-
-                    <div class="relative" id="admin-user-menu">
-                        <button type="button" onclick="document.getElementById('admin-user-dropdown').classList.toggle('hidden')"
-                                class="inline-flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-full bg-[#F5EFEA] border border-[#E7E2DA] hover:border-[#4E131D]/30 transition">
-                            <span class="w-6 h-6 rounded-full bg-[#141B34] text-[#FFFFFF] font-mono text-[9px] font-bold flex items-center justify-center">
-                                AD
-                            </span>
-                            <span class="text-xs font-medium text-[#141B34] hidden sm:inline">{{ auth()->user()->name ?? 'Admin Snaptic' }}</span>
-                            <svg class="w-3.5 h-3.5 text-[#36454F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <polyline points="6 9 12 15 18 9"/>
-                            </svg>
-                        </button>
-
-                        <div id="admin-user-dropdown" class="hidden absolute right-0 mt-2 w-48 rounded-2xl bg-[#FFFFFF] border border-[#E7E2DA] shadow-[0_18px_40px_-12px_rgba(20,27,52,0.16)] py-1.5 z-50 text-xs">
-                            <a href="{{ url('/') }}" class="flex items-center gap-2.5 px-4 py-2.5 text-[#36454F] hover:bg-[#F5EFEA] hover:text-[#4E131D] transition">
-                                <x-snaptic-icon name="camera" class="w-3.5 h-3.5" />
+                @php
+                    $initials = collect(explode(' ', trim(auth()->user()->name ?? 'AD')))
+                        ->filter()
+                        ->map(fn($w) => strtoupper(mb_substr($w, 0, 1)))
+                        ->take(2)
+                        ->implode('');
+                @endphp
+                <div class="relative group">
+                    <button type="button" class="inline-flex items-center gap-2 p-1 pr-3 rounded-full bg-[#F5EFEA] border border-[#E7E2DA] group-hover:border-[#4E131D]/40 transition-colors cursor-pointer">
+                        <span class="w-7 h-7 rounded-full bg-[#141B34] text-[#FFFFFF] font-mono text-[10px] font-semibold flex items-center justify-center ring-1 ring-[#FFFFFF]/25">{{ $initials ?: 'AD' }}</span>
+                        <span class="text-xs font-medium text-[#36454F] group-hover:text-[#141B34] max-w-[110px] truncate hidden sm:inline transition-colors">{{ auth()->user()->name ?? 'Admin Snaptic' }}</span>
+                        <svg class="w-3.5 h-3.5 text-[#36454F] group-hover:text-[#4E131D] group-hover:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                    </button>
+                    <div class="absolute right-0 top-full pt-2 w-52 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 transition-all duration-200 z-50">
+                        <div class="p-2 rounded-2xl bg-[#FFFFFF] border border-[#E7E2DA] shadow-[0_14px_34px_rgba(20,27,52,0.12)]">
+                            <div class="px-3 py-2 border-b border-[#E7E2DA]/70 mb-1.5">
+                                <p class="font-mono text-[9px] uppercase tracking-[0.2em] text-[#4E131D]">Control Room</p>
+                                <p class="text-xs font-semibold text-[#141B34] truncate mt-0.5">{{ auth()->user()->name ?? 'Admin Snaptic' }}</p>
+                            </div>
+                            <a href="{{ url('/') }}" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-[#36454F] hover:bg-[#F5EFEA] hover:text-[#141B34] transition-colors mb-1">
+                                <x-snaptic-icon name="camera" class="w-4 h-4 shrink-0" />
                                 <span>Buka Web Utama</span>
                             </a>
-                            <div class="my-1 border-t border-[#E7E2DA]"></div>
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
-                                <button type="submit" class="w-full flex items-center gap-2.5 px-4 py-2.5 text-red-600 hover:bg-red-50 transition text-left">
-                                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/>
-                                    </svg>
-                                    <span>Keluar Sesi</span>
+                                <button type="submit" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-[#4E131D] hover:bg-[#4E131D] hover:text-[#FFFFFF] transition-colors cursor-pointer">
+                                    <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" /></svg>
+                                    <span>Keluar Akun</span>
                                 </button>
                             </form>
                         </div>
@@ -199,26 +198,39 @@
         </div>
     </header>
 
-    <!-- Konten Utama: Sejajar persis dengan garis kiri-kanan Beranda -->
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-20">
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 pb-20">
         @if(session('success'))
-            <div class="mb-6 px-5 py-3.5 rounded-2xl bg-[#FFFFFF] border border-[#4E131D]/25 text-xs text-[#141B34] flex items-center gap-3 shadow-xs">
-                <span class="w-6 h-6 rounded-full bg-[#4E131D] text-white flex items-center justify-center shrink-0">
-                    <x-snaptic-icon name="check" class="w-3.5 h-3.5" />
-                </span>
-                <span>{{ session('success') }}</span>
+            <div class="mb-6 bg-[#FFF8F0] border border-[#9E7B36] text-[#141B34] px-4 py-3 rounded-2xl text-sm font-medium">
+                {{ session('success') }}
             </div>
         @endif
 
         @yield('content')
     </main>
 
-    <script>
-        document.addEventListener('click', e => {
-            const menu = document.getElementById('admin-user-menu');
-            const drop = document.getElementById('admin-user-dropdown');
-            if (menu && drop && !menu.contains(e.target)) drop.classList.add('hidden');
-        });
-    </script>
+    <!-- Footer (Identik dengan halaman user) -->
+    <footer class="border-t border-[#E7E2DA] bg-[#FFF8F0]/55 mt-12">
+        <div class="max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3 group cursor-pointer">
+                <span class="w-8 h-8 rounded-full bg-[#4E131D] text-[#FFFFFF] ring-1 ring-[#FFFFFF]/25 flex items-center justify-center">
+                    <x-snaptic-icon name="aperture" class="w-4 h-4 snaptic-logo-spin" />
+                </span>
+                <div>
+                    <span class="font-serif italic text-xl text-[#141B34]">Snaptic</span>
+                    <span class="font-mono text-[10px] text-[#36454F] tracking-[0.22em] uppercase ml-2">Control Room</span>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-5 font-mono text-xs text-[#36454F]">
+                <span>1200 &times; 1750 Twin Strip</span>
+                <span class="text-[#4E131D]">&bull;</span>
+                <span>Live Motion &amp; QR</span>
+                <span class="text-[#4E131D]">&bull;</span>
+                <span>&copy; {{ date('Y') }} Snaptic Studio</span>
+            </div>
+        </div>
+    </footer>
+
+    @stack('scripts')
 </body>
 </html>
