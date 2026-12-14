@@ -202,8 +202,8 @@
     <!-- Footer -->
     <footer class="border-t border-[#E7E2DA] bg-[#FFF8F0]/55 mt-20">
         <div class="max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
-            <div class="flex items-center gap-3">
-                <span class="w-8 h-8 rounded-xl bg-[#4E131D] text-[#F8F8F6] flex items-center justify-center">
+            <div class="flex items-center gap-3 group cursor-pointer">
+                <span class="w-8 h-8 rounded-full bg-[#4E131D] text-[#FFFFFF] ring-1 ring-[#FFFFFF]/25 flex items-center justify-center">
                     <x-snaptic-icon name="aperture" class="w-4 h-4 snaptic-logo-spin" />
                 </span>
                 <div>
