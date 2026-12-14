@@ -3,60 +3,73 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Unduh Hasil Foto — Snaptic</title>
+    <title>Unduh Hasil Foto — Snaptic Studio</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        body {
-            background-color: #190208;
-            color: #FCF6EC;
-            font-family: 'Inter', sans-serif;
-        }
-        .font-serif-editorial {
-            font-family: 'Playfair Display', serif;
-        }
-        .luxury-card {
-            background: linear-gradient(145deg, rgba(42, 6, 16, 0.92), rgba(20, 2, 7, 0.96));
-            border: 1px solid rgba(229, 193, 133, 0.22);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+        body.snaptic-canvas {
+            background-color: #F7F3EC;
+            background-image:
+                radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.85) 0%, transparent 45%),
+                radial-gradient(circle at 82% 85%, rgba(235, 227, 215, 0.55) 0%, transparent 50%);
+            color: #36454F;
         }
     </style>
 </head>
-<body class="min-h-screen px-4 py-8">
+<body class="snaptic-canvas min-h-screen px-4 py-8 antialiased">
     <div class="max-w-md mx-auto space-y-6">
-        <!-- Header -->
-        <div class="text-center space-y-1.5">
-            <p class="font-mono text-[10px] uppercase tracking-[0.28em] text-[#E5C185]">Snaptic Maison Atelier</p>
-            <h1 class="font-serif-editorial text-3xl font-bold text-[#FCF6EC]">Hasil Cetakan Kamu</h1>
-            <p class="text-xs text-[#EADBD0]/80">
+        <!-- Editorial Header -->
+        <div class="text-center space-y-2">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FFFFFF] border border-[#E7E2DA] shadow-[0_2px_10px_rgba(20,27,52,0.04)]">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#4E131D]"></span>
+                <span class="font-mono text-[10px] font-medium uppercase tracking-[0.24em] text-[#4E131D]">Snaptic Studio</span>
+            </div>
+            <h1 class="font-serif text-3xl font-medium text-[#141B34] tracking-tight pt-1">
+                Hasil cetakan <span class="italic font-normal text-[#4E131D]">kamu.</span>
+            </h1>
+            <p class="text-xs text-[#36454F]">
                 {{ $photostrip->frame->name ?? 'Snaptic Strip' }} &bull; {{ $photostrip->created_at?->format('d M Y, H:i') }}
             </p>
         </div>
 
         <!-- Card Strip Utama -->
-        <div class="luxury-card rounded-3xl p-5 space-y-5">
+        <div class="rounded-3xl bg-[#FFFFFF] border border-[#E7E2DA] shadow-[0_12px_32px_-6px_rgba(20,27,52,0.09),0_2px_8px_rgba(78,19,29,0.04)] p-5 space-y-4">
             <div class="flex items-center justify-between">
-                <span class="px-3 py-1 rounded-full bg-[#E5C185]/15 border border-[#E5C185]/30 font-mono text-[10px] uppercase tracking-widest text-[#E5C185]">
+                <span class="px-3 py-1 rounded-full bg-[#F7F3EC] border border-[#E7E2DA] font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-[#4E131D]">
                     Photostrip
                 </span>
-                <span class="font-mono text-[10px] text-[#9E877C]">Siap Simpan ke Galeri</span>
+                <span class="font-mono text-[10px] text-[#36454F]/75">Siap Simpan ke Galeri</span>
             </div>
 
-            <div class="rounded-2xl overflow-hidden bg-[#0D0104] border border-[#E5C185]/20 p-3 flex justify-center">
+            <!-- Panggung Gradasi Burgundy-Peach -->
+            <div class="rounded-2xl overflow-hidden bg-gradient-to-br from-[#59171B] via-[#9A5349] to-[#FED7B8] border border-[#59171B]/20 p-4 flex justify-center shadow-inner">
                 <img id="strip-preview" src="{{ $stripUrl }}" alt="Photostrip Snaptic" crossorigin="anonymous"
-                     class="max-h-[420px] w-auto rounded-xl shadow-lg object-contain">
+                     class="max-h-[420px] w-auto rounded-xl shadow-[0_18px_40px_rgba(25,2,8,0.42)] ring-1 ring-white/25 object-contain">
             </div>
 
             <!-- Tombol Download Strip JPG & PNG -->
-            <div class="grid grid-cols-2 gap-3">
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
                 <button type="button" onclick="downloadStrip('image/jpeg', 'jpg')"
-                        class="w-full py-3 px-4 rounded-2xl bg-[#E5C185] text-[#190208] font-semibold text-xs tracking-wide hover:bg-[#f0d19c] active:scale-95 transition shadow-lg">
+                        class="w-full py-3 px-4 rounded-full bg-[#4E131D] hover:bg-[#3A0D15] text-[#FFFFFF] font-medium text-xs tracking-wide active:scale-95 transition shadow-[0_6px_16px_rgba(78,19,29,0.22)] cursor-pointer">
                     Unduh Strip JPG
                 </button>
                 <a href="{{ $stripUrl }}" download="snaptic-strip-{{ $photostrip->id }}.png"
-                   class="w-full py-3 px-4 rounded-2xl bg-[#120105] border border-[#E5C185]/40 text-[#FCF6EC] font-medium text-xs text-center tracking-wide hover:border-[#E5C185] active:scale-95 transition">
+                   class="w-full py-3 px-4 rounded-full bg-[#F7F3EC] border border-[#E7E2DA] text-[#141B34] hover:border-[#4E131D]/50 hover:text-[#4E131D] font-medium text-xs text-center tracking-wide active:scale-95 transition">
                     Unduh Strip PNG
                 </a>
             </div>
@@ -64,39 +77,39 @@
 
         <!-- Card Animasi GIF -->
         @if(count($individualPhotos) > 0)
-        <div class="luxury-card rounded-3xl p-5 space-y-4">
+        <div class="rounded-3xl bg-[#FFFFFF] border border-[#E7E2DA] shadow-[0_12px_32px_-6px_rgba(20,27,52,0.09),0_2px_8px_rgba(78,19,29,0.04)] p-5 space-y-4">
             <div class="flex items-center justify-between">
-                <span class="px-3 py-1 rounded-full bg-[#E5C185]/15 border border-[#E5C185]/30 font-mono text-[10px] uppercase tracking-widest text-[#E5C185]">
+                <span class="px-3 py-1 rounded-full bg-[#F7F3EC] border border-[#E7E2DA] font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-[#4E131D]">
                     Animasi Bergerak
                 </span>
-                <span class="font-mono text-[10px] text-[#9E877C]">{{ count($individualPhotos) }} Frame</span>
+                <span class="font-mono text-[10px] text-[#36454F]/75">{{ count($individualPhotos) }} Frame</span>
             </div>
 
-            <div class="rounded-2xl overflow-hidden bg-[#0D0104] border border-[#E5C185]/20 p-3 flex justify-center">
-                <canvas id="mobile-gif-canvas" width="640" height="480" class="w-full h-auto rounded-xl"></canvas>
+            <div class="rounded-2xl overflow-hidden bg-gradient-to-br from-[#59171B] via-[#9A5349] to-[#FED7B8] border border-[#59171B]/20 p-4 flex justify-center shadow-inner">
+                <canvas id="mobile-gif-canvas" width="640" height="480" class="w-full h-auto rounded-xl ring-1 ring-white/25 shadow-[0_18px_40px_rgba(25,2,8,0.42)]"></canvas>
             </div>
 
             <button type="button" id="btn-download-gif" onclick="downloadAnimatedGif()"
-                    class="w-full py-3 px-4 rounded-2xl bg-[#120105] border border-[#E5C185]/40 text-[#E5C185] font-semibold text-xs tracking-wide hover:bg-[#E5C185] hover:text-[#190208] active:scale-95 transition">
+                    class="w-full py-3 px-4 rounded-full bg-[#4E131D] hover:bg-[#3A0D15] text-[#FFFFFF] font-medium text-xs tracking-wide active:scale-95 transition shadow-[0_6px_16px_rgba(78,19,29,0.22)] cursor-pointer">
                 Unduh Animasi GIF
             </button>
         </div>
 
         <!-- Card Foto Satuan (1 per 1) -->
-        <div class="luxury-card rounded-3xl p-5 space-y-4">
+        <div class="rounded-3xl bg-[#FFFFFF] border border-[#E7E2DA] shadow-[0_12px_32px_-6px_rgba(20,27,52,0.09),0_2px_8px_rgba(78,19,29,0.04)] p-5 space-y-4">
             <div class="flex items-center justify-between">
-                <span class="px-3 py-1 rounded-full bg-[#E5C185]/15 border border-[#E5C185]/30 font-mono text-[10px] uppercase tracking-widest text-[#E5C185]">
+                <span class="px-3 py-1 rounded-full bg-[#F7F3EC] border border-[#E7E2DA] font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-[#4E131D]">
                     Foto Satuan
                 </span>
-                <span class="font-mono text-[10px] text-[#9E877C]">Tap untuk simpan</span>
+                <span class="font-mono text-[10px] text-[#36454F]/75">Tap untuk simpan</span>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
                 @foreach($individualPhotos as $index => $photoUrl)
-                <div class="rounded-2xl overflow-hidden bg-[#0D0104] border border-[#E5C185]/15 p-2 space-y-2">
-                    <img src="{{ $photoUrl }}" alt="Foto {{ $index + 1 }}" class="w-full aspect-[4/3] object-cover rounded-xl">
+                <div class="rounded-2xl overflow-hidden bg-[#F7F3EC] border border-[#E7E2DA] p-2.5 space-y-2.5">
+                    <img src="{{ $photoUrl }}" alt="Foto {{ $index + 1 }}" class="w-full aspect-[4/3] object-cover rounded-xl border border-black/5">
                     <a href="{{ $photoUrl }}" download="snaptic-foto-{{ $photostrip->id }}-{{ $index + 1 }}.jpg"
-                       class="block w-full py-2 rounded-xl bg-[#190208] border border-[#E5C185]/30 text-center font-mono text-[10px] text-[#EADBD0] hover:border-[#E5C185] hover:text-white transition">
+                       class="block w-full py-2 rounded-full bg-[#FFFFFF] border border-[#E7E2DA] text-center font-mono text-[10px] font-medium text-[#141B34] hover:border-[#4E131D] hover:text-[#4E131D] transition shadow-[0_2px_6px_rgba(20,27,52,0.04)]">
                         Unduh Foto #{{ $index + 1 }}
                     </a>
                 </div>
@@ -105,8 +118,8 @@
         </div>
         @endif
 
-        <p class="text-center font-mono text-[10px] text-[#9E877C] pb-6">
-            SNAPTIC &bull; INSTANT MOBILE TRANSFER
+        <p class="text-center font-mono text-[10px] uppercase tracking-[0.22em] text-[#36454F]/70 pb-6">
+            Snaptic Studio &bull; Instant Mobile Transfer
         </p>
     </div>
 
@@ -172,9 +185,9 @@
             const ctx = canvas.getContext('2d');
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = 'rgba(25, 2, 8, 0.78)';
+            ctx.fillStyle = 'rgba(78, 19, 29, 0.86)';
             ctx.fillRect(canvas.width - 145, canvas.height - 38, 130, 26);
-            ctx.fillStyle = '#E5C185';
+            ctx.fillStyle = '#FFFFFF';
             ctx.font = 'bold 11px monospace';
             ctx.textAlign = 'center';
             ctx.fillText('S N A P T I C', canvas.width - 80, canvas.height - 21);
