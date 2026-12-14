@@ -1,6 +1,6 @@
 @extends('layouts.snapbox')
 
-@section('title', 'Bilik Foto ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Snaptic Maison Atelier')
+@section('title', 'Bilik Foto ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Snaptic Maison Atelier')
 
 @section('content')
 <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-16">
@@ -115,7 +115,7 @@
             <div class="pt-2">
                 <button type="button" id="btn-start-session" onclick="triggerNextCapture()"
                         class="w-full py-3 rounded-2xl bg-[#4E131D] text-[#FFFFFF] text-xs font-bold shadow-lg hover:brightness-105 active:scale-95 transition cursor-pointer">
-                    Mulai Sesi (<span id="btn-delay-text">3s</span>)
+                    Mulai Sesi<span id="btn-delay-text" class="hidden">3s</span>
                 </button>
             </div>
         </aside>
@@ -425,7 +425,7 @@
             video.srcObject = stream;
             statusBadge.textContent = facingMode === 'user' ? 'Front Cam aktif' : 'Back Cam aktif';
         } catch (err) {
-            statusBadge.textContent = 'Kamera tidak tersedia ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â mode Upload';
+            statusBadge.textContent = 'Kamera tidak tersedia ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â mode Upload';
             console.error(err);
         }
     }
@@ -743,7 +743,7 @@
         saveBtn.disabled = filledCount < totalSlots;
         saveBtn.textContent = filledCount < totalSlots
             ? `Complete ${filledCount}/${totalSlots}`
-            : `Complete ${totalSlots}/${totalSlots} ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Simpan`;
+            : `Complete ${totalSlots}/${totalSlots} ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Simpan`;
 
         const hasLive = capturedLiveClips.some(Boolean);
         document.getElementById('btn-download-live').classList.toggle('hidden', !hasLive);
@@ -838,13 +838,13 @@
             } else {
                 alert(result.message || 'Gagal menyimpan foto.');
                 saveBtn.disabled = false;
-                saveBtn.textContent = `Complete ${totalSlots}/${totalSlots} ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Simpan`;
+                saveBtn.textContent = `Complete ${totalSlots}/${totalSlots} ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Simpan`;
             }
         } catch (err) {
             console.error(err);
             alert('Terjadi kesalahan saat memproses foto.');
             saveBtn.disabled = false;
-            saveBtn.textContent = `Complete ${totalSlots}/${totalSlots} ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Simpan`;
+            saveBtn.textContent = `Complete ${totalSlots}/${totalSlots} ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Simpan`;
         }
     }
 
