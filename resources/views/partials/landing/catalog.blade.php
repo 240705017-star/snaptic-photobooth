@@ -42,7 +42,7 @@
 
             <div class="group flex flex-col">
                 <a href="{{ auth()->check() ? route('photobooth.booth', ['frame_id' => $frame->id]) : route('login') }}"
-                   class="relative aspect-[4/4.3] rounded-2xl bg-[#FFF8F0] border border-[#E7E2DA] snaptic-frame-shadow overflow-hidden mb-3.5 flex items-center justify-center p-5">
+                   class="relative aspect-[4/4.3] rounded-2xl bg-[#FFFFFF] border border-[#E7E2DA] snaptic-frame-shadow overflow-hidden mb-3.5 flex items-center justify-center p-5">
                     @if($resolvedImg)
                         <img src="{{ $resolvedImg }}"
                              alt="{{ $frame->name }}" loading="lazy"
@@ -55,7 +55,7 @@
                          class="{{ $resolvedImg ? 'hidden' : '' }} w-32 h-48 rounded-xl border border-[#E7E2DA] p-2.5 flex flex-col justify-between shadow-sm group-hover:scale-[1.03] transition-transform duration-300">
                         <div class="grid {{ $poseCount > 4 ? 'grid-cols-2 gap-1.5' : 'grid-cols-1 gap-1.5' }} flex-1">
                             @for($s = 0; $s < min($poseCount, 6); $s++)
-                                <div class="rounded-[4px] bg-[#FFF8F0]/90 border border-black/5"></div>
+                                <div class="rounded-[4px] bg-[#FFFFFF]/95 border border-black/5"></div>
                             @endfor
                         </div>
                         <div class="text-center font-serif italic text-[10px] tracking-[0.16em] mt-2 opacity-90 truncate">
