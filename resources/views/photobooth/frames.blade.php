@@ -1,8 +1,9 @@
 @extends('layouts.snapbox')
 
-@section('title', 'Koleksi Frame — Snaptic Studio')
+@section('title', 'Koleksi Frame â€” Snaptic Studio')
 
 @section('content')
+@php $frames = $frames->whereIn('name', ['Snaptic Royal Collage','Snaptic Silver Lace','Snaptic Crimson Pop','Snaptic Cinema Ticket','Snaptic Captured with Love','Snaptic Olive Sparkle','Snaptic Pink Hearts & Bunny'])->values(); @endphp
 <div class="max-w-6xl mx-auto px-6 pt-12 pb-20">
     <!-- Header & Filter -->
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
