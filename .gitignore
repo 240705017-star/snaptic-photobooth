@@ -26,3 +26,6 @@ Homestead.yaml
 Thumbs.db
 
 cloudflared.exe
+
+!storage/app/public/frames/
+!storage/app/public/frames/**

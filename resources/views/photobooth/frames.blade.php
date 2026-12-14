@@ -45,38 +45,51 @@
             @php
                 $catLabel = $frame->category ?? ($frame->layout_type ? ucwords(str_replace(['_', '-'], ' ', $frame->layout_type)) : 'all');
                 $catSlug = \Illuminate\Support\Str::slug($catLabel);
+                $rawPath = $frame->overlay_image ?: ($frame->preview_image ?? null);
                 $imgSrc = null;
-                if (!empty($frame->overlay_image)) {
-                    $imgSrc = \Illuminate\Support\Str::startsWith($frame->overlay_image, ['http://', 'https://', '/'])
-                        ? $frame->overlay_image
-                        : asset('storage/' . ltrim($frame->overlay_image, '/'));
-                } elseif (!empty($frame->preview_image)) {
-                    $imgSrc = \Illuminate\Support\Str::startsWith($frame->preview_image, ['http://', 'https://', '/'])
-                        ? $frame->preview_image
-                        : asset('storage/' . ltrim($frame->preview_image, '/'));
+                $altSrc = null;
+
+                if ($rawPath) {
+                    $cleanPath = ltrim($rawPath, '/');
+                    if (\Illuminate\Support\Str::startsWith($cleanPath, ['http://', 'https://'])) {
+                        $imgSrc = $cleanPath;
+                    } elseif (\Illuminate\Support\Str::startsWith($cleanPath, ['storage/', 'images/', 'assets/'])) {
+                        $imgSrc = asset($cleanPath);
+                        $altSrc = asset('storage/frames/' . basename($cleanPath));
+                    } else {
+                        $imgSrc = asset('storage/' . $cleanPath);
+                        $altSrc = asset('images/frames/' . basename($cleanPath));
+                    }
                 }
+                $slots = max(1, min(6, (int) ($frame->slot_count ?? 3)));
             @endphp
 
             <div class="frame-card group rounded-3xl bg-[#FFFFFF] border border-[#E7E2DA] p-5 shadow-[0_10px_28px_-10px_rgba(20,27,52,0.08)] hover:border-[#C8A45D]/70 hover:shadow-[0_14px_34px_-8px_rgba(78,19,29,0.12)] transition-all duration-200 flex flex-col"
                  data-category="{{ $catSlug }}">
 
-                <!-- Panggung Preview Bingkai (Warm Ivory Ringan) -->
+                <!-- Panggung Preview Bingkai -->
                 <div class="w-full h-80 rounded-2xl bg-[#F7F3EC] border border-[#E7E2DA]/80 p-5 flex items-center justify-center overflow-hidden">
                     @if($imgSrc)
                         <img src="{{ $imgSrc }}"
+                             @if($altSrc) data-alt-src="{{ $altSrc }}" @endif
                              alt="{{ $frame->name }}"
                              loading="lazy"
+                             onerror="if(this.dataset.altSrc && !this.dataset.triedAlt){this.dataset.triedAlt='1';this.src=this.dataset.altSrc;}else{this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');}"
                              class="max-h-full max-w-full w-auto h-auto object-contain rounded-lg shadow-[0_10px_24px_rgba(20,27,52,0.14)] group-hover:scale-[1.02] transition-transform duration-200">
-                    @else
-                        <div class="w-40 h-60 rounded-xl border border-[#E7E2DA] shadow-sm flex flex-col justify-between p-3"
-                             style="background-color: {{ $frame->bg_color ?? '#FFFFFF' }}; color: {{ $frame->text_color ?? '#141B34' }};">
-                            <div class="space-y-2 flex-1">
-                                <div class="h-1/3 rounded bg-[#F7F3EC]/80 border border-black/5"></div>
-                                <div class="h-1/3 rounded bg-[#F7F3EC]/80 border border-black/5"></div>
-                            </div>
-                            <p class="pt-2 text-center font-mono text-[8px] tracking-[0.2em] uppercase">Snaptic</p>
-                        </div>
                     @endif
+
+                    <!-- Pratinjau Strip Rapi (Tampil jika overlay_image kosong atau belum ter-upload ke server) -->
+                    <div class="{{ $imgSrc ? 'hidden' : '' }} w-36 h-64 rounded-xl border border-[#E7E2DA] shadow-[0_10px_24px_rgba(20,27,52,0.12)] flex flex-col justify-between p-3"
+                         style="background-color: {{ $frame->bg_color ?: '#FFFFFF' }}; color: {{ $frame->text_color ?: '#141B34' }};">
+                        <div class="flex-1 grid {{ $slots > 4 ? 'grid-cols-2 gap-1.5' : 'grid-cols-1 gap-2' }}">
+                            @for($i = 0; $i < $slots; $i++)
+                                <div class="rounded bg-[#F7F3EC]/85 border border-black/10"></div>
+                            @endfor
+                        </div>
+                        <p class="pt-2 text-center font-mono text-[7px] tracking-[0.22em] uppercase opacity-80">
+                            Snaptic Studio
+                        </p>
+                    </div>
                 </div>
 
                 <!-- Judul Bingkai & Aksi -->
