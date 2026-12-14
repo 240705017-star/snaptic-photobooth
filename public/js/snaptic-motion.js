@@ -22,8 +22,9 @@ function splitWords(el){
 
 function run(root=document){
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const isHome = location.pathname === '/' || location.pathname === '' || !!document.getElementById('beranda');
 
-    // 1. Lenis Smooth Scroll
+    // 1. Lenis Smooth Scroll (Semua Halaman)
     if(window.Lenis&&!lenis){
         lenis=new Lenis({lerp:0.088,smoothWheel:true,wheelMultiplier:0.95});
         document.querySelectorAll('a[href*="#"]').forEach(a=>a.addEventListener('click',e=>{
@@ -32,7 +33,7 @@ function run(root=document){
         }));
     }
 
-    // 2. GSAP + ScrollTrigger (Judul per kata & konten masuk 1-per-1)
+    // 2. GSAP + ScrollTrigger (Semua Halaman untuk Scroll & Parallax; Per-Kata & 1-per-1 khusus Beranda)
     if(window.gsap&&window.ScrollTrigger){
         gsap.registerPlugin(ScrollTrigger);
         if(lenis&&!window.__lenisBound){
@@ -41,26 +42,37 @@ function run(root=document){
             gsap.ticker.add(t=>lenis.raf(t*1000));
             gsap.ticker.lagSmoothing(0);
         }
-        root.querySelectorAll('h1,h2').forEach(h=>{
-            if(h.dataset.gh||h.closest('#snaptic-splash')||h.closest('header'))return;h.dataset.gh='1';
-            splitWords(h);
-            const w=h.querySelectorAll('.snaptic-w');if(!w.length)return;
-            const vis=h.getBoundingClientRect().top<window.innerHeight*0.95;
-            gsap.fromTo(w,{yPercent:112,opacity:0},Object.assign({yPercent:0,opacity:1,duration:0.65,stagger:0.045,ease:'power3.out',clearProps:'transform'},vis?{}:{scrollTrigger:{trigger:h,start:'top 92%',once:true}}));
-        });
-        ['main section','form','.max-w-7xl','.max-w-md','.max-w-3xl','.max-w-4xl'].forEach(sel=>{
-            root.querySelectorAll(sel).forEach(box=>{
-                if(box.dataset.gs||box.closest('#snaptic-splash'))return;
-                const items=Array.from(box.querySelectorAll(':scope>div>.inline-flex.rounded-full,:scope>.inline-flex.rounded-full,:scope>p,:scope>div>p,:scope>div>div>p,:scope>.space-y-4>div,:scope>.space-y-5>div,:scope>.space-y-3>details,:scope>div>.flex-wrap,:scope>button[type="submit"],:scope>div>button[type="submit"]')).filter(e=>!e.closest('#snaptic-splash')&&e.offsetHeight>0);
-                if(!items.length)return;box.dataset.gs='1';
-                const vis=box.getBoundingClientRect().top<window.innerHeight*0.94;
-                gsap.fromTo(items,{y:18,opacity:0},Object.assign({y:0,opacity:1,duration:0.55,stagger:0.065,ease:'power2.out',clearProps:'transform'},vis?{}:{scrollTrigger:{trigger:box,start:'top 92%',once:true}}));
+
+        if(isHome){
+            root.querySelectorAll('h1,h2').forEach(h=>{
+                if(h.dataset.gh||h.closest('#snaptic-splash')||h.closest('header'))return;h.dataset.gh='1';
+                splitWords(h);
+                const w=h.querySelectorAll('.snaptic-w');if(!w.length)return;
+                const vis=h.getBoundingClientRect().top<window.innerHeight*0.95;
+                gsap.fromTo(w,{yPercent:112,opacity:0},Object.assign({yPercent:0,opacity:1,duration:0.65,stagger:0.045,ease:'power3.out',clearProps:'transform'},vis?{}:{scrollTrigger:{trigger:h,start:'top 92%',once:true}}));
             });
+            ['main section','.max-w-7xl'].forEach(sel=>{
+                root.querySelectorAll(sel).forEach(box=>{
+                    if(box.dataset.gs||box.closest('#snaptic-splash'))return;
+                    const items=Array.from(box.querySelectorAll(':scope>div>.inline-flex.rounded-full,:scope>.inline-flex.rounded-full,:scope>p,:scope>div>p,:scope>div>div>p,:scope>.space-y-3>details,:scope>div>.flex-wrap')).filter(e=>!e.closest('#snaptic-splash')&&e.offsetHeight>0);
+                    if(!items.length)return;box.dataset.gs='1';
+                    const vis=box.getBoundingClientRect().top<window.innerHeight*0.94;
+                    gsap.fromTo(items,{y:18,opacity:0},Object.assign({y:0,opacity:1,duration:0.55,stagger:0.065,ease:'power2.out',clearProps:'transform'},vis?{}:{scrollTrigger:{trigger:box,start:'top 92%',once:true}}));
+                });
+            });
+        }
+
+        // Scroll Parallax halus di semua halaman
+        root.querySelectorAll('main section .lg\\:col-span-5, .animate-float, #katalog .grid > div:nth-child(2), #framesGrid > div:nth-child(3n+2), #strip-preview').forEach((el,idx)=>{
+            if(el.dataset.gp)return;el.dataset.gp='1';
+            const off=idx%2===0?-14:12;
+            gsap.fromTo(el,{y:-off},{y:off,ease:'none',force3D:true,scrollTrigger:{trigger:el.closest('section')||el.parentElement||el,start:'top bottom',end:'bottom top',scrub:0.55}});
         });
+
         ScrollTrigger.refresh();
     }
 
-    // 3. Motion (Animasi masuk card & hover layout pindah dengan halus)
+    // 3. Motion: Animasi masuk card & hover layout pindah dengan halus (Semua Halaman)
     const mA=window.Motion&&window.Motion.animate, mV=window.Motion&&window.Motion.inView;
     if(mA){
         Array.from(new Set(root.querySelectorAll('.luxury-card,.frame-card,#katalog .grid>div,#pengalaman .grid>div,.grid>.group,.rounded-3xl.bg-\\[\\#FFFFFF\\],.rounded-2xl.bg-\\[\\#FFFFFF\\]'))).filter(c=>!c.closest('header')&&!c.closest('#snaptic-splash')).forEach((card,i)=>{
@@ -72,7 +84,6 @@ function run(root=document){
             card.addEventListener('mouseleave',()=>mA(card,{transform:'translate3d(0,0,0) scale(1)'},{duration:0.28,easing:[0.22,1,0.36,1]}));
         });
 
-        // Hover Layout Glide pada Navbar
         const nl=document.getElementById('snaptic-nav-list'), ng=document.getElementById('snaptic-nav-glide');
         if(nl&&ng&&!nl.dataset.gb){
             nl.dataset.gb='1';
@@ -80,7 +91,6 @@ function run(root=document){
             nl.addEventListener('mouseleave',()=>mA(ng,{opacity:0},{duration:0.18}));
         }
 
-        // Hover Layout Glide pada seluruh Grid (pindah halus antar card)
         root.querySelectorAll('main .grid').forEach(g=>{
             const kids=Array.from(g.children).filter(e=>e.offsetHeight>40);
             if(kids.length<2||g.dataset.gg)return;g.dataset.gg='1';g.classList.add('relative');
@@ -91,7 +101,6 @@ function run(root=document){
             g.addEventListener('mouseleave',()=>mA(pill,{opacity:0},{duration:0.18}));
         });
 
-        // Magnetic Hover pada semua tombol
         root.querySelectorAll('a.rounded-full,button.rounded-full,a.btn-burgundy,button[type="submit"],.slot-pill').forEach(b=>{
             if(b.dataset.mb||b.closest('#snaptic-splash'))return;b.dataset.mb='1';b.classList.add('snaptic-mag');
             b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate3d(${((e.clientX-(r.left+r.width/2))*0.14).toFixed(1)}px,${((e.clientY-(r.top+r.height/2))*0.18-2).toFixed(1)}px,0) scale(1.025)`;},{passive:true});
@@ -99,7 +108,6 @@ function run(root=document){
         });
     }
 
-    // Pastikan dropdown filter di atas kartu
     root.querySelectorAll('main button').forEach(b=>{
         if((b.textContent||'').includes('Semua Tata Letak')||b.hasAttribute('aria-expanded')){
             const w=b.closest('.relative');if(w){w.style.position='relative';w.style.zIndex='45';}
