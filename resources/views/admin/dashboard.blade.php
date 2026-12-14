@@ -13,10 +13,10 @@
                     CONTROL ROOM &bull; RINGKASAN STUDIO
                 </span>
             </div>
-            <h1 class="font-serif text-4xl sm:text-[46px] font-medium text-[#141B34] tracking-tight leading-[1.08]">
+            <h1 class="font-serif text-5xl sm:text-6xl lg:text-[64px] font-medium text-[#141B34] leading-[1.06] tracking-tight leading-[1.08]">
                 Ringkasan <span class="italic font-normal text-[#4E131D]">Studio.</span>
             </h1>
-            <p class="text-sm text-[#36454F] mt-2.5 max-w-xl leading-relaxed">
+            <p class="text-base sm:text-lg text-[#36454F] mt-4 leading-relaxed.5 max-w-xl leading-relaxed">
                 Pantau aktivitas pemotretan, koleksi bingkai, dan pengguna terdaftar secara langsung.
             </p>
         </div>
