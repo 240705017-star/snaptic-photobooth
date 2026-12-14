@@ -1,6 +1,6 @@
 @extends('layouts.snapbox')
 
-@section('title', 'Bilik Foto ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Snaptic Maison Atelier')
+@section('title', 'Bilik Foto ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â Snaptic Maison Atelier')
 
 @section('content')
 <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-16">
@@ -134,7 +134,7 @@
                     <!-- Top Bar Badges -->
                     <div class="absolute top-3.5 inset-x-3.5 flex items-center justify-between gap-2 z-20">
                         <div class="flex items-center gap-2">
-                            <span id="camera-status" class="font-mono text-[10px] text-[#F2E2C9] bg-[#FFFFFF]/85 backdrop-blur-md border border-[#E7E2DA] px-3 py-1 rounded-full">
+                            <span id="camera-status" class="font-mono text-[10px] text-[#141B34] bg-[#FFFFFF]/85 backdrop-blur-md border border-[#E7E2DA] px-3 py-1 rounded-full">
                                 Menghubungkan...
                             </span>
                             <span id="live-pill-badge" class="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#FFFFFF] bg-[#4E131D] px-2.5 py-1 rounded-full shadow">
@@ -338,16 +338,7 @@
     let currentMode = 'webcam';
 
     // Preset Filter Profesional (CSS + Canvas Filter)
-    const FILTERS = [
-        { id: 'none',    name: 'None',    css: 'none',                                                   swatch: 'from-zinc-200 to-zinc-400',     overlay: '' },
-        { id: 'vintage', name: 'Vintage', css: 'sepia(0.42) contrast(1.08) brightness(1.03) saturate(0.85)', swatch: 'from-amber-200 to-amber-600',   overlay: 'bg-amber-500/10' },
-        { id: 'neon',    name: 'Neon',    css: 'contrast(1.25) saturate(1.65) hue-rotate(-15deg)',       swatch: 'from-cyan-400 to-blue-600',     overlay: 'bg-gradient-to-tr from-fuchsia-600/15 via-transparent to-cyan-400/15' },
-        { id: 'rainbow', name: 'Rainbow', css: 'saturate(1.45) contrast(1.12) brightness(1.05)',         swatch: 'from-pink-400 via-purple-400 to-indigo-500', overlay: 'bg-gradient-to-r from-rose-500/20 via-amber-300/15 to-sky-500/20' },
-        { id: 'noir',    name: 'Noir',    css: 'grayscale(1) contrast(1.3) brightness(0.98)',            swatch: 'from-neutral-600 to-neutral-950', overlay: '' },
-        { id: 'warm',    name: 'Warm',    css: 'sepia(0.22) saturate(1.3) brightness(1.06)',             swatch: 'from-orange-300 to-rose-500',   overlay: 'bg-orange-400/10' },
-        { id: 'glow',    name: 'Glow',    css: 'brightness(1.12) contrast(0.95) saturate(1.15)',         swatch: 'from-rose-100 to-amber-200',    overlay: 'bg-white/10' },
-        { id: 'sepia',   name: 'Sepia',   css: 'sepia(0.75) contrast(1.05)',                             swatch: 'from-yellow-700 to-stone-900',  overlay: '' },
-    ];
+    const FILTERS = [{id:'none',name:'None',css:'none',swatch:'from-[#F7F3EC] to-[#E7E2DA] text-[#141B34]',overlay:''},{id:'vintage',name:'Vintage',css:'sepia(0.38) contrast(1.06) brightness(1.02) saturate(0.88)',swatch:'from-[#EFE5D1] to-[#C8B28E] text-[#3E2F1C]',overlay:'bg-amber-500/5'},{id:'neon',name:'Cinema',css:'contrast(1.18) saturate(1.15) hue-rotate(-10deg)',swatch:'from-[#DCE3E8] to-[#6E8294] text-[#141B34]',overlay:''},{id:'rainbow',name:'Velvet',css:'saturate(1.2) contrast(1.08) brightness(1.03)',swatch:'from-[#EAD6DA] to-[#7D3B47] text-[#FFFFFF]',overlay:'bg-rose-900/5'},{id:'noir',name:'Noir',css:'grayscale(1) contrast(1.28) brightness(0.98)',swatch:'from-[#4A505C] to-[#141B34] text-[#F7F3EC]',overlay:''},{id:'warm',name:'Warm',css:'sepia(0.2) saturate(1.25) brightness(1.05)',swatch:'from-[#EED9C8] to-[#B67E65] text-[#FFFFFF]',overlay:'bg-orange-400/5'},{id:'glow',name:'Glow',css:'brightness(1.1) contrast(0.96) saturate(1.12)',swatch:'from-[#FAF6EE] to-[#DFD3BF] text-[#4E131D]',overlay:'bg-white/5'},{id:'sepia',name:'Sepia',css:'sepia(0.7) contrast(1.05)',swatch:'from-[#DDD0BE] to-[#6F5846] text-[#FFFFFF]',overlay:''}];
     let activeFilter = FILTERS[0];
 
     const video = document.getElementById('video');
@@ -381,10 +372,10 @@
                     : 'bg-[#F7F3EC]/80 border-[#E7E2DA] hover:border-[#E7E2DA]'
             }`;
             btn.innerHTML = `
-                <span class="w-9 h-9 rounded-xl bg-gradient-to-br ${flt.swatch} flex items-center justify-center shadow-inner border border-white/25">
-                    <span class="w-3 h-3 rounded-full bg-white/80 shadow"></span>
+                <span class="w-9 h-9 rounded-full bg-gradient-to-br ${flt.swatch} flex items-center justify-center ring-1 ring-inset ring-black/10 ${isSelected ? 'ring-2 ring-[#4E131D] ring-offset-2 ring-offset-[#FFFFFF]' : ''}">
+                    <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4l2.5 5.5M18.9 8l-6 1.5M18.9 16l-3.5-4.5M12 20l-2.5-5.5M5.1 16l6-1.5M5.1 8l3.5 4.5"/></svg>
                 </span>
-                <span class="text-[10px] font-semibold ${isSelected ? 'text-[#4E131D]' : 'text-[#36454F]'}">${flt.name}</span>
+                <span class="font-mono text-[9px] uppercase tracking-[0.14em] ${isSelected ? 'text-[#4E131D]' : 'text-[#36454F]'}">${flt.name}</span>
             `;
             carousel.appendChild(btn);
 
@@ -425,7 +416,7 @@
             video.srcObject = stream;
             statusBadge.textContent = facingMode === 'user' ? 'Front Cam aktif' : 'Back Cam aktif';
         } catch (err) {
-            statusBadge.textContent = 'Kamera tidak tersedia ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â mode Upload';
+            statusBadge.textContent = 'Kamera tidak tersedia ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â mode Upload';
             console.error(err);
         }
     }
@@ -743,7 +734,7 @@
         saveBtn.disabled = filledCount < totalSlots;
         saveBtn.textContent = filledCount < totalSlots
             ? `Complete ${filledCount}/${totalSlots}`
-            : `Complete ${totalSlots}/${totalSlots} ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Simpan`;
+            : `Complete ${totalSlots}/${totalSlots} ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â Simpan`;
 
         const hasLive = capturedLiveClips.some(Boolean);
         document.getElementById('btn-download-live').classList.toggle('hidden', !hasLive);
@@ -838,13 +829,13 @@
             } else {
                 alert(result.message || 'Gagal menyimpan foto.');
                 saveBtn.disabled = false;
-                saveBtn.textContent = `Complete ${totalSlots}/${totalSlots} ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Simpan`;
+                saveBtn.textContent = `Complete ${totalSlots}/${totalSlots} ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â Simpan`;
             }
         } catch (err) {
             console.error(err);
             alert('Terjadi kesalahan saat memproses foto.');
             saveBtn.disabled = false;
-            saveBtn.textContent = `Complete ${totalSlots}/${totalSlots} ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Simpan`;
+            saveBtn.textContent = `Complete ${totalSlots}/${totalSlots} ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â Simpan`;
         }
     }
 
