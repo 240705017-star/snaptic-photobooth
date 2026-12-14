@@ -1,40 +1,31 @@
 @extends('layouts.snapbox')
 
-@section('title', 'Bilik Foto — Snaptic Maison Atelier')
+@section('title', 'Bilik Foto ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Snaptic Maison Atelier')
 
 @section('content')
 <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-16">
     <!-- Header Bar -->
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
         <div>
-            <span class="font-mono text-[10px] uppercase tracking-[0.26em] text-[#E5C185]">Live Studio Session</span>
-            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-[#FCF6EC] tracking-tight mt-0.5">Bilik Pemotretan</h1>
+            <span class="font-mono text-[10px] uppercase tracking-[0.26em] text-[#4E131D]">Live Studio Session</span>
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-[#141B34] tracking-tight mt-0.5">Bilik Pemotretan</h1>
         </div>
 
         <div class="flex flex-wrap items-center gap-3">
             <!-- Mode Switcher Webcam / Upload -->
-            <div class="inline-flex items-center p-1 rounded-full bg-[#160207] border border-[#E5C185]/25">
+            <div class="inline-flex items-center p-1 rounded-full bg-[#FFFFFF] border border-[#E7E2DA]">
                 <button type="button" id="btn-mode-webcam" onclick="setMode('webcam')"
-                        class="px-5 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-[#FCF6EC] to-[#EAD5B5] text-[#190208] shadow transition cursor-pointer">
+                        class="px-5 py-1.5 rounded-full text-xs font-bold bg-[#4E131D] text-[#FFFFFF] shadow transition cursor-pointer">
                     Webcam
                 </button>
                 <button type="button" id="btn-mode-upload" onclick="setMode('upload')"
-                        class="px-5 py-1.5 rounded-full text-xs font-semibold text-[#CBB8AE] hover:text-[#FCF6EC] transition cursor-pointer">
+                        class="px-5 py-1.5 rounded-full text-xs font-semibold text-[#36454F] hover:text-[#141B34] transition cursor-pointer">
                     Upload
                 </button>
             </div>
 
             <!-- Dropdown Ganti Frame -->
-            <form method="GET" action="{{ route('photobooth.booth') }}" class="flex items-center">
-                <select name="frame_id" onchange="this.form.submit()"
-                        class="px-4 py-2 rounded-full bg-[#160207] border border-[#E5C185]/35 text-xs font-medium text-[#FCF6EC] focus:outline-none focus:border-[#E5C185] shadow-md cursor-pointer">
-                    @foreach($frames as $f)
-                        <option value="{{ $f->id }}" class="bg-[#160207] text-[#FCF6EC]" {{ $f->id === $selectedFrame->id ? 'selected' : '' }}>
-                            Frame: {{ $f->name }} ({{ $f->slot_count }} foto)
-                        </option>
-                    @endforeach
-                </select>
-            </form>
+            <div class="relative"><button type="button" onclick="document.getElementById('boothFrameMenu').classList.toggle('hidden')" class="flex items-center justify-between gap-3 px-4 py-2 rounded-full bg-[#FFFFFF] hover:bg-[#F7F3EC]/70 border border-[#E7E2DA] shadow-[0_2px_10px_rgba(20,27,52,0.04)] text-xs font-medium text-[#141B34] transition cursor-pointer"><span>Frame: {{ $selectedFrame->name }} ({{ $selectedFrame->slot_count }} foto)</span><svg class="w-3.5 h-3.5 text-[#4E131D]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></button><div id="boothFrameMenu" class="hidden absolute right-0 mt-2 w-72 rounded-2xl bg-[#FFFFFF] border border-[#E7E2DA] shadow-[0_16px_36px_-8px_rgba(20,27,52,0.16)] p-1.5 z-50">@foreach($frames->whereIn('name',['Snaptic Royal Collage','Snaptic Silver Lace','Snaptic Crimson Pop','Snaptic Cinema Ticket','Snaptic Captured with Love','Snaptic Olive Sparkle','Snaptic Pink Hearts & Bunny']) as $frm)<a href="{{ route('photobooth.booth',['frame_id'=>$frm->id]) }}" class="flex items-center justify-between px-3.5 py-2 rounded-xl text-xs font-medium {{ $frm->id===$selectedFrame->id ? 'bg-[#4E131D] text-[#FFFFFF]' : 'text-[#141B34] hover:bg-[#F7F3EC] hover:text-[#4E131D]' }}"><span>{{ $frm->name }}</span><span class="font-mono text-[10px] opacity-80">{{ $frm->slot_count }} Foto</span></a>@endforeach</div></div>
         </div>
     </div>
 
@@ -42,31 +33,31 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
         <!-- KOLOM 1 (KIRI): PANEL SETTINGS PROFESIONAL -->
-        <aside id="studio-settings-panel" class="lg:col-span-3 luxury-card rounded-3xl p-5 border border-[#E5C185]/25 space-y-5">
-            <div class="flex items-center justify-between border-b border-[#E5C185]/15 pb-3">
-                <h2 class="font-serif text-lg font-bold text-[#FCF6EC]">Settings</h2>
-                <span class="font-mono text-[10px] uppercase tracking-widest text-[#E5C185]/80">Studio Pro</span>
+        <aside id="studio-settings-panel" class="lg:col-span-3 bg-[#FFFFFF] shadow-[0_10px_28px_-6px_rgba(20,27,52,0.09),0_2px_6px_rgba(78,19,29,0.04)] rounded-3xl p-5 border border-[#E7E2DA] space-y-5">
+            <div class="flex items-center justify-between border-b border-[#E7E2DA] pb-3">
+                <h2 class="font-serif text-lg font-bold text-[#141B34]">Settings</h2>
+                <span class="font-mono text-[10px] uppercase tracking-widest text-[#4E131D]/80">Studio Pro</span>
             </div>
 
             <!-- 1. Delay Timer (1s / 3s / 5s) -->
             <div class="space-y-2.5">
-                <div class="flex items-center gap-2 text-xs font-semibold text-[#EADBD0]">
-                    <span class="w-6 h-6 rounded-lg bg-[#E5C185]/15 border border-[#E5C185]/30 flex items-center justify-center text-[#E5C185]">
+                <div class="flex items-center gap-2 text-xs font-semibold text-[#141B34]">
+                    <span class="w-6 h-6 rounded-lg bg-[#4E131D]/15 border border-[#E7E2DA] flex items-center justify-center text-[#4E131D]">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 3h6"/></svg>
                     </span>
                     <span>Delay</span>
                 </div>
-                <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-[#0D0104] border border-[#E5C185]/20">
+                <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-[#F7F3EC] border border-[#E7E2DA]">
                     <button type="button" data-delay="1" onclick="setDelay(1)"
-                            class="delay-btn py-2 rounded-xl text-xs font-bold text-[#CBB8AE] hover:text-[#FCF6EC] transition cursor-pointer">
+                            class="delay-btn py-2 rounded-xl text-xs font-bold text-[#36454F] hover:text-[#141B34] transition cursor-pointer">
                         1s
                     </button>
                     <button type="button" data-delay="3" onclick="setDelay(3)"
-                            class="delay-btn py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-[#FCF6EC] to-[#E5C185] text-[#190208] shadow transition cursor-pointer">
+                            class="delay-btn py-2 rounded-xl text-xs font-bold bg-[#4E131D] text-[#FFFFFF] shadow transition cursor-pointer">
                         3s
                     </button>
                     <button type="button" data-delay="5" onclick="setDelay(5)"
-                            class="delay-btn py-2 rounded-xl text-xs font-bold text-[#CBB8AE] hover:text-[#FCF6EC] transition cursor-pointer">
+                            class="delay-btn py-2 rounded-xl text-xs font-bold text-[#36454F] hover:text-[#141B34] transition cursor-pointer">
                         5s
                     </button>
                 </div>
@@ -74,48 +65,48 @@
 
             <!-- 2. Camera Switcher (Front / Back) -->
             <div class="space-y-2.5">
-                <div class="flex items-center gap-2 text-xs font-semibold text-[#EADBD0]">
-                    <span class="w-6 h-6 rounded-lg bg-[#E5C185]/15 border border-[#E5C185]/30 flex items-center justify-center text-[#E5C185]">
+                <div class="flex items-center gap-2 text-xs font-semibold text-[#141B34]">
+                    <span class="w-6 h-6 rounded-lg bg-[#4E131D]/15 border border-[#E7E2DA] flex items-center justify-center text-[#4E131D]">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
                     </span>
                     <span>Camera</span>
                 </div>
                 <button type="button" id="btn-switch-camera" onclick="switchCamera()"
-                        class="w-full py-2.5 px-4 rounded-xl bg-[#0D0104] border border-[#E5C185]/30 hover:border-[#E5C185] text-xs font-semibold text-[#FCF6EC] flex items-center justify-center gap-2 transition cursor-pointer">
-                    <svg class="w-4 h-4 text-[#E5C185]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 7h-3l-2-2H9L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M9 13l3-3 3 3M12 10v6"/></svg>
+                        class="w-full py-2.5 px-4 rounded-xl bg-[#F7F3EC] border border-[#E7E2DA] hover:border-[#4E131D] text-xs font-semibold text-[#141B34] flex items-center justify-center gap-2 transition cursor-pointer">
+                    <svg class="w-4 h-4 text-[#4E131D]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 7h-3l-2-2H9L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M9 13l3-3 3 3M12 10v6"/></svg>
                     <span id="camera-facing-label">Front</span>
                 </button>
             </div>
 
             <!-- 3. Mirror Toggle Switch -->
-            <div class="flex items-center justify-between pt-2 border-t border-[#E5C185]/15">
-                <div class="flex items-center gap-2 text-xs font-semibold text-[#EADBD0]">
-                    <span class="w-6 h-6 rounded-lg bg-[#E5C185]/15 border border-[#E5C185]/30 flex items-center justify-center text-[#E5C185]">
+            <div class="flex items-center justify-between pt-2 border-t border-[#E7E2DA]">
+                <div class="flex items-center gap-2 text-xs font-semibold text-[#141B34]">
+                    <span class="w-6 h-6 rounded-lg bg-[#4E131D]/15 border border-[#E7E2DA] flex items-center justify-center text-[#4E131D]">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v18M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>
                     </span>
                     <span>Mirror</span>
                 </div>
                 <button type="button" id="toggle-mirror" role="switch" aria-checked="true" onclick="toggleMirror()"
-                        class="relative inline-flex h-6 w-11 items-center rounded-full bg-[#E5C185] transition-colors cursor-pointer">
-                    <span id="knob-mirror" class="inline-block h-4 w-4 transform rounded-full bg-[#190208] transition-transform translate-x-6 shadow"></span>
+                        class="relative inline-flex h-6 w-11 items-center rounded-full bg-[#4E131D] transition-colors cursor-pointer">
+                    <span id="knob-mirror" class="inline-block h-4 w-4 transform rounded-full bg-[#FFFFFF] transition-transform translate-x-6 shadow"></span>
                 </button>
             </div>
 
             <!-- 4. Live Photo Toggle Switch -->
-            <div class="space-y-1.5 pt-2 border-t border-[#E5C185]/15">
+            <div class="space-y-1.5 pt-2 border-t border-[#E7E2DA]">
                 <div class="flex items-center justify-between">
-                    <div class="flex items-center gap-2 text-xs font-semibold text-[#EADBD0]">
-                        <span class="w-6 h-6 rounded-lg bg-[#E5C185]/15 border border-[#E5C185]/30 flex items-center justify-center text-[#E5C185]">
+                    <div class="flex items-center gap-2 text-xs font-semibold text-[#141B34]">
+                        <span class="w-6 h-6 rounded-lg bg-[#4E131D]/15 border border-[#E7E2DA] flex items-center justify-center text-[#4E131D]">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
                         </span>
                         <span>Live Photo</span>
                     </div>
                     <button type="button" id="toggle-live" role="switch" aria-checked="true" onclick="toggleLivePhoto()"
-                            class="relative inline-flex h-6 w-11 items-center rounded-full bg-[#E5C185] transition-colors cursor-pointer">
-                        <span id="knob-live" class="inline-block h-4 w-4 transform rounded-full bg-[#190208] transition-transform translate-x-6 shadow"></span>
+                            class="relative inline-flex h-6 w-11 items-center rounded-full bg-[#4E131D] transition-colors cursor-pointer">
+                        <span id="knob-live" class="inline-block h-4 w-4 transform rounded-full bg-[#FFFFFF] transition-transform translate-x-6 shadow"></span>
                     </button>
                 </div>
-                <p id="live-status-hint" class="text-[11px] text-[#CBB8AE]/80 leading-relaxed">
+                <p id="live-status-hint" class="text-[11px] text-[#36454F]/80 leading-relaxed">
                     Merekam klip gerak 2 detik otomatis pada setiap jepretan.
                 </p>
             </div>
@@ -123,7 +114,7 @@
             <!-- Quick Action Mulai Sesi -->
             <div class="pt-2">
                 <button type="button" id="btn-start-session" onclick="triggerNextCapture()"
-                        class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#FFF6E8] via-[#E5C185] to-[#D6B682] text-[#190208] text-xs font-bold shadow-lg hover:brightness-105 active:scale-95 transition cursor-pointer">
+                        class="w-full py-3 rounded-2xl bg-[#4E131D] text-[#FFFFFF] text-xs font-bold shadow-lg hover:brightness-105 active:scale-95 transition cursor-pointer">
                     Mulai Sesi (<span id="btn-delay-text">3s</span>)
                 </button>
             </div>
@@ -132,7 +123,7 @@
         <!-- KOLOM 2 (TENGAH): VIEWPORT KAMERA & CAROUSEL FILTER -->
         <div class="lg:col-span-6 space-y-4">
             <!-- Box Kamera / Area Upload -->
-            <div class="relative w-full aspect-[4/3] bg-[#080002] border border-[#E5C185]/30 rounded-3xl overflow-hidden flex items-center justify-center shadow-[0_28px_60px_rgba(0,0,0,0.95)]">
+            <div class="relative w-full aspect-[4/3] bg-[#141B34] border border-[#E7E2DA] rounded-3xl overflow-hidden flex items-center justify-center shadow-[0_14px_32px_rgba(20,27,52,0.18)]">
                 <!-- Mode Webcam -->
                 <div id="webcam-container" class="w-full h-full relative">
                     <video id="video" autoplay playsinline muted class="w-full h-full object-cover -scale-x-100 transition-all duration-200"></video>
@@ -143,24 +134,24 @@
                     <!-- Top Bar Badges -->
                     <div class="absolute top-3.5 inset-x-3.5 flex items-center justify-between gap-2 z-20">
                         <div class="flex items-center gap-2">
-                            <span id="camera-status" class="font-mono text-[10px] text-[#F2E2C9] bg-[#160207]/85 backdrop-blur-md border border-[#E5C185]/30 px-3 py-1 rounded-full">
+                            <span id="camera-status" class="font-mono text-[10px] text-[#F2E2C9] bg-[#FFFFFF]/85 backdrop-blur-md border border-[#E7E2DA] px-3 py-1 rounded-full">
                                 Menghubungkan...
                             </span>
-                            <span id="live-pill-badge" class="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#190208] bg-[#E5C185] px-2.5 py-1 rounded-full shadow">
+                            <span id="live-pill-badge" class="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#FFFFFF] bg-[#4E131D] px-2.5 py-1 rounded-full shadow">
                                 <span class="w-1.5 h-1.5 rounded-full bg-red-600 animate-ping"></span>
                                 LIVE
                             </span>
                         </div>
 
-                        <span id="target-slot-badge" class="font-mono text-[10px] font-bold text-[#FCF6EC] bg-[#160207]/85 backdrop-blur-md border border-[#E5C185]/40 px-3 py-1 rounded-full shadow">
+                        <span id="target-slot-badge" class="font-mono text-[10px] font-bold text-[#141B34] bg-[#FFFFFF]/85 backdrop-blur-md border border-[#E7E2DA] px-3 py-1 rounded-full shadow">
                             0 / {{ $selectedFrame->slot_count }} Foto
                         </span>
                     </div>
 
                     <!-- Countdown Overlay -->
                     <div id="countdown-overlay" class="hidden absolute inset-0 flex flex-col items-center justify-center bg-[#0B0103]/40 backdrop-blur-[2px] z-20 pointer-events-none">
-                        <span id="countdown-number" class="font-serif italic text-8xl font-bold text-[#FCF6EC] drop-shadow-[0_6px_24px_rgba(0,0,0,0.95)]">3</span>
-                        <span id="countdown-label" class="font-mono text-xs uppercase tracking-[0.25em] text-[#E5C185] mt-2 drop-shadow">Bersiap Foto #1...</span>
+                        <span id="countdown-number" class="font-serif italic text-8xl font-bold text-[#141B34] drop-shadow-[0_6px_24px_rgba(0,0,0,0.95)]">3</span>
+                        <span id="countdown-label" class="font-mono text-xs uppercase tracking-[0.25em] text-[#4E131D] mt-2 drop-shadow">Bersiap Foto #1...</span>
                     </div>
 
                     <!-- Flash Overlay -->
@@ -169,8 +160,8 @@
                     <!-- Tombol Shutter Bulat di Bawah Tengah (Seperti Studio Booth) -->
                     <div id="shutter-bar" class="absolute inset-x-0 bottom-4 flex items-center justify-center z-20">
                         <button type="button" id="btn-shutter" onclick="triggerNextCapture()" title="Ambil Foto"
-                                class="w-14 h-14 rounded-full bg-gradient-to-tr from-[#D6B682] via-[#E5C185] to-[#FFF6E8] p-1 shadow-[0_10px_30px_rgba(0,0,0,0.9)] hover:scale-105 active:scale-95 transition cursor-pointer flex items-center justify-center">
-                            <span class="w-full h-full rounded-full border-2 border-[#190208]/80 flex items-center justify-center text-[#190208]">
+                                class="w-14 h-14 rounded-full bg-[#FFFFFF] p-1 shadow-[0_14px_32px_rgba(20,27,52,0.18)] hover:scale-105 active:scale-95 transition cursor-pointer flex items-center justify-center">
+                            <span class="w-full h-full rounded-full border-2 border-[#190208]/80 flex items-center justify-center text-[#FFFFFF]">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
                             </span>
                         </button>
@@ -178,17 +169,17 @@
 
                     <!-- Panel Keputusan Setelah Tiap Snap -->
                     <div id="snap-decision-bar" class="hidden absolute inset-x-0 bottom-4 px-4 flex flex-col items-center z-30">
-                        <div class="bg-[#160207]/95 backdrop-blur-md border border-[#E5C185]/50 rounded-2xl px-4 py-3 shadow-[0_18px_40px_rgba(0,0,0,0.95)] flex flex-wrap items-center justify-center gap-3">
-                            <span id="snap-decision-text" class="font-mono text-xs text-[#FCF6EC]">
+                        <div class="bg-[#FFFFFF]/95 backdrop-blur-md border border-[#E7E2DA] rounded-2xl px-4 py-3 shadow-[0_14px_32px_rgba(20,27,52,0.18)] flex flex-wrap items-center justify-center gap-3">
+                            <span id="snap-decision-text" class="font-mono text-xs text-[#141B34]">
                                 Foto #1 tersimpan!
                             </span>
                             <div class="flex items-center gap-2">
                                 <button type="button" onclick="retakeLastSnap()"
-                                        class="px-4 py-2 rounded-full bg-[#24030B] border border-[#E5C185]/60 text-xs font-bold text-[#FCF6EC] hover:bg-[#3A0613] transition cursor-pointer">
+                                        class="px-4 py-2 rounded-full bg-[#F7F3EC] border border-[#4E131D]/45 text-xs font-bold text-[#141B34] hover:bg-[#3A0613] transition cursor-pointer">
                                     Ulangi
                                 </button>
                                 <button type="button" id="btn-continue-snap" onclick="continueNextSnap()"
-                                        class="px-5 py-2 rounded-full bg-gradient-to-r from-[#FCF6EC] via-[#EAD5B5] to-[#D6B682] text-[#190208] text-xs font-bold shadow-lg hover:-translate-y-0.5 active:scale-95 transition cursor-pointer">
+                                        class="px-5 py-2 rounded-full bg-[#4E131D] text-[#FFFFFF] text-xs font-bold shadow-lg hover:-translate-y-0.5 active:scale-95 transition cursor-pointer">
                                     Lanjutkan (3s)
                                 </button>
                             </div>
@@ -197,10 +188,10 @@
                 </div>
 
                 <!-- Mode Upload Galeri -->
-                <div id="upload-container" class="hidden w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-[#24030B] to-[#0D0104]">
-                    <p class="font-serif text-lg text-[#FCF6EC] font-semibold">Pilih foto dari perangkatmu untuk mengisi slot</p>
-                    <p class="text-xs text-[#CBB8AE] mt-1.5">Filter aktif tetap diterapkan otomatis ke foto yang diunggah</p>
-                    <label class="mt-6 px-7 py-3 rounded-full bg-gradient-to-r from-[#FCF6EC] via-[#EAD5B5] to-[#D6B682] text-[#190208] text-xs font-bold cursor-pointer shadow-lg hover:-translate-y-0.5 active:scale-95 transition">
+                <div id="upload-container" class="hidden w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-[#F7F3EC] to-[#F7F3EC]">
+                    <p class="font-serif text-lg text-[#141B34] font-semibold">Pilih foto dari perangkatmu untuk mengisi slot</p>
+                    <p class="text-xs text-[#36454F] mt-1.5">Filter aktif tetap diterapkan otomatis ke foto yang diunggah</p>
+                    <label class="mt-6 px-7 py-3 rounded-full bg-[#4E131D] text-[#FFFFFF] text-xs font-bold cursor-pointer shadow-lg hover:-translate-y-0.5 active:scale-95 transition">
                         Pilih File Foto
                         <input type="file" id="file-input" accept="image/*" multiple class="hidden">
                     </label>
@@ -208,10 +199,10 @@
             </div>
 
             <!-- CAROUSEL FILTER REAL-TIME (Bawah Kamera) -->
-            <div class="luxury-card rounded-3xl px-4 py-3.5 border border-[#E5C185]/25">
+            <div class="bg-[#FFFFFF] shadow-[0_10px_28px_-6px_rgba(20,27,52,0.09),0_2px_6px_rgba(78,19,29,0.04)] rounded-3xl px-4 py-3.5 border border-[#E7E2DA]">
                 <div class="flex items-center justify-between gap-2">
                     <button type="button" onclick="scrollFilters(-1)" aria-label="Filter Sebelumnya"
-                            class="w-8 h-8 rounded-full bg-[#0D0104] border border-[#E5C185]/30 text-[#E5C185] hover:border-[#E5C185] flex items-center justify-center shrink-0 transition cursor-pointer">
+                            class="w-8 h-8 rounded-full bg-[#F7F3EC] border border-[#E7E2DA] text-[#4E131D] hover:border-[#4E131D] flex items-center justify-center shrink-0 transition cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
                     </button>
 
@@ -220,7 +211,7 @@
                     </div>
 
                     <button type="button" onclick="scrollFilters(1)" aria-label="Filter Berikutnya"
-                            class="w-8 h-8 rounded-full bg-[#0D0104] border border-[#E5C185]/30 text-[#E5C185] hover:border-[#E5C185] flex items-center justify-center shrink-0 transition cursor-pointer">
+                            class="w-8 h-8 rounded-full bg-[#F7F3EC] border border-[#E7E2DA] text-[#4E131D] hover:border-[#4E131D] flex items-center justify-center shrink-0 transition cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
                     </button>
                 </div>
@@ -231,20 +222,20 @@
         </div>
 
         <!-- KOLOM 3 (KANAN): LIVE PREVIEW & PHOTOS -->
-        <div class="lg:col-span-3 luxury-card rounded-3xl p-5 border border-[#E5C185]/25 flex flex-col items-center">
-            <div class="w-full flex items-center justify-between border-b border-[#E5C185]/15 pb-3 mb-4">
+        <div class="lg:col-span-3 bg-[#FFFFFF] shadow-[0_10px_28px_-6px_rgba(20,27,52,0.09),0_2px_6px_rgba(78,19,29,0.04)] rounded-3xl p-5 border border-[#E7E2DA] flex flex-col items-center">
+            <div class="w-full flex items-center justify-between border-b border-[#E7E2DA] pb-3 mb-4">
                 <div>
-                    <span class="font-mono text-[9px] uppercase tracking-[0.22em] text-[#E5C185]">Photos</span>
-                    <h2 class="font-serif text-lg font-bold text-[#FCF6EC]">Hasil Cetakan</h2>
+                    <span class="font-mono text-[9px] uppercase tracking-[0.22em] text-[#4E131D]">Photos</span>
+                    <h2 class="font-serif text-lg font-bold text-[#141B34]">Hasil Cetakan</h2>
                 </div>
-                <span id="slot-counter" class="font-mono text-xs font-bold text-[#E5C185]">
+                <span id="slot-counter" class="font-mono text-xs font-bold text-[#4E131D]">
                     0/{{ $selectedFrame->slot_count }}
                 </span>
             </div>
 
-            @if($selectedFrame->overlay_image)
+            <div class="w-full py-5 px-4 rounded-xl bg-[#F7F3EC] border border-[#E7E2DA]/80 flex items-center justify-center">@if($selectedFrame->overlay_image)
                 <div id="strip-preview-box"
-                     class="relative w-52 rounded-xl overflow-hidden border border-[#E5C185]/45 shadow-[0_24px_50px_rgba(0,0,0,0.95)]"
+                     class="relative w-52 rounded-xl overflow-hidden border border-[#E7E2DA] shadow-[0_14px_32px_rgba(20,27,52,0.18)]"
                      style="aspect-ratio: {{ $selectedFrame->canvas_width }} / {{ $selectedFrame->canvas_height }}; background-color: {{ $selectedFrame->bg_color }};">
 
                     @foreach($selectedFrame->slots as $index => $slot)
@@ -257,11 +248,11 @@
                         <div id="slot-box-{{ $index }}"
                              onclick="previewSlotLive({{ $index }})"
                              title="Klik untuk putar Live Photo slot #{{ $slot->slot_number }}"
-                             class="group absolute overflow-hidden flex items-center justify-center bg-black/25 border border-dashed border-[#E5C185]/70 z-10 transition-all cursor-pointer"
+                             class="group absolute overflow-hidden flex items-center justify-center bg-black/25 border border-dashed border-[#4E131D]/45 z-10 transition-all cursor-pointer"
                              style="left: {{ $leftPct }}%; top: {{ $topPct }}%; width: {{ $widthPct }}%; height: {{ $heightPct }}%;">
                             <img id="slot-img-{{ $index }}" src="" alt="" class="hidden w-full h-full object-cover">
                             <video id="slot-vid-{{ $index }}" muted loop playsinline class="hidden absolute inset-0 w-full h-full object-cover z-10"></video>
-                            <span id="slot-live-tag-{{ $index }}" class="hidden absolute top-1 left-1 px-1.5 py-0.5 rounded bg-[#E5C185] text-[#190208] font-mono text-[8px] font-extrabold z-20">
+                            <span id="slot-live-tag-{{ $index }}" class="hidden absolute top-1 left-1 px-1.5 py-0.5 rounded bg-[#4E131D] text-[#FFFFFF] font-mono text-[8px] font-extrabold z-20">
                                 LIVE
                             </span>
                             <span id="slot-label-{{ $index }}" class="font-mono text-[10px] font-bold text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] z-30">
@@ -275,19 +266,19 @@
                          class="absolute inset-0 w-full h-full object-cover pointer-events-none z-20">
                 </div>
             @else
-                <div id="strip-preview-box" class="p-3 rounded-xl shadow-[0_24px_50px_rgba(0,0,0,0.95)] transition-all"
+                <div id="strip-preview-box" class="p-3 rounded-xl shadow-[0_14px_32px_rgba(20,27,52,0.18)] transition-all"
                      style="background-color: {{ $selectedFrame->bg_color }};">
                     <div class="{{ $selectedFrame->layout_type === 'Grid 2x2' ? 'grid grid-cols-2 gap-2 w-52' : 'space-y-2 w-40' }}">
                         @foreach($selectedFrame->slots as $index => $slot)
                             <div id="slot-box-{{ $index }}"
                                  onclick="previewSlotLive({{ $index }})"
-                                 class="relative aspect-[4/3] rounded overflow-hidden flex items-center justify-center border border-dashed border-[#E5C185]/70 bg-black/25 cursor-pointer">
+                                 class="relative aspect-[4/3] rounded overflow-hidden flex items-center justify-center border border-dashed border-[#4E131D]/45 bg-black/25 cursor-pointer">
                                 <img id="slot-img-{{ $index }}" src="" alt="" class="hidden w-full h-full object-cover">
                                 <video id="slot-vid-{{ $index }}" muted loop playsinline class="hidden absolute inset-0 w-full h-full object-cover z-10"></video>
-                                <span id="slot-live-tag-{{ $index }}" class="hidden absolute top-1 left-1 px-1.5 py-0.5 rounded bg-[#E5C185] text-[#190208] font-mono text-[8px] font-extrabold z-20">
+                                <span id="slot-live-tag-{{ $index }}" class="hidden absolute top-1 left-1 px-1.5 py-0.5 rounded bg-[#4E131D] text-[#FFFFFF] font-mono text-[8px] font-extrabold z-20">
                                     LIVE
                                 </span>
-                                <span id="slot-label-{{ $index }}" class="font-mono text-[11px] font-semibold text-[#E5C185]">
+                                <span id="slot-label-{{ $index }}" class="font-mono text-[11px] font-semibold text-[#4E131D]">
                                     Slot {{ $slot->slot_number }}
                                 </span>
                             </div>
@@ -300,19 +291,19 @@
                 </div>
             @endif
 
-            <!-- Tombol Reset & Aksi -->
+            </div><!-- Tombol Reset & Aksi -->
             <div class="w-full mt-4 space-y-2.5">
                 <button type="button" id="btn-reset-all" onclick="resetAllPhotos()"
-                        class="w-full py-2 rounded-full border border-[#E5C185]/30 text-xs font-semibold text-[#CBB8AE] hover:text-[#FCF6EC] hover:border-[#E5C185]/60 transition cursor-pointer">
+                        class="w-full py-2 rounded-full border border-[#E7E2DA] text-xs font-semibold text-[#36454F] hover:text-[#141B34] hover:border-[#4E131D]/45 transition cursor-pointer">
                     Reset
                 </button>
 
-                <button type="button" id="btn-download-live" onclick="downloadLiveClip()" class="hidden w-full py-2.5 rounded-full bg-[#24030B] border border-[#E5C185]/50 text-xs font-bold text-[#E5C185] hover:bg-[#3A0613] transition cursor-pointer">
+                <button type="button" id="btn-download-live" onclick="downloadLiveClip()" class="hidden w-full py-2.5 rounded-full bg-[#F7F3EC] border border-[#E7E2DA] text-xs font-bold text-[#4E131D] hover:bg-[#3A0613] transition cursor-pointer">
                     Unduh Klip Live Photo
                 </button>
 
                 <button type="button" id="btn-save" onclick="savePhotostrip()" disabled
-                        class="btn-luxury-primary w-full py-3 rounded-full font-bold text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                        class="bg-[#4E131D] hover:bg-[#3A0D15] text-[#FFFFFF] shadow-[0_6px_16px_rgba(78,19,29,0.22)] w-full py-3 rounded-full font-bold text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
                     Complete 0/{{ $selectedFrame->slot_count }}
                 </button>
             </div>
@@ -386,19 +377,19 @@
             btn.onclick = () => selectFilter(idx);
             btn.className = `flex flex-col items-center gap-1.5 px-2.5 py-2 rounded-2xl border transition shrink-0 cursor-pointer ${
                 isSelected
-                    ? 'bg-[#24030B] border-[#E5C185] shadow-[0_0_15px_rgba(229,193,133,0.3)]'
-                    : 'bg-[#0D0104]/80 border-[#E5C185]/15 hover:border-[#E5C185]/45'
+                    ? 'bg-[#F7F3EC] border-[#4E131D] shadow-[0_0_15px_rgba(229,193,133,0.3)]'
+                    : 'bg-[#F7F3EC]/80 border-[#E7E2DA] hover:border-[#E7E2DA]'
             }`;
             btn.innerHTML = `
                 <span class="w-9 h-9 rounded-xl bg-gradient-to-br ${flt.swatch} flex items-center justify-center shadow-inner border border-white/25">
                     <span class="w-3 h-3 rounded-full bg-white/80 shadow"></span>
                 </span>
-                <span class="text-[10px] font-semibold ${isSelected ? 'text-[#E5C185]' : 'text-[#CBB8AE]'}">${flt.name}</span>
+                <span class="text-[10px] font-semibold ${isSelected ? 'text-[#4E131D]' : 'text-[#36454F]'}">${flt.name}</span>
             `;
             carousel.appendChild(btn);
 
             const dot = document.createElement('span');
-            dot.className = `h-1.5 rounded-full transition-all ${isSelected ? 'w-4 bg-[#E5C185]' : 'w-1.5 bg-[#E5C185]/25'}`;
+            dot.className = `h-1.5 rounded-full transition-all ${isSelected ? 'w-4 bg-[#4E131D]' : 'w-1.5 bg-[#E7E2DA]'}`;
             dots.appendChild(dot);
         });
     }
@@ -434,7 +425,7 @@
             video.srcObject = stream;
             statusBadge.textContent = facingMode === 'user' ? 'Front Cam aktif' : 'Back Cam aktif';
         } catch (err) {
-            statusBadge.textContent = 'Kamera tidak tersedia — mode Upload';
+            statusBadge.textContent = 'Kamera tidak tersedia ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â mode Upload';
             console.error(err);
         }
     }
@@ -457,9 +448,9 @@
         document.querySelectorAll('.delay-btn').forEach(btn => {
             const val = parseInt(btn.dataset.delay, 10);
             if (val === sec) {
-                btn.className = 'delay-btn py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-[#FCF6EC] to-[#E5C185] text-[#190208] shadow transition cursor-pointer';
+                btn.className = 'delay-btn py-2 rounded-xl text-xs font-bold bg-[#4E131D] text-[#FFFFFF] shadow transition cursor-pointer';
             } else {
-                btn.className = 'delay-btn py-2 rounded-xl text-xs font-bold text-[#CBB8AE] hover:text-[#FCF6EC] transition cursor-pointer';
+                btn.className = 'delay-btn py-2 rounded-xl text-xs font-bold text-[#36454F] hover:text-[#141B34] transition cursor-pointer';
             }
         });
     }
@@ -472,14 +463,14 @@
 
         if (isMirrored) {
             video.classList.add('-scale-x-100');
-            btn.classList.replace('bg-[#24030B]', 'bg-[#E5C185]');
+            btn.classList.replace('bg-[#F7F3EC]', 'bg-[#4E131D]');
             knob.classList.replace('translate-x-1', 'translate-x-6');
-            knob.classList.replace('bg-[#E5C185]', 'bg-[#190208]');
+            knob.classList.replace('bg-[#4E131D]', 'bg-[#FFFFFF]');
         } else {
             video.classList.remove('-scale-x-100');
-            btn.classList.replace('bg-[#E5C185]', 'bg-[#24030B]');
+            btn.classList.replace('bg-[#4E131D]', 'bg-[#F7F3EC]');
             knob.classList.replace('translate-x-6', 'translate-x-1');
-            knob.classList.replace('bg-[#190208]', 'bg-[#E5C185]');
+            knob.classList.replace('bg-[#FFFFFF]', 'bg-[#4E131D]');
         }
     }
 
@@ -491,14 +482,14 @@
         btn.setAttribute('aria-checked', isLivePhotoEnabled);
 
         if (isLivePhotoEnabled) {
-            btn.classList.replace('bg-[#24030B]', 'bg-[#E5C185]');
+            btn.classList.replace('bg-[#F7F3EC]', 'bg-[#4E131D]');
             knob.classList.replace('translate-x-1', 'translate-x-6');
-            knob.classList.replace('bg-[#E5C185]', 'bg-[#190208]');
+            knob.classList.replace('bg-[#4E131D]', 'bg-[#FFFFFF]');
             badge.classList.remove('hidden');
         } else {
-            btn.classList.replace('bg-[#E5C185]', 'bg-[#24030B]');
+            btn.classList.replace('bg-[#4E131D]', 'bg-[#F7F3EC]');
             knob.classList.replace('translate-x-6', 'translate-x-1');
-            knob.classList.replace('bg-[#190208]', 'bg-[#E5C185]');
+            knob.classList.replace('bg-[#FFFFFF]', 'bg-[#4E131D]');
             badge.classList.add('hidden');
         }
     }
@@ -510,12 +501,12 @@
         document.getElementById('upload-container').classList.toggle('hidden', isCam);
 
         document.getElementById('btn-mode-webcam').className = isCam
-            ? 'px-5 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-[#FCF6EC] to-[#EAD5B5] text-[#190208] shadow transition cursor-pointer'
-            : 'px-5 py-1.5 rounded-full text-xs font-semibold text-[#CBB8AE] hover:text-[#FCF6EC] transition cursor-pointer';
+            ? 'px-5 py-1.5 rounded-full text-xs font-bold bg-[#4E131D] text-[#FFFFFF] shadow transition cursor-pointer'
+            : 'px-5 py-1.5 rounded-full text-xs font-semibold text-[#36454F] hover:text-[#141B34] transition cursor-pointer';
 
         document.getElementById('btn-mode-upload').className = !isCam
-            ? 'px-5 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-[#FCF6EC] to-[#EAD5B5] text-[#190208] shadow transition cursor-pointer'
-            : 'px-5 py-1.5 rounded-full text-xs font-semibold text-[#CBB8AE] hover:text-[#FCF6EC] transition cursor-pointer';
+            ? 'px-5 py-1.5 rounded-full text-xs font-bold bg-[#4E131D] text-[#FFFFFF] shadow transition cursor-pointer'
+            : 'px-5 py-1.5 rounded-full text-xs font-semibold text-[#36454F] hover:text-[#141B34] transition cursor-pointer';
     }
 
     // Rekam Klip Gerak Live Photo selama countdown + momen snap
@@ -752,7 +743,7 @@
         saveBtn.disabled = filledCount < totalSlots;
         saveBtn.textContent = filledCount < totalSlots
             ? `Complete ${filledCount}/${totalSlots}`
-            : `Complete ${totalSlots}/${totalSlots} — Simpan`;
+            : `Complete ${totalSlots}/${totalSlots} ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Simpan`;
 
         const hasLive = capturedLiveClips.some(Boolean);
         document.getElementById('btn-download-live').classList.toggle('hidden', !hasLive);
@@ -847,13 +838,13 @@
             } else {
                 alert(result.message || 'Gagal menyimpan foto.');
                 saveBtn.disabled = false;
-                saveBtn.textContent = `Complete ${totalSlots}/${totalSlots} — Simpan`;
+                saveBtn.textContent = `Complete ${totalSlots}/${totalSlots} ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Simpan`;
             }
         } catch (err) {
             console.error(err);
             alert('Terjadi kesalahan saat memproses foto.');
             saveBtn.disabled = false;
-            saveBtn.textContent = `Complete ${totalSlots}/${totalSlots} — Simpan`;
+            saveBtn.textContent = `Complete ${totalSlots}/${totalSlots} ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Simpan`;
         }
     }
 
