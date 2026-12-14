@@ -19,7 +19,7 @@
                 name="search"
                 value="{{ request('search') }}"
                 placeholder="Cari nama frame..."
-                class="px-4 py-1.5 rounded-full text-xs bg-[#FFFFFF] border border-[#E7E2DA] text-[#141B34] placeholder-[#CBB8AE]/60 focus:outline-none hover:border-[#4E131D]/40 transition w-44 sm:w-52"
+                class="px-4 py-1.5 rounded-full text-xs bg-[#F5EFEA] border border-[#E7E2DA] text-[#141B34] placeholder-[#36454F]/55 focus:bg-[#FFF8F0] focus:border-[#4E131D] focus:outline-none hover:border-[#4E131D]/40 transition w-44 sm:w-52"
             >
 
             <a href="{{ route('gallery.index', ['sort' => 'latest', 'search' => request('search')]) }}"
