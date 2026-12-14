@@ -250,6 +250,6 @@
 
         initMobileGif();
     </script>
-    <script src="{{ asset('js/snaptic-motion.js') }}" defer></script>
+    <script src="{{ asset('js/snaptic-motion.js') }}?v=2026"></script>
 </body>
 </html>
