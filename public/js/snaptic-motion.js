@@ -67,12 +67,8 @@
             border-color: rgba(78, 19, 29, 0.38);
             box-shadow: 0 8px 20px -6px rgba(78, 19, 29, 0.14);
         }
+        #framesGrid, #katalog .grid { position: relative; z-index: 1; }
     `;
-
-/* Fix dropdown filter z-index above animated cards */
-main .relative:has(button[aria-expanded]), main .relative:has([role='listbox']), main .relative:has(ul[class*='absolute']), main .relative:has(div[class*='absolute'][class*='rounded-']) { z-index: 45 !important; }
-#framesGrid, #katalog .grid { position: relative; z-index: 1 !important; }
-    ;
     document.head.appendChild(style);
 
     function loadScript(src) {
@@ -93,7 +89,6 @@ main .relative:has(button[aria-expanded]), main .relative:has([role='listbox']),
         });
     }
 
-    // Start downloading immediately in <head>, don't wait for DOMContentLoaded!
     const libsReady = Promise.all([
         loadScript('https://unpkg.com/lenis@1.1.20/dist/lenis.min.js'),
         loadScript('https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js'),
@@ -113,7 +108,17 @@ main .relative:has(button[aria-expanded]), main .relative:has([role='listbox']),
         const mAnimate = MotionLib.animate;
         const mInView = MotionLib.inView;
 
-        // GSAP + SCROLLTRIGGER
+        // Pastikan dropdown filter selalu di atas kartu katalog
+        root.querySelectorAll('main button').forEach(btn => {
+            if ((btn.textContent || '').includes('Semua Tata Letak') || btn.hasAttribute('aria-expanded')) {
+                const wrapper = btn.closest('.relative');
+                if (wrapper) {
+                    wrapper.style.position = 'relative';
+                    wrapper.style.zIndex = '45';
+                }
+            }
+        });
+
         if (window.gsap && window.ScrollTrigger) {
             gsap.registerPlugin(ScrollTrigger);
             if (lenisInstance && !window.__snapticLenisBound) {
@@ -214,7 +219,6 @@ main .relative:has(button[aria-expanded]), main .relative:has([role='listbox']),
             ScrollTrigger.refresh();
         }
 
-        // MOTION: CARDS, MAGNETIC BUTTONS, PILLS & GLIDE
         if (mAnimate) {
             const cards = Array.from(new Set(root.querySelectorAll('.luxury-card, .frame-card, #katalog .grid > div, #pengalaman .grid > div, .grid > .group, .rounded-3xl.bg-\\[\\#FFFFFF\\], .rounded-2xl.bg-\\[\\#FFFFFF\\]')))
                 .filter(c => !c.closest('header') && !c.closest('#snaptic-splash'));
@@ -322,7 +326,6 @@ main .relative:has(button[aria-expanded]), main .relative:has([role='listbox']),
 
         scanAndAnimate(document);
 
-        // Observe dynamic DOM updates (e.g. catalog filter / photo capture / frame grids)
         if (document.body && !window.__snapticObserver) {
             let debounceTimer = null;
             window.__snapticObserver = new MutationObserver(() => {
@@ -332,12 +335,10 @@ main .relative:has(button[aria-expanded]), main .relative:has([role='listbox']),
             window.__snapticObserver.observe(document.body, { childList: true, subtree: true });
         }
 
-        // Re-run instantly on browser back/forward cache restore (pageshow)
         window.addEventListener('pageshow', (e) => {
             if (e.persisted) scanAndAnimate(document);
         });
 
-        // Global luxury click ripple & save feedback
         if (!window.__snapticClickBound) {
             window.__snapticClickBound = true;
             document.addEventListener('pointerdown', e => {
