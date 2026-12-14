@@ -298,13 +298,13 @@
                     Reset
                 </button>
 
-                <button type="button" id="btn-download-live" onclick="downloadLiveClip()" class="hidden w-full py-2.5 rounded-full bg-[#F7F3EC] border border-[#E7E2DA] text-xs font-bold text-[#4E131D] hover:bg-[#3A0613] transition cursor-pointer">
+                <button type="button" id="btn-download-live" onclick="downloadLiveClip()" class="hidden w-full py-2.5 px-4 rounded-full bg-[#FFFFFF] border border-[#4E131D] text-xs font-medium text-[#4E131D] hover:bg-[#4E131D] hover:text-[#FFFFFF] shadow-sm transition cursor-pointer">
                     Unduh Klip Live Photo
                 </button>
 
                 <button type="button" id="btn-save" onclick="savePhotostrip()" disabled
                         class="bg-[#4E131D] hover:bg-[#3A0D15] text-[#FFFFFF] shadow-[0_6px_16px_rgba(78,19,29,0.22)] w-full py-3 rounded-full font-bold text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
-                    Complete 0/{{ $selectedFrame->slot_count }}
+                    Lengkapi Foto (0/{{ $selectedFrame->slot_count }})
                 </button>
             </div>
         </div>
@@ -368,8 +368,8 @@
             btn.onclick = () => selectFilter(idx);
             btn.className = `flex flex-col items-center gap-1.5 px-2.5 py-2 rounded-2xl border transition shrink-0 cursor-pointer ${
                 isSelected
-                    ? 'bg-[#F7F3EC] border-[#4E131D] shadow-[0_0_15px_rgba(229,193,133,0.3)]'
-                    : 'bg-[#F7F3EC]/80 border-[#E7E2DA] hover:border-[#E7E2DA]'
+                    ? 'bg-[#FFFFFF] border-[#4E131D] shadow-[0_4px_14px_rgba(78,19,29,0.12)]'
+                    : 'bg-[#F7F3EC]/80 border-[#E7E2DA] hover:border-[#4E131D]/40'
             }`;
             btn.innerHTML = `
                 <span class="w-9 h-9 rounded-full bg-gradient-to-br ${flt.swatch} flex items-center justify-center ring-1 ring-inset ring-black/10 ${isSelected ? 'ring-2 ring-[#4E131D] ring-offset-2 ring-offset-[#FFFFFF]' : ''}">
@@ -416,7 +416,7 @@
             video.srcObject = stream;
             statusBadge.textContent = facingMode === 'user' ? 'Front Cam aktif' : 'Back Cam aktif';
         } catch (err) {
-            statusBadge.textContent = 'Kamera tidak tersedia ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â mode Upload';
+            statusBadge.textContent = 'Kamera tidak tersedia - mode Upload';
             console.error(err);
         }
     }
@@ -609,7 +609,7 @@
                 document.getElementById('shutter-bar').classList.remove('hidden');
             };
         } else {
-            btnContinueSnap.textContent = `Lanjutkan (${timerSeconds}s)`;
+            btnContinueSnap.textContent = 'Lanjutkan';
             btnContinueSnap.onclick = () => continueNextSnap();
         }
 
@@ -688,7 +688,7 @@
             imgEl.src = photo;
             imgEl.classList.remove('hidden');
             labelEl.classList.add('hidden');
-            boxEl.classList.remove('border-dashed', 'ring-2', 'ring-[#E5C185]');
+            boxEl.classList.remove('border-dashed', 'ring-2', 'ring-[#4E131D]');
             boxEl.classList.add('border-transparent');
 
             if (liveUrl && vidEl && liveTag) {
@@ -724,7 +724,7 @@
         const a = document.createElement('a');
         a.href = latestClip;
         a.download = `snapbox-live-${Date.now()}.webm`;
-        a.click();
+        document.body.appendChild(a);a.click();a.remove();
     }
 
     function updateUIState() {
@@ -733,8 +733,8 @@
         const saveBtn = document.getElementById('btn-save');
         saveBtn.disabled = filledCount < totalSlots;
         saveBtn.textContent = filledCount < totalSlots
-            ? `Complete ${filledCount}/${totalSlots}`
-            : `Complete ${totalSlots}/${totalSlots} ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â Simpan`;
+            ? `Lengkapi Foto (${filledCount}/${totalSlots})`
+            : 'Simpan ke Galeri';
 
         const hasLive = capturedLiveClips.some(Boolean);
         document.getElementById('btn-download-live').classList.toggle('hidden', !hasLive);
@@ -742,8 +742,8 @@
         for (let i = 0; i < totalSlots; i++) {
             const boxEl = document.getElementById(`slot-box-${i}`);
             if (!boxEl) continue;
-            if (i === filledCount) boxEl.classList.add('ring-2', 'ring-[#E5C185]');
-            else boxEl.classList.remove('ring-2', 'ring-[#E5C185]');
+            if (i === filledCount) boxEl.classList.add('ring-2', 'ring-[#4E131D]');
+            else boxEl.classList.remove('ring-2', 'ring-[#4E131D]');
         }
 
         if (targetSlotBadge) {
@@ -829,13 +829,13 @@
             } else {
                 alert(result.message || 'Gagal menyimpan foto.');
                 saveBtn.disabled = false;
-                saveBtn.textContent = `Complete ${totalSlots}/${totalSlots} ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â Simpan`;
+                saveBtn.textContent = 'Simpan ke Galeri';
             }
         } catch (err) {
             console.error(err);
             alert('Terjadi kesalahan saat memproses foto.');
             saveBtn.disabled = false;
-            saveBtn.textContent = `Complete ${totalSlots}/${totalSlots} ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â Simpan`;
+            saveBtn.textContent = 'Simpan ke Galeri';
         }
     }
 
