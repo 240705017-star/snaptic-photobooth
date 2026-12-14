@@ -204,5 +204,6 @@
     </main>
 
     @stack('scripts')
+    <script src="{{ asset('js/snaptic-motion.js') }}" defer></script>
 </body>
 </html>
