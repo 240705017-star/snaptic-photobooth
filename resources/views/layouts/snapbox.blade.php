@@ -100,11 +100,11 @@
             <!-- Brand -->
             <a href="{{ url('/') }}" class="inline-flex items-center gap-3 group shrink-0">
                 <span class="w-9 h-9 rounded-full bg-[#4E131D] flex items-center justify-center ring-1 ring-[#FFFFFF]/25 group-hover:bg-[#3A0D15] transition-colors duration-300">
-                    <x-snaptic-icon name="aperture" class="w-4 h-4 text-[#C8A45D] snaptic-logo-spin" />
+                    <x-snaptic-icon name="aperture" class="w-4 h-4 text-[#FFFFFF] snaptic-logo-spin" />
                 </span>
                 <span class="flex items-baseline gap-2">
                     <span class="font-serif italic text-2xl font-medium tracking-tight text-[#141B34]">Snaptic</span>
-                    <span class="font-mono text-[9px] uppercase tracking-[0.28em] text-[#9E7B36] font-semibold hidden sm:inline">Studio</span>
+                    <span class="font-mono text-[9px] uppercase tracking-[0.28em] text-[#4E131D] font-semibold hidden sm:inline">Studio</span>
                 </span>
             </a>
 
@@ -157,14 +157,14 @@
                     @endphp
                     <div class="relative group">
                         <button type="button" class="inline-flex items-center gap-2 p-1 pr-3 rounded-full bg-[#F5EFEA] border border-[#E7E2DA] group-hover:border-[#4E131D]/40 transition-colors cursor-pointer">
-                            <span class="w-7 h-7 rounded-full bg-[#141B34] text-[#FFFFFF] font-mono text-[10px] font-semibold flex items-center justify-center ring-1 ring-[#C8A45D]/50">{{ $initials ?: 'U' }}</span>
+                            <span class="w-7 h-7 rounded-full bg-[#141B34] text-[#FFFFFF] font-mono text-[10px] font-semibold flex items-center justify-center ring-1 ring-[#FFFFFF]/25">{{ $initials ?: 'U' }}</span>
                             <span class="text-xs font-medium text-[#36454F] group-hover:text-[#141B34] max-w-[90px] truncate hidden sm:inline transition-colors">{{ auth()->user()->name }}</span>
                             <svg class="w-3.5 h-3.5 text-[#36454F] group-hover:text-[#4E131D] group-hover:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
                         </button>
                         <div class="absolute right-0 top-full pt-2 w-52 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 transition-all duration-200 z-50">
                             <div class="p-2 rounded-2xl bg-[#FFFFFF] border border-[#E7E2DA] shadow-[0_14px_34px_rgba(20,27,52,0.12)]">
                                 <div class="px-3 py-2 border-b border-[#E7E2DA]/70 mb-1.5">
-                                    <p class="font-mono text-[9px] uppercase tracking-[0.2em] text-[#9E7B36]">Akun Studio</p>
+                                    <p class="font-mono text-[9px] uppercase tracking-[0.2em] text-[#4E131D]">Akun Studio</p>
                                     <p class="text-xs font-semibold text-[#141B34] truncate mt-0.5">{{ auth()->user()->name }}</p>
                                 </div>
                                 <form method="POST" action="{{ route('logout') }}">
@@ -214,9 +214,9 @@
 
             <div class="flex flex-wrap items-center justify-center gap-5 font-mono text-xs text-[#36454F]">
                 <span>1200 &times; 1750 Twin Strip</span>
-                <span class="text-[#9E7B36]">&bull;</span>
+                <span class="text-[#4E131D]">&bull;</span>
                 <span>Live Motion &amp; QR</span>
-                <span class="text-[#9E7B36]">&bull;</span>
+                <span class="text-[#4E131D]">&bull;</span>
                 <span>&copy; {{ date('Y') }} Snaptic Studio</span>
             </div>
         </div>

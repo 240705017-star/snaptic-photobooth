@@ -79,7 +79,7 @@
                         <div class="h-14 rounded-lg bg-[#3A0D15] border border-[#C8A45D]/20 flex items-end p-1.5 font-serif italic text-[9px] text-[#FFF8F0]/60">II</div>
                         <div class="h-14 rounded-lg bg-[#3A0D15] border border-[#C8A45D]/20 flex items-end p-1.5 font-serif italic text-[9px] text-[#FFF8F0]/60">III</div>
                     </div>
-                    <div class="mt-2.5 flex items-center justify-between font-mono text-[7px] tracking-[0.22em] text-[#C8A45D]">
+                    <div class="mt-2.5 flex items-center justify-between font-mono text-[7px] tracking-[0.22em] text-[#FFFFFF]">
                         <span>SNAPTIC</span>
                         <span>2026</span>
                     </div>
@@ -119,12 +119,12 @@
                 <!-- Brand Header (Consistent with Navbar & Login) -->
                 <div class="flex items-center justify-between mb-6">
                     <a href="{{ url('/') }}" class="inline-flex items-center gap-2.5 group">
-                        <span class="w-8 h-8 rounded-full bg-[#4E131D] flex items-center justify-center ring-1 ring-[#C8A45D]/60 group-hover:bg-[#3A0D15] transition-colors">
-                            <x-snaptic-icon name="aperture" class="w-4 h-4 text-[#C8A45D] snaptic-logo-spin" />
+                        <span class="w-8 h-8 rounded-full bg-[#4E131D] flex items-center justify-center ring-1 ring-[#FFFFFF]/25 group-hover:bg-[#3A0D15] transition-colors">
+                            <x-snaptic-icon name="aperture" class="w-4 h-4 text-[#FFFFFF] snaptic-logo-spin" />
                         </span>
                         <span class="flex items-baseline gap-1.5">
                             <span class="font-serif italic text-xl font-medium tracking-tight text-[#141B34]">Snaptic</span>
-                            <span class="font-mono text-[8px] uppercase tracking-[0.26em] text-[#9E7B36] font-semibold">Studio</span>
+                            <span class="font-mono text-[8px] uppercase tracking-[0.26em] text-[#4E131D] font-semibold">Studio</span>
                         </span>
                     </a>
 

@@ -352,13 +352,13 @@
         overlay.className = 'snaptic-save-toast';
         overlay.innerHTML = `
             <div class="px-6 py-4 rounded-3xl bg-[#FFFFFF] border border-[#E7E2DA] shadow-[0_24px_60px_rgba(20,27,52,0.24)] flex items-center gap-3.5">
-                <span class="w-9 h-9 rounded-full bg-[#4E131D] text-[#C8A45D] flex items-center justify-center ring-1 ring-[#C8A45D]/50">
+                <span class="w-9 h-9 rounded-full bg-[#4E131D] text-[#FFFFFF] flex items-center justify-center ring-1 ring-[#FFFFFF]/25">
                     <svg class="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <circle cx="12" cy="12" r="9" stroke-opacity="0.25"/><path d="M21 12a9 9 0 00-9-9" stroke-linecap="round"/>
                     </svg>
                 </span>
                 <div>
-                    <p class="font-mono text-[9px] uppercase tracking-[0.22em] text-[#9E7B36]">Snaptic Archive</p>
+                    <p class="font-mono text-[9px] uppercase tracking-[0.22em] text-[#4E131D]">Snaptic Archive</p>
                     <p class="font-serif italic text-base text-[#141B34]">Menyimpan ke Galeri...</p>
                 </div>
             </div>

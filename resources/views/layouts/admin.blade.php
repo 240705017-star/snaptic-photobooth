@@ -107,7 +107,7 @@
                     <span class="font-serif italic text-xl font-bold text-[#FCF6EC] tracking-tight block leading-none">
                         Snaptic
                     </span>
-                    <span class="font-mono text-[9px] uppercase tracking-[0.26em] text-[#E5C185] block mt-1">
+                    <span class="font-mono text-[9px] uppercase tracking-[0.26em] text-[#4E131D] block mt-1">
                         ATELIER ADMIN
                     </span>
                 </div>
@@ -185,9 +185,9 @@
             <!-- Top Micro Breadcrumb -->
             <div class="flex items-center justify-between pb-6 mb-8 border-b border-[#E5C185]/15">
                 <div class="font-mono text-[10px] uppercase tracking-[0.24em] text-[#CBB8AE]">
-                    Snaptic Atelier <span class="text-[#E5C185] mx-1.5">/</span> <span class="text-[#FCF6EC]">Control Room</span>
+                    Snaptic Atelier <span class="text-[#4E131D] mx-1.5">/</span> <span class="text-[#FCF6EC]">Control Room</span>
                 </div>
-                <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-[#E5C185]">
+                <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-[#4E131D]">
                     {{ auth()->user()->name ?? 'Administrator' }}
                 </div>
             </div>

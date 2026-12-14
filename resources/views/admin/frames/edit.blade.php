@@ -7,7 +7,7 @@
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-            <span class="font-mono text-[10px] uppercase tracking-[0.26em] text-[#E5C185]">Konfigurasi Bingkai</span>
+            <span class="font-mono text-[10px] uppercase tracking-[0.26em] text-[#4E131D]">Konfigurasi Bingkai</span>
             <h1 class="font-serif text-4xl font-bold text-[#FCF6EC] tracking-tight mt-1">
                 Edit Frame: {{ $frame->name }}
             </h1>
@@ -30,7 +30,7 @@
         <!-- Kolom Kiri: Form Pengaturan Frame -->
         <div class="lg:col-span-7 luxury-card rounded-3xl p-7 space-y-5">
             <div class="pb-3 border-b border-[#E5C185]/15">
-                <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-[#E5C185]">Detail Utama</span>
+                <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-[#4E131D]">Detail Utama</span>
                 <h2 class="font-serif text-lg font-bold text-[#FCF6EC] mt-0.5">Informasi & Tampilan</h2>
             </div>
 
@@ -135,7 +135,7 @@
             <div class="luxury-card rounded-3xl p-7">
                 <div class="flex items-center justify-between mb-4">
                     <div>
-                        <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-[#E5C185]">Visual Frame</span>
+                        <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-[#4E131D]">Visual Frame</span>
                         <h2 class="font-serif text-base font-bold text-[#FCF6EC] mt-0.5">Preview Desain Aktif</h2>
                     </div>
                     <span class="font-mono text-[10px] text-[#CBB8AE] px-2.5 py-1 rounded-full bg-[#0B0103] border border-[#E5C185]/20">
@@ -177,7 +177,7 @@
             <!-- Tabel Koordinat Slot -->
             <div class="luxury-card rounded-3xl p-7">
                 <div class="mb-4">
-                    <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-[#E5C185]">Kalibrasi Area Foto</span>
+                    <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-[#4E131D]">Kalibrasi Area Foto</span>
                     <h2 class="font-serif text-base font-bold text-[#FCF6EC] mt-0.5">
                         Koordinat Slot ({{ $frame->slots->count() }} Slot)
                     </h2>
@@ -197,7 +197,7 @@
                         <tbody class="divide-y divide-[#E5C185]/12">
                             @foreach($frame->slots as $idx => $slot)
                                 <tr>
-                                    <td class="py-2.5 font-mono text-[11px] font-bold text-[#E5C185]">
+                                    <td class="py-2.5 font-mono text-[11px] font-bold text-[#4E131D]">
                                         #{{ $slot->slot_number }}
                                     </td>
                                     <td class="py-2 pr-1.5">

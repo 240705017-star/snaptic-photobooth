@@ -36,7 +36,7 @@
             Pilih bingkai favoritmu, atur timer, dan abadikan ekspresi terbaik dalam hitungan detik.
         </p>
         <div class="pt-2">
-            <a href="{{ auth()->check() ? route('photobooth.booth') : route('login') }}" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#FFFFFF] text-[#4E131D] text-sm font-semibold shadow-[0_10px_28px_rgba(0,0,0,0.28)] ring-1 ring-[#C8A45D]/50 hover:bg-[#F7F3EC] hover:-translate-y-0.5 transition-all duration-300"><x-snaptic-icon name="camera" class="w-4 h-4 text-[#4E131D]" /><span>Mulai Sesi Foto</span><span>&rarr;</span></a>
+            <a href="{{ auth()->check() ? route('photobooth.booth') : route('login') }}" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#FFFFFF] text-[#4E131D] text-sm font-semibold shadow-[0_10px_28px_rgba(0,0,0,0.28)] ring-1 ring-[#FFFFFF]/25 hover:bg-[#F7F3EC] hover:-translate-y-0.5 transition-all duration-300"><x-snaptic-icon name="camera" class="w-4 h-4 text-[#4E131D]" /><span>Mulai Sesi Foto</span><span>&rarr;</span></a>
         </div>
     </div>
 </section>

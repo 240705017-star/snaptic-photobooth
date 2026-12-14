@@ -37,13 +37,13 @@
         <div class="text-center space-y-2">
             <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#FFFFFF] border border-[#E7E2DA] shadow-[0_2px_10px_rgba(20,27,52,0.04)]">
                 <span class="w-5 h-5 rounded-full bg-[#4E131D] flex items-center justify-center ring-1 ring-[#FFFFFF]/25">
-                    <svg class="w-3 h-3 text-[#C8A45D]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <svg class="w-3 h-3 text-[#FFFFFF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="10"/><line x1="14.31" y1="8" x2="20.05" y2="17.94"/><line x1="9.69" y1="8" x2="21.17" y2="8"/><line x1="7.38" y1="12" x2="13.12" y2="2.06"/><line x1="9.69" y1="16" x2="3.95" y2="6.06"/><line x1="14.31" y1="16" x2="2.83" y2="16"/><line x1="16.62" y1="12" x2="10.88" y2="21.94"/>
                     </svg>
                 </span>
                 <span class="flex items-baseline gap-1.5">
                     <span class="font-serif italic text-base font-medium tracking-tight text-[#141B34]">Snaptic</span>
-                    <span class="font-mono text-[8px] uppercase tracking-[0.26em] text-[#9E7B36] font-semibold">Studio</span>
+                    <span class="font-mono text-[8px] uppercase tracking-[0.26em] text-[#4E131D] font-semibold">Studio</span>
                 </span>
             </div>
             <h1 class="font-serif text-3xl font-medium text-[#141B34] tracking-tight pt-1">

@@ -7,7 +7,7 @@
     <!-- Header Editorial -->
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-            <span class="font-mono text-[10px] uppercase tracking-[0.26em] text-[#E5C185]">Ringkasan Studio</span>
+            <span class="font-mono text-[10px] uppercase tracking-[0.26em] text-[#4E131D]">Ringkasan Studio</span>
             <h1 class="font-serif text-4xl font-bold text-[#FCF6EC] tracking-tight mt-1">Dashboard</h1>
             <p class="text-sm text-[#CBB8AE] mt-1.5">Pantau aktivitas pemotretan, koleksi bingkai, dan pengguna studio.</p>
         </div>
@@ -25,7 +25,7 @@
             <div class="font-serif text-3xl font-bold text-[#FCF6EC] mt-2.5">
                 {{ number_format($totalUsers, 0, ',', '.') }}
             </div>
-            <div class="mt-3 pt-3 border-t border-[#E5C185]/12 font-mono text-[10px] text-[#E5C185]">
+            <div class="mt-3 pt-3 border-t border-[#E5C185]/12 font-mono text-[10px] text-[#4E131D]">
                 Akun Terdaftar
             </div>
         </div>
@@ -35,7 +35,7 @@
             <div class="font-serif text-3xl font-bold text-[#FCF6EC] mt-2.5">
                 {{ number_format($totalPhotos, 0, ',', '.') }}
             </div>
-            <div class="mt-3 pt-3 border-t border-[#E5C185]/12 font-mono text-[10px] text-[#E5C185]">
+            <div class="mt-3 pt-3 border-t border-[#E5C185]/12 font-mono text-[10px] text-[#4E131D]">
                 Arsip Photostrip
             </div>
         </div>
@@ -45,7 +45,7 @@
             <div class="font-serif text-3xl font-bold text-[#FCF6EC] mt-2.5">
                 {{ $activeFrames }}
             </div>
-            <div class="mt-3 pt-3 border-t border-[#E5C185]/12 font-mono text-[10px] text-[#E5C185]">
+            <div class="mt-3 pt-3 border-t border-[#E5C185]/12 font-mono text-[10px] text-[#4E131D]">
                 Katalog Tersedia
             </div>
         </div>
@@ -55,7 +55,7 @@
             <div class="font-serif text-3xl font-bold text-[#FCF6EC] mt-2.5">
                 {{ $todayPhotos }}
             </div>
-            <div class="mt-3 pt-3 border-t border-[#E5C185]/12 font-mono text-[10px] text-[#E5C185]">
+            <div class="mt-3 pt-3 border-t border-[#E5C185]/12 font-mono text-[10px] text-[#4E131D]">
                 Sesi 24 Jam Terakhir
             </div>
         </div>
@@ -65,7 +65,7 @@
     <div class="luxury-card rounded-3xl p-7 mt-6">
         <div class="flex items-center justify-between mb-6">
             <div>
-                <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-[#E5C185]">Statistik Mingguan</span>
+                <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-[#4E131D]">Statistik Mingguan</span>
                 <h2 class="font-serif text-lg font-bold text-[#FCF6EC] mt-0.5">Foto per Hari (7 Hari Terakhir)</h2>
             </div>
             <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-[#CBB8AE] px-3 py-1 rounded-full bg-[#0B0103]/70 border border-[#E5C185]/20">
@@ -98,10 +98,10 @@
     <div class="luxury-card rounded-3xl p-7 mt-6">
         <div class="flex items-center justify-between mb-5">
             <div>
-                <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-[#E5C185]">Log Studio</span>
+                <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-[#4E131D]">Log Studio</span>
                 <h2 class="font-serif text-lg font-bold text-[#FCF6EC] mt-0.5">Foto Terbaru</h2>
             </div>
-            <a href="{{ route('admin.photos') }}" class="font-mono text-[11px] text-[#E5C185] hover:text-[#FCF6EC] transition">
+            <a href="{{ route('admin.photos') }}" class="font-mono text-[11px] text-[#4E131D] hover:text-[#FCF6EC] transition">
                 Lihat Semua &rarr;
             </a>
         </div>

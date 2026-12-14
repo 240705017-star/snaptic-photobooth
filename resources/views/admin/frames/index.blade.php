@@ -7,7 +7,7 @@
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-            <span class="font-mono text-[10px] uppercase tracking-[0.26em] text-[#E5C185]">Katalog Studio</span>
+            <span class="font-mono text-[10px] uppercase tracking-[0.26em] text-[#4E131D]">Katalog Studio</span>
             <h1 class="font-serif text-4xl font-bold text-[#FCF6EC] tracking-tight mt-1">Kelola Frame</h1>
             <p class="text-sm text-[#CBB8AE] mt-1.5">Kelola koleksi bingkai couture, tata letak slot, dan status ketersediaan di bilik foto.</p>
         </div>
@@ -35,7 +35,7 @@
         <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
                 <thead>
-                    <tr class="font-mono text-[10px] uppercase tracking-[0.2em] text-[#E5C185]/80 border-b border-[#E5C185]/15">
+                    <tr class="font-mono text-[10px] uppercase tracking-[0.2em] text-[#4E131D]/80 border-b border-[#E5C185]/15">
                         <th class="pb-4 font-medium">Frame &amp; Pratinjau</th>
                         <th class="pb-4 font-medium">Jenis Tata Letak</th>
                         <th class="pb-4 font-medium">Jumlah Slot</th>
@@ -66,7 +66,7 @@
                                 </div>
                             </td>
                             <td class="py-4 text-[#EADBD0]">{{ $frame->layout_type }}</td>
-                            <td class="py-4 font-mono text-[#E5C185]">{{ $frame->slot_count }} Slot</td>
+                            <td class="py-4 font-mono text-[#4E131D]">{{ $frame->slot_count }} Slot</td>
                             <td class="py-4">
                                 @if($frame->is_active)
                                     <span class="px-3 py-1 rounded-full bg-emerald-950/70 border border-emerald-400/30 text-emerald-300 font-mono text-[10px]">
@@ -81,10 +81,10 @@
                             <td class="py-4 text-right">
                                 <div class="inline-flex items-center gap-3">
                                     <a href="{{ route('admin.frames.edit', $frame->id) }}"
-                                       class="font-mono text-[11px] text-[#E5C185] hover:text-[#FCF6EC] underline underline-offset-4 transition">
+                                       class="font-mono text-[11px] text-[#4E131D] hover:text-[#FCF6EC] underline underline-offset-4 transition">
                                         Edit
                                     </a>
-                                    <span class="text-[#E5C185]/30">&bull;</span>
+                                    <span class="text-[#4E131D]/30">&bull;</span>
                                     <form method="POST" action="{{ route('admin.frames.destroy', $frame->id) }}"
                                           onsubmit="return confirm('Yakin ingin menghapus frame {{ $frame->name }}?')">
                                         @csrf
