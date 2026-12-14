@@ -99,10 +99,10 @@
         <a href="{{ route('admin.photos') }}" class="luxury-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between group">
             <div>
                 <div class="flex items-center justify-between mb-6">
-                    <span class="w-11 h-11 rounded-full bg-[#141B34] text-[#FFFFFF] flex items-center justify-center ring-4 ring-[#F5EFEA] group-hover:scale-105 transition-transform duration-300">
+                    <span class="w-11 h-11 rounded-full bg-[#4E131D] text-[#FFFFFF] flex items-center justify-center ring-4 ring-[#F5EFEA] group-hover:scale-105 transition-transform duration-300">
                         <x-snaptic-icon name="camera" class="w-5 h-5 text-[#FFFFFF]" />
                     </span>
-                    <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-[#141B34] bg-[#F5EFEA] px-3 py-1 rounded-full">04 &bull; Hari Ini</span>
+                    <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-[#4E131D] bg-[#F5EFEA] px-3 py-1 rounded-full">04 &bull; Hari Ini</span>
                 </div>
                 <div class="font-serif text-4xl sm:text-[42px] font-medium text-[#141B34] tracking-tight leading-none mb-2.5">
                     {{ str_pad($todayPhotos, 2, '0', STR_PAD_LEFT) }}
@@ -110,8 +110,7 @@
                 <h3 class="font-sans text-base font-semibold text-[#141B34] tracking-tight">Sesi Hari Ini</h3>
                 <p class="text-xs text-[#36454F] mt-1 leading-relaxed">Pemotretan aktif dalam 24 jam terakhir.</p>
             </div>
-            <div class="mt-6 pt-3.5 border-t border-[#E7E2DA]/80 flex items-center justify-between text-xs font-medium text-[#141B34]">
-                <span>Pantau Aktivitas</span>
+            <div class="mt-6 pt-3.5 border-t border-[#E7E2DA]/80 flex items-center justify-between text-xs font-medium text-[#4E131D]"><span>Pantau Aktivitas</span>
                 <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
             </div>
         </a>
