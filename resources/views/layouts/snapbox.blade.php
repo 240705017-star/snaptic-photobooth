@@ -99,7 +99,7 @@
         <div class="max-w-7xl mx-auto h-16 px-4 sm:px-6 rounded-full bg-[#FFFFFF]/95 backdrop-blur-md border border-[#E7E2DA] snaptic-navbar-shadow flex items-center justify-between gap-4 pointer-events-auto">
             <!-- Brand -->
             <a href="{{ url('/') }}" class="inline-flex items-center gap-3 group shrink-0">
-                <span class="w-9 h-9 rounded-full bg-[#4E131D] flex items-center justify-center ring-1 ring-[#C8A45D]/60 group-hover:bg-[#3A0D15] transition-colors duration-300">
+                <span class="w-9 h-9 rounded-full bg-[#4E131D] flex items-center justify-center ring-1 ring-[#FFFFFF]/25 group-hover:bg-[#3A0D15] transition-colors duration-300">
                     <x-snaptic-icon name="aperture" class="w-4 h-4 text-[#C8A45D] snaptic-logo-spin" />
                 </span>
                 <span class="flex items-baseline gap-2">
