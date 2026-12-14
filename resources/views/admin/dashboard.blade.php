@@ -3,107 +3,138 @@
 @section('title', 'Dashboard — Snaptic Studio')
 
 @section('content')
-<div class="space-y-8">
+<div class="space-y-9">
     <!-- Header Editorial -->
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 pb-2">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-2">
         <div>
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFF8F0] border border-[#E7E2DA] mb-3.5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFF8F0] border border-[#E7E2DA] mb-4">
                 <span class="w-1.5 h-1.5 rounded-full bg-[#4E131D]"></span>
                 <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-[#4E131D]">
                     CONTROL ROOM &bull; RINGKASAN STUDIO
                 </span>
             </div>
-            <h1 class="font-serif text-5xl sm:text-6xl lg:text-[64px] font-medium text-[#141B34] leading-[1.06] tracking-tight leading-[1.08]">
+            <h1 class="font-serif text-5xl sm:text-6xl lg:text-[64px] font-medium text-[#141B34] tracking-tight leading-[1.06]">
                 Ringkasan <span class="italic font-normal text-[#4E131D]">Studio.</span>
             </h1>
-            <p class="text-base sm:text-lg text-[#36454F] mt-4 leading-relaxed.5 max-w-xl leading-relaxed">
+            <p class="text-base sm:text-lg text-[#36454F] mt-4 max-w-xl leading-relaxed">
                 Pantau aktivitas pemotretan, koleksi bingkai, dan pengguna terdaftar secara langsung.
             </p>
         </div>
 
         <a href="{{ route('admin.frames.create') }}"
-           class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#4E131D] text-[#FFFFFF] text-xs font-semibold shadow-[0_10px_24px_-8px_rgba(78,19,29,0.4)] hover:bg-[#661926] transition self-start sm:self-auto">
-            <span>+ Tambah Frame Baru</span>
-            <span aria-hidden="true">&rarr;</span>
+           class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#4E131D] text-[#FFFFFF] text-[13px] font-medium snaptic-cta-shadow hover:bg-[#3A0D15] transition self-start sm:self-auto shrink-0">
+            <x-snaptic-icon name="plus" class="w-3.5 h-3.5 text-[#FFFFFF]" />
+            <span>Tambah Frame Baru</span>
         </a>
     </div>
 
-    <!-- 4 Kartu Statistik -->
+    <!-- 4 Kartu Statistik Editorial (Konsisten dengan kartu fitur halaman user) -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="luxury-card rounded-3xl p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#4E131D]/30">
-            <div class="flex items-center justify-between">
-                <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-[#36454F]">Total Pengguna</span>
-                <span class="w-7 h-7 rounded-full bg-[#F5EFEA] border border-[#E7E2DA] flex items-center justify-center text-[#4E131D]">
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M5 19.5c1.6-3.2 4.2-4.8 7-4.8s5.4 1.6 7 4.8"/></svg>
-                </span>
+        <!-- Card 1: Pengguna -->
+        <a href="{{ route('admin.users') }}" class="luxury-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between group">
+            <div>
+                <div class="flex items-center justify-between mb-6">
+                    <span class="w-11 h-11 rounded-full bg-[#4E131D] text-[#FFFFFF] flex items-center justify-center ring-4 ring-[#F5EFEA] group-hover:scale-105 transition-transform duration-300">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                        </svg>
+                    </span>
+                    <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-[#4E131D] bg-[#F5EFEA] px-3 py-1 rounded-full">01 &bull; Akun</span>
+                </div>
+                <div class="font-serif text-4xl sm:text-[42px] font-medium text-[#141B34] tracking-tight leading-none mb-2.5">
+                    {{ str_pad(number_format($totalUsers, 0, ',', '.'), 2, '0', STR_PAD_LEFT) }}
+                </div>
+                <h3 class="font-sans text-base font-semibold text-[#141B34] tracking-tight">Total Pengguna</h3>
+                <p class="text-xs text-[#36454F] mt-1 leading-relaxed">Akun studio terdaftar yang memiliki akses ke bilik foto.</p>
             </div>
-            <div class="font-serif text-4xl font-medium text-[#141B34] mt-3">
-                {{ str_pad(number_format($totalUsers, 0, ',', '.'), 2, '0', STR_PAD_LEFT) }}
+            <div class="mt-6 pt-3.5 border-t border-[#E7E2DA]/80 flex items-center justify-between text-xs font-medium text-[#4E131D]">
+                <span>Kelola Pengguna</span>
+                <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
             </div>
-            <div class="mt-4 pt-3 border-t border-[#E7E2DA] font-mono text-[10px] uppercase tracking-[0.16em] text-[#4E131D]">
-                Akun Terdaftar
-            </div>
-        </div>
+        </a>
 
-        <div class="luxury-card rounded-3xl p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#4E131D]/30">
-            <div class="flex items-center justify-between">
-                <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-[#36454F]">Total Foto</span>
-                <span class="w-7 h-7 rounded-full bg-[#F5EFEA] border border-[#E7E2DA] flex items-center justify-center text-[#4E131D]">
-                    <x-snaptic-icon name="gallery" class="w-3.5 h-3.5" />
-                </span>
+        <!-- Card 2: Total Foto -->
+        <a href="{{ route('admin.photos') }}" class="luxury-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between group">
+            <div>
+                <div class="flex items-center justify-between mb-6">
+                    <span class="w-11 h-11 rounded-full bg-[#4E131D] text-[#FFFFFF] flex items-center justify-center ring-4 ring-[#F5EFEA] group-hover:scale-105 transition-transform duration-300">
+                        <x-snaptic-icon name="gallery" class="w-5 h-5 text-[#FFFFFF]" />
+                    </span>
+                    <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-[#4E131D] bg-[#F5EFEA] px-3 py-1 rounded-full">02 &bull; Arsip</span>
+                </div>
+                <div class="font-serif text-4xl sm:text-[42px] font-medium text-[#141B34] tracking-tight leading-none mb-2.5">
+                    {{ str_pad(number_format($totalPhotos, 0, ',', '.'), 2, '0', STR_PAD_LEFT) }}
+                </div>
+                <h3 class="font-sans text-base font-semibold text-[#141B34] tracking-tight">Total Photostrip</h3>
+                <p class="text-xs text-[#36454F] mt-1 leading-relaxed">Cetakan digital Twin Strip HD tersimpan di galeri.</p>
             </div>
-            <div class="font-serif text-4xl font-medium text-[#141B34] mt-3">
-                {{ str_pad(number_format($totalPhotos, 0, ',', '.'), 2, '0', STR_PAD_LEFT) }}
+            <div class="mt-6 pt-3.5 border-t border-[#E7E2DA]/80 flex items-center justify-between text-xs font-medium text-[#4E131D]">
+                <span>Lihat Hasil Foto</span>
+                <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
             </div>
-            <div class="mt-4 pt-3 border-t border-[#E7E2DA] font-mono text-[10px] uppercase tracking-[0.16em] text-[#4E131D]">
-                Arsip Photostrip
-            </div>
-        </div>
+        </a>
 
-        <div class="luxury-card rounded-3xl p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#4E131D]/30">
-            <div class="flex items-center justify-between">
-                <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-[#36454F]">Frame Aktif</span>
-                <span class="w-7 h-7 rounded-full bg-[#F5EFEA] border border-[#E7E2DA] flex items-center justify-center text-[#4E131D]">
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
-                </span>
+        <!-- Card 3: Frame Aktif -->
+        <a href="{{ route('admin.frames.index') }}" class="luxury-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between group">
+            <div>
+                <div class="flex items-center justify-between mb-6">
+                    <span class="w-11 h-11 rounded-full bg-[#4E131D] text-[#FFFFFF] flex items-center justify-center ring-4 ring-[#F5EFEA] group-hover:scale-105 transition-transform duration-300">
+                        <x-snaptic-icon name="frames" class="w-5 h-5 text-[#FFFFFF]" />
+                    </span>
+                    <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-[#4E131D] bg-[#F5EFEA] px-3 py-1 rounded-full">03 &bull; Katalog</span>
+                </div>
+                <div class="font-serif text-4xl sm:text-[42px] font-medium text-[#141B34] tracking-tight leading-none mb-2.5">
+                    {{ str_pad($activeFrames, 2, '0', STR_PAD_LEFT) }}
+                </div>
+                <h3 class="font-sans text-base font-semibold text-[#141B34] tracking-tight">Frame Aktif</h3>
+                <p class="text-xs text-[#36454F] mt-1 leading-relaxed">Koleksi bingkai siap pakai di layar bilik foto.</p>
             </div>
-            <div class="font-serif text-4xl font-medium text-[#141B34] mt-3">
-                {{ str_pad($activeFrames, 2, '0', STR_PAD_LEFT) }}
+            <div class="mt-6 pt-3.5 border-t border-[#E7E2DA]/80 flex items-center justify-between text-xs font-medium text-[#4E131D]">
+                <span>Atur Katalog Frame</span>
+                <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
             </div>
-            <div class="mt-4 pt-3 border-t border-[#E7E2DA] font-mono text-[10px] uppercase tracking-[0.16em] text-[#4E131D]">
-                Katalog Tersedia
-            </div>
-        </div>
+        </a>
 
-        <div class="luxury-card rounded-3xl p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#4E131D]/30">
-            <div class="flex items-center justify-between">
-                <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-[#36454F]">Foto Hari Ini</span>
-                <span class="w-7 h-7 rounded-full bg-[#F5EFEA] border border-[#E7E2DA] flex items-center justify-center text-[#4E131D]">
-                    <x-snaptic-icon name="camera" class="w-3.5 h-3.5" />
-                </span>
+        <!-- Card 4: Foto Hari Ini -->
+        <a href="{{ route('admin.photos') }}" class="luxury-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between group">
+            <div>
+                <div class="flex items-center justify-between mb-6">
+                    <span class="w-11 h-11 rounded-full bg-[#141B34] text-[#FFFFFF] flex items-center justify-center ring-4 ring-[#F5EFEA] group-hover:scale-105 transition-transform duration-300">
+                        <x-snaptic-icon name="camera" class="w-5 h-5 text-[#FFFFFF]" />
+                    </span>
+                    <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-[#141B34] bg-[#F5EFEA] px-3 py-1 rounded-full">04 &bull; Hari Ini</span>
+                </div>
+                <div class="font-serif text-4xl sm:text-[42px] font-medium text-[#141B34] tracking-tight leading-none mb-2.5">
+                    {{ str_pad($todayPhotos, 2, '0', STR_PAD_LEFT) }}
+                </div>
+                <h3 class="font-sans text-base font-semibold text-[#141B34] tracking-tight">Sesi Hari Ini</h3>
+                <p class="text-xs text-[#36454F] mt-1 leading-relaxed">Pemotretan aktif dalam 24 jam terakhir.</p>
             </div>
-            <div class="font-serif text-4xl font-medium text-[#141B34] mt-3">
-                {{ str_pad($todayPhotos, 2, '0', STR_PAD_LEFT) }}
+            <div class="mt-6 pt-3.5 border-t border-[#E7E2DA]/80 flex items-center justify-between text-xs font-medium text-[#141B34]">
+                <span>Pantau Aktivitas</span>
+                <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
             </div>
-            <div class="mt-4 pt-3 border-t border-[#E7E2DA] font-mono text-[10px] uppercase tracking-[0.16em] text-[#4E131D]">
-                Sesi 24 Jam Terakhir
-            </div>
-        </div>
+        </a>
     </div>
 
     <!-- Grafik Bar 7 Hari Terakhir -->
-    <div class="luxury-card rounded-3xl p-7">
-        <div class="flex items-center justify-between mb-6">
+    <div class="luxury-card rounded-3xl p-7 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div>
                 <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-[#4E131D]">Statistik Mingguan</span>
-                <h2 class="font-serif text-xl font-medium text-[#141B34] mt-0.5">
+                <h2 class="font-serif text-2xl font-medium text-[#141B34] mt-1">
                     Foto per Hari <span class="italic font-normal text-[#4E131D]">(7 Hari Terakhir)</span>
                 </h2>
             </div>
-            <span class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#4E131D] px-3.5 py-1.5 rounded-full bg-[#FFF8F0] border border-[#E7E2DA]">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#4E131D]"></span>
-                Real-time
-            </span>
+            <div class="flex items-center gap-2.5">
+                <span class="font-mono text-[11px] text-[#36454F] px-3.5 py-1.5 rounded-full bg-[#F5EFEA] border border-[#E7E2DA]">
+                    Total Minggu Ini: <strong class="text-[#141B34]">{{ collect($chartData)->sum('count') }}</strong> foto
+                </span>
+                <span class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#4E131D] px-3.5 py-1.5 rounded-full bg-[#FFF8F0] border border-[#E7E2DA]">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#4E131D]"></span>
+                    Real-time
+                </span>
+            </div>
         </div>
 
         @php
@@ -129,15 +160,15 @@
     </div>
 
     <!-- Tabel Foto Terbaru -->
-    <div class="luxury-card rounded-3xl p-7">
-        <div class="flex items-center justify-between mb-5">
+    <div class="luxury-card rounded-3xl p-7 sm:p-8">
+        <div class="flex items-center justify-between mb-6">
             <div>
                 <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-[#4E131D]">Log Studio</span>
-                <h2 class="font-serif text-xl font-medium text-[#141B34] mt-0.5">
+                <h2 class="font-serif text-2xl font-medium text-[#141B34] mt-1">
                     Foto <span class="italic font-normal text-[#4E131D]">Terbaru</span>
                 </h2>
             </div>
-            <a href="{{ route('admin.photos') }}" class="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#4E131D] hover:underline transition">
+            <a href="{{ route('admin.photos') }}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F5EFEA] border border-[#E7E2DA] text-xs font-medium text-[#4E131D] hover:bg-[#4E131D] hover:text-[#FFFFFF] transition">
                 <span>Lihat Semua</span>
                 <span aria-hidden="true">&rarr;</span>
             </a>
@@ -147,9 +178,9 @@
             <table class="w-full text-left text-xs">
                 <thead>
                     <tr class="font-mono text-[10px] uppercase tracking-[0.2em] text-[#36454F] bg-[#FAF6F0] border-y border-[#E7E2DA]">
-                        <th class="py-3 px-4 font-semibold rounded-l-xl">Pengguna</th>
-                        <th class="py-3 px-4 font-semibold">Frame</th>
-                        <th class="py-3 px-4 font-semibold text-right rounded-r-xl">Tanggal</th>
+                        <th class="py-3.5 px-4 font-semibold rounded-l-xl">Pengguna</th>
+                        <th class="py-3.5 px-4 font-semibold">Frame</th>
+                        <th class="py-3.5 px-4 font-semibold text-right rounded-r-xl">Tanggal</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-[#E7E2DA]">
