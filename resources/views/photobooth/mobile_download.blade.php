@@ -33,14 +33,21 @@
 </head>
 <body class="snaptic-canvas min-h-screen px-4 py-8 antialiased">
     <div class="max-w-md mx-auto space-y-6">
-        <!-- Editorial Header -->
+        <!-- Header Brand Konsisten -->
         <div class="text-center space-y-2">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FFFFFF] border border-[#E7E2DA] shadow-[0_2px_10px_rgba(20,27,52,0.04)]">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#4E131D]"></span>
-                <span class="font-mono text-[10px] font-medium uppercase tracking-[0.24em] text-[#4E131D]">Snaptic Studio</span>
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#FFFFFF] border border-[#E7E2DA] shadow-[0_2px_10px_rgba(20,27,52,0.04)]">
+                <span class="w-5 h-5 rounded-full bg-[#4E131D] flex items-center justify-center ring-1 ring-[#C8A45D]/60">
+                    <svg class="w-3 h-3 text-[#C8A45D]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/><line x1="14.31" y1="8" x2="20.05" y2="17.94"/><line x1="9.69" y1="8" x2="21.17" y2="8"/><line x1="7.38" y1="12" x2="13.12" y2="2.06"/><line x1="9.69" y1="16" x2="3.95" y2="6.06"/><line x1="14.31" y1="16" x2="2.83" y2="16"/><line x1="16.62" y1="12" x2="10.88" y2="21.94"/>
+                    </svg>
+                </span>
+                <span class="flex items-baseline gap-1.5">
+                    <span class="font-serif italic text-base font-medium tracking-tight text-[#141B34]">Snaptic</span>
+                    <span class="font-mono text-[8px] uppercase tracking-[0.26em] text-[#9E7B36] font-semibold">Studio</span>
+                </span>
             </div>
             <h1 class="font-serif text-3xl font-medium text-[#141B34] tracking-tight pt-1">
-                Hasil cetakan <span class="italic font-normal text-[#4E131D]">kamu.</span>
+                Hasil Cetakan <span class="italic font-normal text-[#4E131D]">Kamu</span>
             </h1>
             <p class="text-xs text-[#36454F]">
                 {{ $photostrip->frame->name ?? 'Snaptic Strip' }} &bull; {{ $photostrip->created_at?->format('d M Y, H:i') }}
@@ -56,13 +63,11 @@
                 <span class="font-mono text-[10px] text-[#36454F]/75">Siap Simpan ke Galeri</span>
             </div>
 
-            <!-- Panggung Gradasi Burgundy-Peach -->
             <div class="rounded-2xl overflow-hidden bg-gradient-to-br from-[#59171B] via-[#9A5349] to-[#FED7B8] border border-[#59171B]/20 p-4 flex justify-center shadow-inner">
                 <img id="strip-preview" src="{{ $stripUrl }}" alt="Photostrip Snaptic" crossorigin="anonymous"
                      class="max-h-[420px] w-auto rounded-xl shadow-[0_18px_40px_rgba(25,2,8,0.42)] ring-1 ring-white/25 object-contain">
             </div>
 
-            <!-- Tombol Download Strip JPG & PNG -->
             <div class="grid grid-cols-2 gap-2.5 pt-1">
                 <button type="button" onclick="downloadStrip('image/jpeg', 'jpg')"
                         class="w-full py-3 px-4 rounded-full bg-[#4E131D] hover:bg-[#3A0D15] text-[#FFFFFF] font-medium text-xs tracking-wide active:scale-95 transition shadow-[0_6px_16px_rgba(78,19,29,0.22)] cursor-pointer">
