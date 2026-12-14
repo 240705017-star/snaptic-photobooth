@@ -175,7 +175,7 @@
                             </span>
                             <div class="flex items-center gap-2">
                                 <button type="button" onclick="retakeLastSnap()"
-                                        class="px-4 py-2 rounded-full bg-[#F7F3EC] border border-[#4E131D]/45 text-xs font-bold text-[#141B34] hover:bg-[#3A0613] transition cursor-pointer">
+                                        class="px-4 py-2 rounded-full bg-[#F7F3EC] border border-[#4E131D]/45 text-xs font-bold text-[#141B34] hover:bg-[#F7F3EC] hover:text-[#4E131D] transition cursor-pointer">
                                     Ulangi
                                 </button>
                                 <button type="button" id="btn-continue-snap" onclick="continueNextSnap()"
@@ -292,21 +292,7 @@
             @endif
 
             </div><!-- Tombol Reset & Aksi -->
-            <div class="w-full mt-4 space-y-2.5">
-                <button type="button" id="btn-reset-all" onclick="resetAllPhotos()"
-                        class="w-full py-2 rounded-full border border-[#E7E2DA] text-xs font-semibold text-[#36454F] hover:text-[#141B34] hover:border-[#4E131D]/45 transition cursor-pointer">
-                    Reset
-                </button>
-
-                <button type="button" id="btn-download-live" onclick="downloadLiveClip()" class="hidden w-full py-2.5 px-4 rounded-full bg-[#FFFFFF] border border-[#4E131D] text-xs font-medium text-[#4E131D] hover:bg-[#4E131D] hover:text-[#FFFFFF] shadow-sm transition cursor-pointer">
-                    Unduh Klip Live Photo
-                </button>
-
-                <button type="button" id="btn-save" onclick="savePhotostrip()" disabled
-                        class="bg-[#4E131D] hover:bg-[#3A0D15] text-[#FFFFFF] shadow-[0_6px_16px_rgba(78,19,29,0.22)] w-full py-3 rounded-full font-bold text-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
-                    Lengkapi Foto (0/{{ $selectedFrame->slot_count }})
-                </button>
-            </div>
+            <div class="w-full mt-4 space-y-2.5"><div class="flex items-center gap-2"><button type="button" id="btn-reset-all" onclick="resetAllPhotos()" class="flex-1 py-2.5 px-3 rounded-full bg-[#F7F3EC] border border-[#E7E2DA] text-xs font-medium text-[#141B34] hover:bg-[#FFFFFF] hover:border-[#4E131D]/40 hover:text-[#4E131D] transition cursor-pointer">Reset</button><button type="button" id="btn-download-live" onclick="downloadLiveClip()" class="hidden flex-1 py-2.5 px-3 rounded-full bg-[#F7F3EC] border border-[#E7E2DA] text-xs font-medium text-[#141B34] hover:bg-[#FFFFFF] hover:border-[#4E131D]/40 hover:text-[#4E131D] transition cursor-pointer">Unduh Klip Live</button></div><button type="button" id="btn-save" onclick="savePhotostrip()" disabled class="w-full py-3 rounded-full bg-[#4E131D] hover:bg-[#3A0D15] text-[#FFFFFF] text-xs font-medium tracking-wide shadow-[0_6px_16px_rgba(78,19,29,0.22)] disabled:bg-[#F7F3EC] disabled:text-[#36454F]/60 disabled:border disabled:border-[#E7E2DA] disabled:shadow-none disabled:cursor-not-allowed transition cursor-pointer">Lengkapi Foto (0/{{ $selectedFrame->slot_count }})</button></div>
         </div>
 
     </div>
