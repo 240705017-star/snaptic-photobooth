@@ -68,6 +68,11 @@
             box-shadow: 0 8px 20px -6px rgba(78, 19, 29, 0.14);
         }
     `;
+
+/* Fix dropdown filter z-index above animated cards */
+main .relative:has(button[aria-expanded]), main .relative:has([role='listbox']), main .relative:has(ul[class*='absolute']), main .relative:has(div[class*='absolute'][class*='rounded-']) { z-index: 45 !important; }
+#framesGrid, #katalog .grid { position: relative; z-index: 1 !important; }
+    ;
     document.head.appendChild(style);
 
     function loadScript(src) {
