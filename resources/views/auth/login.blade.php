@@ -195,14 +195,14 @@
                         Akses Cepat Demo
                     </p>
                     <div class="grid grid-cols-2 gap-2.5">
-                        <a href="{{ route('demo.login', 'user') }}"
-                           class="h-9 rounded-full bg-[#F7F3EC] border border-[#E7E2DA] text-xs font-medium text-[#141B34] hover:border-[#4E131D]/45 hover:text-[#4E131D] transition-colors flex items-center justify-center">
+                        <button type="button" onclick="fillDemoLogin('test@gmail.com', 'password')"
+                                class="h-9 rounded-full bg-[#F7F3EC] border border-[#E7E2DA] text-xs font-medium text-[#141B34] hover:border-[#4E131D]/45 hover:text-[#4E131D] transition-colors cursor-pointer">
                             User Demo
-                        </a>
-                        <a href="{{ route('demo.login', 'admin') }}"
-                           class="h-9 rounded-full bg-[#F7F3EC] border border-[#E7E2DA] text-xs font-medium text-[#141B34] hover:border-[#4E131D]/45 hover:text-[#4E131D] transition-colors flex items-center justify-center">
+                        </button>
+                        <button type="button" onclick="fillDemoLogin('admin@snaptic.id', 'password')"
+                                class="h-9 rounded-full bg-[#F7F3EC] border border-[#E7E2DA] text-xs font-medium text-[#141B34] hover:border-[#4E131D]/45 hover:text-[#4E131D] transition-colors cursor-pointer">
                             Admin Demo
-                        </a>
+                        </button>
                     </div>
                 </div>
 
@@ -238,6 +238,16 @@
                     emailEl.value = email;
                     pwdInput.value = pass;
                     emailEl.focus();
+                }
+            };
+                    window.fillDemoLogin = function (email, pass) {
+                const emailEl = document.getElementById('email');
+                const passEl = document.getElementById('password');
+                if (emailEl && passEl) {
+                    emailEl.value = email;
+                    passEl.value = pass;
+                    emailEl.dispatchEvent(new Event('input', { bubbles: true }));
+                    passEl.dispatchEvent(new Event('input', { bubbles: true }));
                 }
             };
         })();
