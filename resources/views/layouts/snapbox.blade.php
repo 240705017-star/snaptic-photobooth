@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Snaptic — Editorial Photobooth Studio')</title>
+    <title>@yield('title', 'Snaptic â€” Editorial Photobooth Studio')</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -185,7 +185,7 @@
             box-shadow: inset 0 0 90px rgba(20, 27, 52, 0.045);
         }
     </style>
-</head>
+<style>body{background-color:#F7F3EC!important;}</style></head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-[#4E131D] selection:text-[#F8F8F6] overflow-x-hidden">
 
     <!-- Clean Ivory & Burgundy Sticky Header -->
