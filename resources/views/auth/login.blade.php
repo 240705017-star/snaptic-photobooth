@@ -151,7 +151,7 @@
                     <!-- Email -->
                     <div>
                         <label for="email" class="block text-xs font-medium text-[#141B34] mb-1.5">Email</label>
-                        <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus
+                        <input id="email" type="email" name="email" value="" autocomplete="off" required autofocus
                                placeholder="kamu@email.com"
                                class="w-full h-11 px-4 rounded-xl bg-[#F7F3EC]/65 border border-[#E7E2DA] text-sm text-[#141B34] placeholder-[#36454F]/45 focus:outline-none focus:bg-[#FFFFFF] focus:border-[#4E131D] focus:ring-2 focus:ring-[#4E131D]/15 transition-all">
                     </div>

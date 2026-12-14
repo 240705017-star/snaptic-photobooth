@@ -13,28 +13,18 @@ class DatabaseSeeder extends Seeder
     {
         User::whereIn('email', ['test@gmail.com', 'admin@snaptic.id'])->delete();
 
-        $userData = [
-            'name' => 'User Snaptic',
-            'password' => Hash::make('123456789'),
-        ];
-        if (Schema::hasColumn('users', 'role')) {
-            $userData['role'] = 'user';
-        }
-        if (Schema::hasColumn('users', 'is_admin')) {
-            $userData['is_admin'] = false;
-        }
-        User::updateOrCreate(['email' => 'user@gmail.com'], $userData);
+        $user = User::firstOrNew(['email' => 'user@gmail.com']);
+        $user->name = 'User Snaptic';
+        $user->password = Hash::make('123456789');
+        if (Schema::hasColumn('users', 'role')) $user->role = 'user';
+        if (Schema::hasColumn('users', 'is_admin')) $user->is_admin = false;
+        $user->save();
 
-        $adminData = [
-            'name' => 'Admin Snaptic',
-            'password' => Hash::make('123456789'),
-        ];
-        if (Schema::hasColumn('users', 'role')) {
-            $adminData['role'] = 'admin';
-        }
-        if (Schema::hasColumn('users', 'is_admin')) {
-            $adminData['is_admin'] = true;
-        }
-        User::updateOrCreate(['email' => 'admin@gmail.com'], $adminData);
+        $admin = User::firstOrNew(['email' => 'admin@gmail.com']);
+        $admin->name = 'Admin Snaptic';
+        $admin->password = Hash::make('123456789');
+        if (Schema::hasColumn('users', 'role')) $admin->role = 'admin';
+        if (Schema::hasColumn('users', 'is_admin')) $admin->is_admin = true;
+        $admin->save();
     }
 }
