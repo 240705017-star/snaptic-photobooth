@@ -1,4 +1,4 @@
-<section id="faq" class="max-w-4xl mx-auto px-6 pb-12">
+<section id="faq" class="max-w-4xl mx-auto px-6 pb-12 snaptic-band-recessed">
     <div class="text-center mb-10">
         <p class="font-mono text-[10px] font-medium uppercase tracking-[0.25em] text-[#4E131D] mb-2">Panduan Studio</p>
         <h2 class="text-3xl font-semibold text-[#141B34]">Pertanyaan Umum</h2>

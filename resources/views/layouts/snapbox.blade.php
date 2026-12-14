@@ -108,6 +108,12 @@
             transform: rotate(360deg) scale(0.92);
             transition-duration: 0.3s;
         }
+            .snaptic-band-recessed {
+            background: linear-gradient(180deg, #EDE9E2 0%, #F2EFE9 18%, #F2EFE9 82%, #EDE9E2 100%);
+            box-shadow: inset 0 14px 28px -16px rgba(20, 27, 52, 0.09), inset 0 -14px 28px -16px rgba(20, 27, 52, 0.09);
+            border-top: 1px solid rgba(231, 226, 218, 0.9);
+            border-bottom: 1px solid rgba(231, 226, 218, 0.9);
+        }
     </style>
     @stack('styles')
     <style>
@@ -144,6 +150,12 @@
             transform: rotate(360deg) scale(0.92);
             transition-duration: 0.3s;
         }
+            .snaptic-band-recessed {
+            background: linear-gradient(180deg, #EDE9E2 0%, #F2EFE9 18%, #F2EFE9 82%, #EDE9E2 100%);
+            box-shadow: inset 0 14px 28px -16px rgba(20, 27, 52, 0.09), inset 0 -14px 28px -16px rgba(20, 27, 52, 0.09);
+            border-top: 1px solid rgba(231, 226, 218, 0.9);
+            border-bottom: 1px solid rgba(231, 226, 218, 0.9);
+        }
     </style>
     <style>
         .snaptic-navbar-shadow {
@@ -159,6 +171,12 @@
         .group:active .snaptic-logo-spin {
             transform: rotate(360deg) scale(0.92);
             transition-duration: 0.3s;
+        }
+            .snaptic-band-recessed {
+            background: linear-gradient(180deg, #EDE9E2 0%, #F2EFE9 18%, #F2EFE9 82%, #EDE9E2 100%);
+            box-shadow: inset 0 14px 28px -16px rgba(20, 27, 52, 0.09), inset 0 -14px 28px -16px rgba(20, 27, 52, 0.09);
+            border-top: 1px solid rgba(231, 226, 218, 0.9);
+            border-bottom: 1px solid rgba(231, 226, 218, 0.9);
         }
     </style>
 </head>

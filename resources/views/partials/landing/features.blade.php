@@ -1,5 +1,5 @@
-<section id="pengalaman" class="max-w-7xl mx-auto px-6 pb-24">
-    <div class="rounded-[2.25rem] bg-[#FFF8F0] border border-[#E7E2DA] p-8 sm:p-12">
+<section id="pengalaman" class="max-w-7xl mx-auto px-6 pb-24 snaptic-band-recessed">
+    <div class="bg-transparent p-8 sm:p-12">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
                 <p class="font-mono text-[10px] font-medium uppercase tracking-[0.25em] text-[#4E131D] mb-2">Keunggulan Studio</p>
