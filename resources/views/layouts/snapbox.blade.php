@@ -185,7 +185,7 @@
             box-shadow: inset 0 0 90px rgba(20, 27, 52, 0.045);
         }
     </style>
-<style>body{background-color:#F7F3EC!important;}</style></head>
+</head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-[#4E131D] selection:text-[#F8F8F6] overflow-x-hidden">
 
     <!-- Clean Ivory & Burgundy Sticky Header -->

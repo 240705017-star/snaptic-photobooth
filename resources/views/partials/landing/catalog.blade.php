@@ -43,7 +43,7 @@
 
             <div class="group flex flex-col">
                 <a href="{{ auth()->check() ? route('photobooth.booth', ['frame_id' => $frame->id]) : route('login') }}"
-                   class="relative aspect-[4/4.3] rounded-2xl bg-[#FFFFFF] border border-[#E7E2DA] shadow-[0_10px_28px_-6px_rgba(20,27,52,0.09),0_2px_6px_rgba(78,19,29,0.04)] hover:shadow-[0_18px_36px_-8px_rgba(20,27,52,0.14),0_4px_12px_rgba(78,19,29,0.08)] transition-all duration-300 overflow-hidden mb-3.5 flex items-center justify-center p-5">
+                   class="relative aspect-[4/4.3] rounded-2xl bg-[#F7F3EC] border border-[#E7E2DA] shadow-[0_10px_28px_-6px_rgba(20,27,52,0.09),0_2px_6px_rgba(78,19,29,0.04)] hover:shadow-[0_18px_36px_-8px_rgba(20,27,52,0.14),0_4px_12px_rgba(78,19,29,0.08)] transition-all duration-300 overflow-hidden mb-3.5 flex items-center justify-center p-5">
                     @if($resolvedImg)
                         <img src="{{ $resolvedImg }}"
                              alt="{{ $frame->name }}" loading="lazy"
