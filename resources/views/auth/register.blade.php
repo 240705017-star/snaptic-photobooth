@@ -50,7 +50,7 @@
             transition-duration: 0.3s;
         }
     </style>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://unpkg.com" crossorigin><link rel="preload" as="script" href="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"><link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"><link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"><link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://unpkg.com" crossorigin><script defer src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script><script defer src="{{ asset('js/snaptic-motion.js') }}?v=2026"></script>
 </head>
 <body class="snaptic-canvas min-h-screen text-[#36454F] font-sans antialiased flex flex-col">
 
@@ -243,6 +243,5 @@
             });
         });
     </script>
-    <script src="{{ asset('js/snaptic-motion.js') }}?v=2026"></script>
-</body>
+    </body>
 </html>

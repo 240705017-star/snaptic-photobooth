@@ -1,379 +1,118 @@
-(function () {
-    if (window.__snapticMotionInit) return;
-    window.__snapticMotionInit = true;
+(function(){
+if(window.__snapticInit)return;window.__snapticInit=true;
+const s=document.createElement('style');
+s.textContent=`html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.snaptic-wmask{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}.snaptic-w{display:inline-block;will-change:transform,opacity}.snaptic-ripple{position:fixed;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:9999px;border:1.5px solid rgba(78,19,29,.55);background:radial-gradient(circle,rgba(254,215,184,.4) 0%,transparent 70%);pointer-events:none;z-index:9999}.snaptic-mag{position:relative;overflow:hidden;will-change:transform}.snaptic-mag::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.26) 50%,transparent 75%);transform:translate3d(-120%,0,0);transition:transform .55s cubic-bezier(.22,1,.36,1);pointer-events:none}.snaptic-mag:hover::after{transform:translate3d(120%,0,0)}.snaptic-mag svg{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}.snaptic-mag:hover svg:first-child{transform:rotate(90deg) scale(1.1)}.snaptic-mag:hover svg:last-child:not(:first-child){transform:translate3d(4px,0,0)}#framesGrid,#katalog .grid{position:relative;z-index:1}`;
+document.head.appendChild(s);
 
-    const style = document.createElement('style');
-    style.textContent = `
-        html.lenis, html.lenis body { height: auto; }
-        .lenis.lenis-smooth { scroll-behavior: auto !important; }
-        .snaptic-word-mask { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.08em; margin-bottom: -0.08em; }
-        .snaptic-word { display: inline-block; will-change: transform, opacity; }
-        @keyframes snapticWordIn {
-            from { opacity: 0; transform: translate3d(0, 110%, 0); }
-            to { opacity: 1; transform: translate3d(0, 0, 0); }
-        }
-        @keyframes snapticFadeUp {
-            from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.985); }
-            to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-        }
-        .snaptic-anim-word {
-            animation: snapticWordIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
-        }
-        .snaptic-anim-item {
-            animation: snapticFadeUp 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
-        }
-        .snaptic-click-ripple {
-            position: fixed;
-            width: 26px;
-            height: 26px;
-            margin-left: -13px;
-            margin-top: -13px;
-            border-radius: 9999px;
-            border: 1.5px solid rgba(78, 19, 29, 0.58);
-            background: radial-gradient(circle, rgba(254, 215, 184, 0.42) 0%, transparent 72%);
-            pointer-events: none;
-            z-index: 9999;
-            will-change: transform, opacity;
-        }
-        .snaptic-save-toast {
-            position: fixed;
-            inset: 0;
-            z-index: 9998;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba(20, 27, 52, 0.28);
-            backdrop-filter: blur(4px);
-            pointer-events: none;
-        }
-        .snaptic-mag-btn {
-            position: relative;
-            overflow: hidden;
-            will-change: transform;
-            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
-        }
-        .snaptic-mag-btn::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.28) 50%, transparent 75%);
-            transform: translate3d(-120%, 0, 0);
-            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-            pointer-events: none;
-        }
-        .snaptic-mag-btn:hover::after {
-            transform: translate3d(120%, 0, 0);
-        }
-        .snaptic-mag-btn svg {
-            transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-        .snaptic-mag-btn:hover svg:first-child {
-            transform: rotate(90deg) scale(1.12);
-        }
-        .snaptic-mag-btn:hover svg:last-child:not(:first-child) {
-            transform: translate3d(4px, 0, 0);
-        }
-        .snaptic-pill-hover {
-            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.22s ease, box-shadow 0.22s ease;
-            will-change: transform;
-        }
-        .snaptic-pill-hover:hover {
-            transform: translate3d(0, -2px, 0) scale(1.02);
-            border-color: rgba(78, 19, 29, 0.38);
-            box-shadow: 0 8px 20px -6px rgba(78, 19, 29, 0.14);
-        }
-        .snaptic-card-hover {
-            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
-            will-change: transform;
-        }
-        .snaptic-card-hover:hover {
-            transform: translate3d(0, -4px, 0) scale(1.008);
-        }
-        #framesGrid, #katalog .grid { position: relative; z-index: 1; }
-    `;
-    document.head.appendChild(style);
-
-    const io = ('IntersectionObserver' in window) ? new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            const el = entry.target;
-            io.unobserve(el);
-            if (el.dataset.snapticRole === 'heading') {
-                el.querySelectorAll('.snaptic-word').forEach((w, idx) => {
-                    w.style.animationDelay = `${idx * 45}ms`;
-                    w.classList.add('snaptic-anim-word');
-                });
-            } else {
-                el.style.animationDelay = `${el.dataset.snapticDelay || 0}ms`;
-                el.classList.add('snaptic-anim-item');
-            }
-        });
-    }, { threshold: 0.06, rootMargin: '0px 0px -20px 0px' }) : null;
-
-    function splitHeadingWords(el) {
-        if (el.dataset.wordsSplit || el.closest('#snaptic-splash')) return;
-        el.dataset.wordsSplit = '1';
-        const wrapTextNode = (node) => {
-            const text = node.nodeValue;
-            if (!text || !text.trim()) return;
-            const frag = document.createDocumentFragment();
-            text.split(/(\s+)/).forEach(part => {
-                if (!part) return;
-                if (/^\s+$/.test(part)) {
-                    frag.appendChild(document.createTextNode(part));
-                } else {
-                    const mask = document.createElement('span');
-                    mask.className = 'snaptic-word-mask';
-                    const word = document.createElement('span');
-                    word.className = 'snaptic-word';
-                    word.textContent = part;
-                    mask.appendChild(word);
-                    frag.appendChild(mask);
-                }
+let lenis=null;
+function splitWords(el){
+    if(el.dataset.ws||el.closest('#snaptic-splash'))return;el.dataset.ws='1';
+    const walk=n=>{
+        if(n.nodeType===3&&n.nodeValue.trim()){
+            const f=document.createDocumentFragment();
+            n.nodeValue.split(/(\s+)/).forEach(p=>{
+                if(!p)return;
+                if(/^\s+$/.test(p))f.appendChild(document.createTextNode(p));
+                else{const m=document.createElement('span');m.className='snaptic-wmask';const w=document.createElement('span');w.className='snaptic-w';w.textContent=p;m.appendChild(w);f.appendChild(m);}
             });
-            node.parentNode.replaceChild(frag, node);
-        };
-        const walk = (node) => {
-            if (node.nodeType === Node.TEXT_NODE) wrapTextNode(node);
-            else if (node.nodeType === Node.ELEMENT_NODE && node.tagName !== 'BR') Array.from(node.childNodes).forEach(walk);
-        };
-        walk(el);
+            n.parentNode.replaceChild(f,n);
+        }else if(n.nodeType===1&&n.tagName!=='BR')Array.from(n.childNodes).forEach(walk);
+    };walk(el);
+}
+
+function run(root=document){
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+
+    // 1. Lenis Smooth Scroll
+    if(window.Lenis&&!lenis){
+        lenis=new Lenis({lerp:0.088,smoothWheel:true,wheelMultiplier:0.95});
+        document.querySelectorAll('a[href*="#"]').forEach(a=>a.addEventListener('click',e=>{
+            const u=new URL(a.href,location.origin);
+            if(u.pathname===location.pathname&&u.hash){const t=document.querySelector(u.hash);if(t){e.preventDefault();lenis.scrollTo(t,{offset:-88,duration:1});}}
+        }));
     }
 
-    function runInstantAnimations(root = document) {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-        // 1. Pastikan dropdown filter selalu di lapisan paling atas
-        root.querySelectorAll('main button').forEach(btn => {
-            if ((btn.textContent || '').includes('Semua Tata Letak') || btn.hasAttribute('aria-expanded')) {
-                const wrapper = btn.closest('.relative');
-                if (wrapper) {
-                    wrapper.style.position = 'relative';
-                    wrapper.style.zIndex = '45';
-                }
-            }
+    // 2. GSAP + ScrollTrigger (Judul per kata & konten masuk 1-per-1)
+    if(window.gsap&&window.ScrollTrigger){
+        gsap.registerPlugin(ScrollTrigger);
+        if(lenis&&!window.__lenisBound){
+            window.__lenisBound=true;
+            lenis.on('scroll',ScrollTrigger.update);
+            gsap.ticker.add(t=>lenis.raf(t*1000));
+            gsap.ticker.lagSmoothing(0);
+        }
+        root.querySelectorAll('h1,h2').forEach(h=>{
+            if(h.dataset.gh||h.closest('#snaptic-splash')||h.closest('header'))return;h.dataset.gh='1';
+            splitWords(h);
+            const w=h.querySelectorAll('.snaptic-w');if(!w.length)return;
+            const vis=h.getBoundingClientRect().top<window.innerHeight*0.95;
+            gsap.fromTo(w,{yPercent:112,opacity:0},Object.assign({yPercent:0,opacity:1,duration:0.65,stagger:0.045,ease:'power3.out',clearProps:'transform'},vis?{}:{scrollTrigger:{trigger:h,start:'top 92%',once:true}}));
         });
-
-        // 2. Judul per kata (langsung jalan saat masuk halaman)
-        root.querySelectorAll('h1, h2').forEach(heading => {
-            if (heading.dataset.headingDone || heading.closest('#snaptic-splash') || heading.closest('header')) return;
-            heading.dataset.headingDone = '1';
-            splitHeadingWords(heading);
-            const words = heading.querySelectorAll('.snaptic-word');
-            if (!words.length) return;
-            const inViewNow = heading.getBoundingClientRect().top < window.innerHeight * 0.96;
-            if (inViewNow || !io) {
-                words.forEach((w, idx) => {
-                    w.style.animationDelay = `${idx * 45}ms`;
-                    w.classList.add('snaptic-anim-word');
-                });
-            } else {
-                heading.dataset.snapticRole = 'heading';
-                io.observe(heading);
-            }
-        });
-
-        // 3. Stagger elemen paragraf, form, dan tombol utama
-        ['main section', 'form', '.max-w-7xl', '.max-w-md'].forEach(sel => {
-            root.querySelectorAll(sel).forEach(container => {
-                if (container.dataset.staggerDone || container.closest('#snaptic-splash')) return;
-                const items = Array.from(container.querySelectorAll(':scope > p, :scope > div > p, :scope > div > div > p, :scope > .space-y-4 > div, :scope > .space-y-5 > div, :scope > .space-y-3 > details, :scope > div > .flex-wrap, :scope > button[type="submit"], :scope > div > button[type="submit"]'))
-                    .filter(el => !el.closest('#snaptic-splash') && el.offsetHeight > 0);
-                if (!items.length) return;
-                container.dataset.staggerDone = '1';
-                items.forEach((el, idx) => {
-                    const delay = (idx % 6) * 55;
-                    const inViewNow = el.getBoundingClientRect().top < window.innerHeight * 0.96;
-                    if (inViewNow || !io) {
-                        el.style.animationDelay = `${delay}ms`;
-                        el.classList.add('snaptic-anim-item');
-                    } else {
-                        el.dataset.snapticDelay = String(delay);
-                        io.observe(el);
-                    }
-                });
+        ['main section','form','.max-w-7xl','.max-w-md','.max-w-3xl','.max-w-4xl'].forEach(sel=>{
+            root.querySelectorAll(sel).forEach(box=>{
+                if(box.dataset.gs||box.closest('#snaptic-splash'))return;
+                const items=Array.from(box.querySelectorAll(':scope>div>.inline-flex.rounded-full,:scope>.inline-flex.rounded-full,:scope>p,:scope>div>p,:scope>div>div>p,:scope>.space-y-4>div,:scope>.space-y-5>div,:scope>.space-y-3>details,:scope>div>.flex-wrap,:scope>button[type="submit"],:scope>div>button[type="submit"]')).filter(e=>!e.closest('#snaptic-splash')&&e.offsetHeight>0);
+                if(!items.length)return;box.dataset.gs='1';
+                const vis=box.getBoundingClientRect().top<window.innerHeight*0.94;
+                gsap.fromTo(items,{y:18,opacity:0},Object.assign({y:0,opacity:1,duration:0.55,stagger:0.065,ease:'power2.out',clearProps:'transform'},vis?{}:{scrollTrigger:{trigger:box,start:'top 92%',once:true}}));
             });
         });
+        ScrollTrigger.refresh();
+    }
 
-        // 4. Kartu (muncul berurutan + hover lift)
-        const cards = Array.from(new Set(root.querySelectorAll('.luxury-card, .frame-card, #katalog .grid > div, #pengalaman .grid > div, .grid > .group, .rounded-3xl.bg-\\[\\#FFFFFF\\], .rounded-2xl.bg-\\[\\#FFFFFF\\]')))
-            .filter(c => !c.closest('header') && !c.closest('#snaptic-splash'));
-        cards.forEach((card, i) => {
-            if (card.dataset.cardDone) return;
-            card.dataset.cardDone = '1';
-            card.classList.add('snaptic-card-hover');
-            const delay = (i % 4) * 65;
-            const inViewNow = card.getBoundingClientRect().top < window.innerHeight * 0.96;
-            if (inViewNow || !io) {
-                card.style.animationDelay = `${delay}ms`;
-                card.classList.add('snaptic-anim-item');
-            } else {
-                card.dataset.snapticDelay = String(delay);
-                io.observe(card);
-            }
+    // 3. Motion (Animasi masuk card & hover layout pindah dengan halus)
+    const mA=window.Motion&&window.Motion.animate, mV=window.Motion&&window.Motion.inView;
+    if(mA){
+        Array.from(new Set(root.querySelectorAll('.luxury-card,.frame-card,#katalog .grid>div,#pengalaman .grid>div,.grid>.group,.rounded-3xl.bg-\\[\\#FFFFFF\\],.rounded-2xl.bg-\\[\\#FFFFFF\\]'))).filter(c=>!c.closest('header')&&!c.closest('#snaptic-splash')).forEach((card,i)=>{
+            if(card.dataset.mc)return;card.dataset.mc='1';
+            const vis=card.getBoundingClientRect().top<window.innerHeight*0.95;
+            const enter=()=>mA(card,{opacity:[0,1],transform:['translate3d(0,20px,0) scale(.975)','translate3d(0,0,0) scale(1)']},{duration:0.48,delay:(i%4)*0.06,easing:[0.22,1,0.36,1]});
+            if(vis||!mV)enter();else{card.style.opacity='0';mV(card,enter,{amount:0.1});}
+            card.addEventListener('mouseenter',()=>mA(card,{transform:'translate3d(0,-4px,0) scale(1.008)'},{duration:0.24,easing:[0.22,1,0.36,1]}));
+            card.addEventListener('mouseleave',()=>mA(card,{transform:'translate3d(0,0,0) scale(1)'},{duration:0.28,easing:[0.22,1,0.36,1]}));
         });
 
-        // 5. Magnetic Hover & Shimmer pada semua tombol
-        root.querySelectorAll('a.rounded-full, button.rounded-full, a.btn-burgundy, button[type="submit"], .slot-pill').forEach(btn => {
-            if (btn.dataset.magBound || btn.closest('#snaptic-splash')) return;
-            btn.dataset.magBound = '1';
-            btn.classList.add('snaptic-mag-btn');
-
-            btn.addEventListener('mousemove', e => {
-                const rect = btn.getBoundingClientRect();
-                const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.14;
-                const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.18;
-                btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${(dy - 2).toFixed(1)}px, 0) scale(1.025)`;
-            }, { passive: true });
-
-            btn.addEventListener('mouseleave', () => {
-                btn.style.transform = 'translate3d(0, 0, 0) scale(1)';
-            });
-        });
-
-        // 6. Hover lift pada badge, pill & input
-        root.querySelectorAll('main .inline-flex.rounded-full, main input[type="text"], main input[type="email"], main input[type="password"], main select').forEach(el => {
-            if (el.matches('a, button') || el.closest('#snaptic-splash')) return;
-            el.classList.add('snaptic-pill-hover');
-        });
-
-        // 7. Navbar gliding pill
-        const navList = document.getElementById('snaptic-nav-list');
-        const navGlide = document.getElementById('snaptic-nav-glide');
-        const navItems = navList ? navList.querySelectorAll('[data-nav-item]') : [];
-        if (navList && navGlide && navItems.length && !navList.dataset.glideBound) {
-            navList.dataset.glideBound = '1';
-            navGlide.style.transition = 'transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), width 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease';
-            navItems.forEach(item => {
-                item.addEventListener('mouseenter', () => {
-                    navGlide.style.opacity = '1';
-                    navGlide.style.width = `${item.offsetWidth}px`;
-                    navGlide.style.transform = `translate3d(${item.offsetLeft}px, 0, 0)`;
-                });
-            });
-            navList.addEventListener('mouseleave', () => { navGlide.style.opacity = '0'; });
+        // Hover Layout Glide pada Navbar
+        const nl=document.getElementById('snaptic-nav-list'), ng=document.getElementById('snaptic-nav-glide');
+        if(nl&&ng&&!nl.dataset.gb){
+            nl.dataset.gb='1';
+            nl.querySelectorAll('[data-nav-item]').forEach(it=>it.addEventListener('mouseenter',()=>mA(ng,{opacity:1,transform:`translate3d(${it.offsetLeft}px,0,0)`,width:`${it.offsetWidth}px`},{duration:0.24,easing:[0.22,1,0.36,1]})));
+            nl.addEventListener('mouseleave',()=>mA(ng,{opacity:0},{duration:0.18}));
         }
 
-        // 8. Grid shared layout highlight
-        root.querySelectorAll('main .grid').forEach(grid => {
-            const children = Array.from(grid.children).filter(el => el.offsetHeight > 40);
-            if (children.length < 2 || grid.dataset.glideGrid) return;
-            grid.dataset.glideGrid = '1';
-            grid.classList.add('relative');
+        // Hover Layout Glide pada seluruh Grid (pindah halus antar card)
+        root.querySelectorAll('main .grid').forEach(g=>{
+            const kids=Array.from(g.children).filter(e=>e.offsetHeight>40);
+            if(kids.length<2||g.dataset.gg)return;g.dataset.gg='1';g.classList.add('relative');
+            const pill=document.createElement('div');
+            pill.className='pointer-events-none absolute top-0 left-0 rounded-3xl bg-[#4E131D]/[0.05] ring-1 ring-[#4E131D]/15 opacity-0 -z-10';
+            g.appendChild(pill);
+            kids.forEach(c=>c.addEventListener('mouseenter',()=>mA(pill,{opacity:1,transform:`translate3d(${c.offsetLeft-6}px,${c.offsetTop-6}px,0)`,width:`${c.offsetWidth+12}px`,height:`${c.offsetHeight+12}px`},{duration:0.28,easing:[0.22,1,0.36,1]})));
+            g.addEventListener('mouseleave',()=>mA(pill,{opacity:0},{duration:0.18}));
+        });
 
-            const glowPill = document.createElement('div');
-            glowPill.setAttribute('aria-hidden', 'true');
-            glowPill.className = 'pointer-events-none absolute top-0 left-0 rounded-3xl bg-[#4E131D]/[0.045] ring-1 ring-[#4E131D]/15 opacity-0 -z-10';
-            glowPill.style.transition = 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), width 0.3s cubic-bezier(0.22, 1, 0.36, 1), height 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease';
-            grid.appendChild(glowPill);
-
-            children.forEach(cell => {
-                cell.addEventListener('mouseenter', () => {
-                    glowPill.style.opacity = '1';
-                    glowPill.style.width = `${cell.offsetWidth + 12}px`;
-                    glowPill.style.height = `${cell.offsetHeight + 12}px`;
-                    glowPill.style.transform = `translate3d(${cell.offsetLeft - 6}px, ${cell.offsetTop - 6}px, 0)`;
-                });
-            });
-            grid.addEventListener('mouseleave', () => { glowPill.style.opacity = '0'; });
+        // Magnetic Hover pada semua tombol
+        root.querySelectorAll('a.rounded-full,button.rounded-full,a.btn-burgundy,button[type="submit"],.slot-pill').forEach(b=>{
+            if(b.dataset.mb||b.closest('#snaptic-splash'))return;b.dataset.mb='1';b.classList.add('snaptic-mag');
+            b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate3d(${((e.clientX-(r.left+r.width/2))*0.14).toFixed(1)}px,${((e.clientY-(r.top+r.height/2))*0.18-2).toFixed(1)}px,0) scale(1.025)`;},{passive:true});
+            b.addEventListener('mouseleave',()=>mA(b,{transform:'translate3d(0,0,0) scale(1)'},{duration:0.34,easing:[0.34,1.56,0.64,1]}));
         });
     }
 
-    // Jalankan seketika saat DOM siap (tanpa menunggu CDN)
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => runInstantAnimations(document), { once: true });
-    } else {
-        runInstantAnimations(document);
-    }
-
-    window.addEventListener('pageshow', () => runInstantAnimations(document));
-
-    // Pantau perubahan DOM dinamis (misalnya saat filter katalog/frame dimuat)
-    const startObserver = () => {
-        if (!document.body || window.__snapticObserver) return;
-        let timer = null;
-        window.__snapticObserver = new MutationObserver(() => {
-            clearTimeout(timer);
-            timer = setTimeout(() => runInstantAnimations(document), 50);
-        });
-        window.__snapticObserver.observe(document.body, { childList: true, subtree: true });
-    };
-    if (document.body) startObserver();
-    else document.addEventListener('DOMContentLoaded', startObserver, { once: true });
-
-    // Efek klik ripple & feedback simpan ke galeri (native Web Animations API)
-    document.addEventListener('pointerdown', e => {
-        const ripple = document.createElement('span');
-        ripple.className = 'snaptic-click-ripple';
-        ripple.style.left = `${e.clientX}px`;
-        ripple.style.top = `${e.clientY}px`;
-        document.body.appendChild(ripple);
-        if (ripple.animate) {
-            ripple.animate([
-                { transform: 'scale(0.35)', opacity: 0.88 },
-                { transform: 'scale(2.5)', opacity: 0 }
-            ], { duration: 450, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }).onfinish = () => ripple.remove();
-        } else {
-            setTimeout(() => ripple.remove(), 420);
+    // Pastikan dropdown filter di atas kartu
+    root.querySelectorAll('main button').forEach(b=>{
+        if((b.textContent||'').includes('Semua Tata Letak')||b.hasAttribute('aria-expanded')){
+            const w=b.closest('.relative');if(w){w.style.position='relative';w.style.zIndex='45';}
         }
-
-        const clickable = e.target.closest('a, button, summary, label[for]');
-        if (clickable) {
-            if (clickable.animate) {
-                clickable.animate([
-                    { transform: 'scale(1)' },
-                    { transform: 'scale(0.95)' },
-                    { transform: 'scale(1)' }
-                ], { duration: 240, easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)' });
-            }
-            const labelTxt = (clickable.textContent || '').toLowerCase();
-            if (labelTxt.includes('simpan') && (labelTxt.includes('galeri') || labelTxt.includes('hasil') || labelTxt.includes('foto') || clickable.id?.toLowerCase().includes('save'))) {
-                showLuxurySaveFeedback();
-            }
-        }
-    }, { passive: true });
-
-    function showLuxurySaveFeedback() {
-        if (document.getElementById('snaptic-save-feedback')) return;
-        const overlay = document.createElement('div');
-        overlay.id = 'snaptic-save-feedback';
-        overlay.className = 'snaptic-save-toast';
-        overlay.innerHTML = `
-            <div class="px-6 py-4 rounded-3xl bg-[#FFFFFF] border border-[#E7E2DA] shadow-[0_24px_60px_rgba(20,27,52,0.24)] flex items-center gap-3.5">
-                <span class="w-9 h-9 rounded-full bg-[#4E131D] text-[#FFFFFF] flex items-center justify-center ring-1 ring-[#FFFFFF]/25">
-                    <svg class="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="9" stroke-opacity="0.25"/><path d="M21 12a9 9 0 00-9-9" stroke-linecap="round"/>
-                    </svg>
-                </span>
-                <div>
-                    <p class="font-mono text-[9px] uppercase tracking-[0.22em] text-[#4E131D]">Snaptic Archive</p>
-                    <p class="font-serif italic text-base text-[#141B34]">Menyimpan ke Galeri...</p>
-                </div>
-            </div>
-        `;
-        document.body.appendChild(overlay);
-        if (overlay.animate) {
-            overlay.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 });
-            overlay.firstElementChild.animate([
-                { transform: 'translate3d(0, 14px, 0) scale(0.94)' },
-                { transform: 'translate3d(0, 0, 0) scale(1)' }
-            ], { duration: 300, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
-        }
-        setTimeout(() => overlay.remove(), 4500);
-    }
-
-    // Muat Lenis & GSAP Parallax di latar belakang secara non-blocking
-    function loadOptional(src, cb) {
-        const s = document.createElement('script');
-        s.src = src;
-        s.async = true;
-        s.onload = cb;
-        document.head.appendChild(s);
-    }
-    loadOptional('https://unpkg.com/lenis@1.1.20/dist/lenis.min.js', () => {
-        if (!window.Lenis) return;
-        const lenis = new Lenis({ lerp: 0.09, smoothWheel: true, wheelMultiplier: 0.95 });
-        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
-        requestAnimationFrame(raf);
     });
+}
+
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>run(document),{once:true});else run(document);
+window.addEventListener('pageshow',()=>run(document));
+new MutationObserver(()=>{clearTimeout(window.__st);window.__st=setTimeout(()=>run(document),60);}).observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener('pointerdown',e=>{
+    const mA=window.Motion&&window.Motion.animate, r=document.createElement('span');
+    r.className='snaptic-ripple';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.appendChild(r);
+    if(mA)mA(r,{transform:['scale(.35)','scale(2.5)'],opacity:[.88,0]},{duration:0.45}).finished.then(()=>r.remove());else setTimeout(()=>r.remove(),400);
+},{passive:true});
 })();
