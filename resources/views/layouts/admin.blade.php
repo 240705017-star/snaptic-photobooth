@@ -28,7 +28,7 @@
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background: radial-gradient(circle at top right, #2D0610 0%, #160207 48%, #0B0103 100%);
-            color: #F5F0E1;
+            color: #FCF6EC;
         }
         .luxury-card {
             background: linear-gradient(165deg, rgba(34, 4, 12, 0.88) 0%, rgba(16, 2, 6, 0.94) 100%);
@@ -39,12 +39,12 @@
         /* Penyelarasan otomatis elemen sub-halaman admin ke palet Snaptic Atelier */
         main h1 {
             font-family: 'Playfair Display', Georgia, serif !important;
-            color: #F5F0E1 !important;
+            color: #FCF6EC !important;
             letter-spacing: -0.015em;
         }
         main h2, main h3 {
             font-family: 'Playfair Display', Georgia, serif !important;
-            color: #F5F0E1 !important;
+            color: #FCF6EC !important;
         }
         main .bg-\[\#13161C\], main .bg-\[\#0E1015\], main .bg-\[\#0B0D11\] {
             background: linear-gradient(165deg, rgba(34, 4, 12, 0.88) 0%, rgba(16, 2, 6, 0.94) 100%) !important;
@@ -55,7 +55,7 @@
             border-color: rgba(229, 193, 133, 0.18) !important;
         }
         main .bg-\[\#D4FF33\] {
-            background: linear-gradient(90deg, #F5F0E1 0%, #EAD5B5 100%) !important;
+            background: linear-gradient(90deg, #FCF6EC 0%, #EAD5B5 100%) !important;
             color: #190208 !important;
             box-shadow: 0 6px 18px rgba(229, 193, 133, 0.22);
         }
@@ -74,12 +74,12 @@
             color-scheme: dark;
             background-color: #0B0103 !important;
             border-color: rgba(229, 193, 133, 0.28) !important;
-            color: #F5F0E1 !important;
+            color: #FCF6EC !important;
         }
         main select option,
         main select optgroup {
             background-color: #190208 !important;
-            color: #F5F0E1 !important;
+            color: #FCF6EC !important;
         }
         main input:focus, main select:focus, main textarea:focus {
             border-color: #E5C185 !important;
@@ -104,7 +104,7 @@
                     <span class="w-1.5 h-1.5 rounded-full bg-[#E5C185]"></span>
                 </span>
                 <div>
-                    <span class="font-serif italic text-xl font-bold text-[#F5F0E1] tracking-tight block leading-none">
+                    <span class="font-serif italic text-xl font-bold text-[#FCF6EC] tracking-tight block leading-none">
                         Snaptic
                     </span>
                     <span class="font-mono text-[9px] uppercase tracking-[0.26em] text-[#E5C185] block mt-1">
@@ -120,8 +120,8 @@
             <nav class="space-y-1.5 text-xs">
                 <a href="{{ route('admin.dashboard') }}"
                    class="flex items-center justify-between px-4 py-3 rounded-full transition {{ request()->routeIs('admin.dashboard')
-                       ? 'bg-[#190208] border border-[#E5C185]/50 text-[#F5F0E1] font-bold shadow-[0_8px_20px_rgba(0,0,0,0.5)]'
-                       : 'text-[#CBB8AE] hover:text-[#F5F0E1] hover:bg-[#190208]/50 border border-transparent' }}">
+                       ? 'bg-[#190208] border border-[#E5C185]/50 text-[#FCF6EC] font-bold shadow-[0_8px_20px_rgba(0,0,0,0.5)]'
+                       : 'text-[#CBB8AE] hover:text-[#FCF6EC] hover:bg-[#190208]/50 border border-transparent' }}">
                     <span>Dashboard</span>
                     @if(request()->routeIs('admin.dashboard'))
                         <span class="w-1.5 h-1.5 rounded-full bg-[#E5C185]"></span>
@@ -130,8 +130,8 @@
 
                 <a href="{{ route('admin.frames.index') }}"
                    class="flex items-center justify-between px-4 py-3 rounded-full transition {{ request()->routeIs('admin.frames.*')
-                       ? 'bg-[#190208] border border-[#E5C185]/50 text-[#F5F0E1] font-bold shadow-[0_8px_20px_rgba(0,0,0,0.5)]'
-                       : 'text-[#CBB8AE] hover:text-[#F5F0E1] hover:bg-[#190208]/50 border border-transparent' }}">
+                       ? 'bg-[#190208] border border-[#E5C185]/50 text-[#FCF6EC] font-bold shadow-[0_8px_20px_rgba(0,0,0,0.5)]'
+                       : 'text-[#CBB8AE] hover:text-[#FCF6EC] hover:bg-[#190208]/50 border border-transparent' }}">
                     <span>Kelola Frame</span>
                     @if(request()->routeIs('admin.frames.*'))
                         <span class="w-1.5 h-1.5 rounded-full bg-[#E5C185]"></span>
@@ -140,8 +140,8 @@
 
                 <a href="{{ route('admin.users') }}"
                    class="flex items-center justify-between px-4 py-3 rounded-full transition {{ request()->routeIs('admin.users')
-                       ? 'bg-[#190208] border border-[#E5C185]/50 text-[#F5F0E1] font-bold shadow-[0_8px_20px_rgba(0,0,0,0.5)]'
-                       : 'text-[#CBB8AE] hover:text-[#F5F0E1] hover:bg-[#190208]/50 border border-transparent' }}">
+                       ? 'bg-[#190208] border border-[#E5C185]/50 text-[#FCF6EC] font-bold shadow-[0_8px_20px_rgba(0,0,0,0.5)]'
+                       : 'text-[#CBB8AE] hover:text-[#FCF6EC] hover:bg-[#190208]/50 border border-transparent' }}">
                     <span>Pengguna</span>
                     @if(request()->routeIs('admin.users'))
                         <span class="w-1.5 h-1.5 rounded-full bg-[#E5C185]"></span>
@@ -150,8 +150,8 @@
 
                 <a href="{{ route('admin.photos') }}"
                    class="flex items-center justify-between px-4 py-3 rounded-full transition {{ request()->routeIs('admin.photos')
-                       ? 'bg-[#190208] border border-[#E5C185]/50 text-[#F5F0E1] font-bold shadow-[0_8px_20px_rgba(0,0,0,0.5)]'
-                       : 'text-[#CBB8AE] hover:text-[#F5F0E1] hover:bg-[#190208]/50 border border-transparent' }}">
+                       ? 'bg-[#190208] border border-[#E5C185]/50 text-[#FCF6EC] font-bold shadow-[0_8px_20px_rgba(0,0,0,0.5)]'
+                       : 'text-[#CBB8AE] hover:text-[#FCF6EC] hover:bg-[#190208]/50 border border-transparent' }}">
                     <span>Hasil Foto</span>
                     @if(request()->routeIs('admin.photos'))
                         <span class="w-1.5 h-1.5 rounded-full bg-[#E5C185]"></span>
@@ -173,7 +173,7 @@
         <!-- Link Kembali ke Mode Photobooth -->
         <div class="pt-6 border-t border-[#E5C185]/15">
             <a href="{{ route('frames.index') }}"
-               class="inline-flex items-center justify-center w-full py-2.5 px-4 rounded-full bg-[#190208] border border-[#E5C185]/35 text-[11px] font-semibold text-[#F5F0E1] hover:bg-gradient-to-r hover:from-[#F5F0E1] hover:to-[#EAD5B5] hover:text-[#190208] hover:border-transparent transition">
+               class="inline-flex items-center justify-center w-full py-2.5 px-4 rounded-full bg-[#190208] border border-[#E5C185]/35 text-[11px] font-semibold text-[#FCF6EC] hover:bg-gradient-to-r hover:from-[#FCF6EC] hover:to-[#EAD5B5] hover:text-[#190208] hover:border-transparent transition">
                 &larr; Mode Photobooth
             </a>
         </div>
@@ -185,7 +185,7 @@
             <!-- Top Micro Breadcrumb -->
             <div class="flex items-center justify-between pb-6 mb-8 border-b border-[#E5C185]/15">
                 <div class="font-mono text-[10px] uppercase tracking-[0.24em] text-[#CBB8AE]">
-                    Snaptic Atelier <span class="text-[#E5C185] mx-1.5">/</span> <span class="text-[#F5F0E1]">Control Room</span>
+                    Snaptic Atelier <span class="text-[#E5C185] mx-1.5">/</span> <span class="text-[#FCF6EC]">Control Room</span>
                 </div>
                 <div class="font-mono text-[10px] uppercase tracking-[0.2em] text-[#E5C185]">
                     {{ auth()->user()->name ?? 'Administrator' }}
@@ -193,7 +193,7 @@
             </div>
 
             @if(session('success'))
-                <div class="mb-7 bg-[#190208] border border-[#E5C185]/45 text-[#F5F0E1] px-5 py-3.5 rounded-2xl text-xs font-medium shadow-lg flex items-center gap-2.5">
+                <div class="mb-7 bg-[#190208] border border-[#E5C185]/45 text-[#FCF6EC] px-5 py-3.5 rounded-2xl text-xs font-medium shadow-lg flex items-center gap-2.5">
                     <span class="w-2 h-2 rounded-full bg-[#E5C185]"></span>
                     <span>{{ session('success') }}</span>
                 </div>

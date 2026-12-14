@@ -26,10 +26,10 @@
         :root {
             --bg-ivory: #F8F8F6;
             --surface-sand: #FFF8F0;
-            --ink-primary: #8B0000;
-            --accent-burgundy: #8B0000;
+            --ink-primary: #141B34;
+            --accent-burgundy: #4E131D;
             --accent-burgundy-hover: #581724;
-            --text-muted: #8B0000;
+            --text-muted: #36454F;
             --border-sand: #F7E7CE;
         }
         body {
@@ -109,7 +109,7 @@
             transition-duration: 0.3s;
         }
                                             body.snaptic-canvas {
-            background-color: #F5F0E1;
+            background-color: #F7F3EC;
             background-image:
                 radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.85) 0%, transparent 45%),
                 radial-gradient(circle at 82% 38%, rgba(235, 227, 215, 0.55) 0%, transparent 50%),
@@ -153,7 +153,7 @@
             transition-duration: 0.3s;
         }
                                             body.snaptic-canvas {
-            background-color: #F5F0E1;
+            background-color: #F7F3EC;
             background-image:
                 radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.85) 0%, transparent 45%),
                 radial-gradient(circle at 82% 38%, rgba(235, 227, 215, 0.55) 0%, transparent 50%),
@@ -177,7 +177,7 @@
             transition-duration: 0.3s;
         }
                                             body.snaptic-canvas {
-            background-color: #F5F0E1;
+            background-color: #F7F3EC;
             background-image:
                 radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.85) 0%, transparent 45%),
                 radial-gradient(circle at 82% 38%, rgba(235, 227, 215, 0.55) 0%, transparent 50%),
@@ -185,59 +185,59 @@
             box-shadow: inset 0 0 90px rgba(20, 27, 52, 0.045);
         }
     </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style>body,.font-sans,.font-serif{font-family:'Inter',sans-serif!important;}body{background-color:#F5F0E1!important;color:#8B0000;font-size:16px;}</style></head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-[#8B0000] selection:text-[#F8F8F6] overflow-x-hidden">
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#4E131D] selection:text-[#F8F8F6] overflow-x-hidden">
 
     <!-- Clean Ivory & Burgundy Sticky Header -->
         <!-- Floating Editorial Pill Navbar -->
         <!-- Clean 60-30-10 Editorial Navbar (White/Ivory + Charcoal/Navy + Burgundy/Gold) -->
-        <!-- Luxury Floating Clean Navbar (#FFFFFF + #F7E7CE + #8B0000 + #C8A45D + #8B0000) -->
+        <!-- Luxury Floating Clean Navbar (#FFFFFF + #F7E7CE + #4E131D + #C8A45D + #36454F) -->
     <header class="sticky top-0 z-50 pt-3.5 px-4 sm:px-6 pointer-events-none">
-        <div class="max-w-7xl mx-auto h-16 px-4 sm:px-6 rounded-full bg-[#FFFFFF]/95 backdrop-blur-md border border-[#8B0000] snaptic-navbar-shadow flex items-center justify-between gap-4 pointer-events-auto">
+        <div class="max-w-7xl mx-auto h-16 px-4 sm:px-6 rounded-full bg-[#FFFFFF]/95 backdrop-blur-md border border-[#E7E2DA] snaptic-navbar-shadow flex items-center justify-between gap-4 pointer-events-auto">
             <!-- Kiri: Brand / Logo (Playfair Display + Aksen Gold #C8A45D) -->
             <a href="{{ url('/') }}" class="inline-flex items-center gap-3 group shrink-0">
-                <span class="w-9 h-9 rounded-full bg-[#8B0000] flex items-center justify-center ring-1 ring-[#C8A45D]/60 group-hover:bg-[#6E0000] transition-colors duration-300">
+                <span class="w-9 h-9 rounded-full bg-[#4E131D] flex items-center justify-center ring-1 ring-[#C8A45D]/60 group-hover:bg-[#3A0D15] transition-colors duration-300">
                     <x-snaptic-icon name="aperture" class="w-4 h-4 text-[#C8A45D] snaptic-logo-spin" />
                 </span>
                 <span class="flex items-baseline gap-2">
-                    <span class="font-serif italic text-2xl font-medium tracking-tight text-[#8B0000]">Snaptic</span>
+                    <span class="font-serif italic text-2xl font-medium tracking-tight text-[#141B34]">Snaptic</span>
                     <span class="font-mono text-[9px] uppercase tracking-[0.28em] text-[#9E7B36] font-semibold hidden sm:inline">Studio</span>
                 </span>
             </a>
 
-            <!-- Tengah: Menu Utama Aplikasi (Font Inter, Ikon Minimalis #8B0000, Tanpa Garis Bawah) -->
+            <!-- Tengah: Menu Utama Aplikasi (Font Inter, Ikon Minimalis #36454F, Tanpa Garis Bawah) -->
             <nav class="hidden md:flex items-center gap-1.5 text-[14px] font-medium">
                 <a href="{{ url('/') }}"
-                   class="px-4 py-2 rounded-full inline-flex items-center gap-2 transition-all duration-300 {{ request()->is('/') ? 'bg-[#F5EFEA] text-[#8B0000] font-semibold' : 'text-[#8B0000] hover:text-[#8B0000] hover:bg-[#F5EFEA]/60' }}">
-                    <x-snaptic-icon name="home" class="w-4 h-4 {{ request()->is('/') ? 'text-[#8B0000]' : 'text-[#8B0000]' }}" />
+                   class="px-4 py-2 rounded-full inline-flex items-center gap-2 transition-all duration-300 {{ request()->is('/') ? 'bg-[#F5EFEA] text-[#4E131D] font-semibold' : 'text-[#36454F] hover:text-[#141B34] hover:bg-[#F5EFEA]/60' }}">
+                    <x-snaptic-icon name="home" class="w-4 h-4 {{ request()->is('/') ? 'text-[#4E131D]' : 'text-[#36454F]' }}" />
                     <span>Beranda</span>
                 </a>
 
                 <a href="{{ auth()->check() ? route('frames.index') : url('/#katalog') }}"
-                   class="px-4 py-2 rounded-full inline-flex items-center gap-2 transition-all duration-300 {{ request()->routeIs('frames.*') ? 'bg-[#F5EFEA] text-[#8B0000] font-semibold' : 'text-[#8B0000] hover:text-[#8B0000] hover:bg-[#F5EFEA]/60' }}">
-                    <x-snaptic-icon name="frames" class="w-4 h-4 {{ request()->routeIs('frames.*') ? 'text-[#8B0000]' : 'text-[#8B0000]' }}" />
+                   class="px-4 py-2 rounded-full inline-flex items-center gap-2 transition-all duration-300 {{ request()->routeIs('frames.*') ? 'bg-[#F5EFEA] text-[#4E131D] font-semibold' : 'text-[#36454F] hover:text-[#141B34] hover:bg-[#F5EFEA]/60' }}">
+                    <x-snaptic-icon name="frames" class="w-4 h-4 {{ request()->routeIs('frames.*') ? 'text-[#4E131D]' : 'text-[#36454F]' }}" />
                     <span>Katalog Frame</span>
                 </a>
 
                 <a href="{{ auth()->check() ? route('photobooth.booth') : route('login') }}"
-                   class="px-4 py-2 rounded-full inline-flex items-center gap-2 transition-all duration-300 {{ request()->routeIs('photobooth.*') ? 'bg-[#F5EFEA] text-[#8B0000] font-semibold' : 'text-[#8B0000] hover:text-[#8B0000] hover:bg-[#F5EFEA]/60' }}">
-                    <x-snaptic-icon name="camera" class="w-4 h-4 {{ request()->routeIs('photobooth.*') ? 'text-[#8B0000]' : 'text-[#8B0000]' }}" />
+                   class="px-4 py-2 rounded-full inline-flex items-center gap-2 transition-all duration-300 {{ request()->routeIs('photobooth.*') ? 'bg-[#F5EFEA] text-[#4E131D] font-semibold' : 'text-[#36454F] hover:text-[#141B34] hover:bg-[#F5EFEA]/60' }}">
+                    <x-snaptic-icon name="camera" class="w-4 h-4 {{ request()->routeIs('photobooth.*') ? 'text-[#4E131D]' : 'text-[#36454F]' }}" />
                     <span>Bilik Foto</span>
                 </a>
 
                 @auth
                     <a href="{{ route('gallery.index') }}"
-                       class="px-4 py-2 rounded-full inline-flex items-center gap-2 transition-all duration-300 {{ request()->routeIs('gallery.*') ? 'bg-[#F5EFEA] text-[#8B0000] font-semibold' : 'text-[#8B0000] hover:text-[#8B0000] hover:bg-[#F5EFEA]/60' }}">
-                        <x-snaptic-icon name="gallery" class="w-4 h-4 {{ request()->routeIs('gallery.*') ? 'text-[#8B0000]' : 'text-[#8B0000]' }}" />
+                       class="px-4 py-2 rounded-full inline-flex items-center gap-2 transition-all duration-300 {{ request()->routeIs('gallery.*') ? 'bg-[#F5EFEA] text-[#4E131D] font-semibold' : 'text-[#36454F] hover:text-[#141B34] hover:bg-[#F5EFEA]/60' }}">
+                        <x-snaptic-icon name="gallery" class="w-4 h-4 {{ request()->routeIs('gallery.*') ? 'text-[#4E131D]' : 'text-[#36454F]' }}" />
                         <span>Galeri Saya</span>
                     </a>
                 @endauth
             </nav>
 
-            <!-- Kanan: Tombol CTA Utama Burgundy (#8B0000) & Profil Pengguna -->
+            <!-- Kanan: Tombol CTA Utama Burgundy (#4E131D) & Profil Pengguna -->
             <div class="flex items-center gap-2.5 shrink-0">
                 <a href="{{ auth()->check() ? route('photobooth.booth') : route('login') }}"
-                   class="inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full bg-[#F5F0E1] text-[#8B0000] border border-[#8B0000] hover:bg-[#8B0000] hover:text-[#FFFFFF] text-[13px] font-medium hover:bg-[#6E0000] snaptic-cta-shadow">
+                   class="inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full bg-[#4E131D] text-[#FFFFFF] text-[13px] font-medium hover:bg-[#3A0D15] snaptic-cta-shadow">
                     <x-snaptic-icon name="plus" class="w-3.5 h-3.5 text-[#FFFFFF]" />
                     <span>Mulai Foto</span>
                 </a>
@@ -250,24 +250,24 @@
                             ->take(2)
                             ->implode('');
                     @endphp
-                    <div class="inline-flex items-center gap-1.5 p-1 pr-3 rounded-full bg-[#F5EFEA] border border-[#8B0000]">
-                        <span class="w-7 h-7 rounded-full bg-[#8B0000] text-[#FFFFFF] font-mono text-[10px] font-semibold flex items-center justify-center ring-1 ring-[#C8A45D]/50">
+                    <div class="inline-flex items-center gap-1.5 p-1 pr-3 rounded-full bg-[#F5EFEA] border border-[#E7E2DA]">
+                        <span class="w-7 h-7 rounded-full bg-[#141B34] text-[#FFFFFF] font-mono text-[10px] font-semibold flex items-center justify-center ring-1 ring-[#C8A45D]/50">
                             {{ $initials ?: 'U' }}
                         </span>
-                        <span class="text-xs font-medium text-[#8B0000] max-w-[90px] truncate hidden sm:inline">
+                        <span class="text-xs font-medium text-[#36454F] max-w-[90px] truncate hidden sm:inline">
                             {{ auth()->user()->name }}
                         </span>
                         <form method="POST" action="{{ route('logout') }}" class="inline">
                             @csrf
                             <button type="submit" title="Keluar"
-                                    class="ml-0.5 text-xs font-mono text-[#8B0000] hover:text-[#8B0000] transition-colors cursor-pointer">
+                                    class="ml-0.5 text-xs font-mono text-[#36454F] hover:text-[#4E131D] transition-colors cursor-pointer">
                                 &times;
                             </button>
                         </form>
                     </div>
                 @else
                     <a href="{{ route('login') }}"
-                       class="px-4 py-2 rounded-full bg-[#F5EFEA] text-[#8B0000] text-[13px] font-medium hover:text-[#8B0000] hover:bg-[#F7E7CE] transition-colors">
+                       class="px-4 py-2 rounded-full bg-[#F5EFEA] text-[#36454F] text-[13px] font-medium hover:text-[#141B34] hover:bg-[#F7E7CE] transition-colors">
                         Masuk
                     </a>
                 @endauth
@@ -278,7 +278,7 @@
     <main class="flex-1">
         @if(session('success'))
             <div class="max-w-7xl mx-auto px-6 mt-6">
-                <div class="bg-[#FFF8F0] border border-[#9E7B36] text-[#8B0000] px-4 py-3 rounded-2xl text-sm font-medium">
+                <div class="bg-[#FFF8F0] border border-[#9E7B36] text-[#141B34] px-4 py-3 rounded-2xl text-sm font-medium">
                     {{ session('success') }}
                 </div>
             </div>
@@ -288,19 +288,19 @@
     </main>
 
     <!-- Ivory & Warm Sand Footer -->
-    <footer class="border-t border-[#8B0000] bg-[#FFF8F0]/55 mt-20">
+    <footer class="border-t border-[#E7E2DA] bg-[#FFF8F0]/55 mt-20">
         <div class="max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
             <div class="flex items-center gap-3">
-                <span class="w-8 h-8 rounded-xl bg-[#8B0000] text-[#F8F8F6] flex items-center justify-center">
+                <span class="w-8 h-8 rounded-xl bg-[#4E131D] text-[#F8F8F6] flex items-center justify-center">
                     <x-snaptic-icon name="aperture" class="w-4 h-4 snaptic-logo-spin" />
                 </span>
                 <div>
-                    <span class="font-serif italic text-xl text-[#8B0000]">Snaptic</span>
-                    <span class="font-mono text-[10px] text-[#8B0000] tracking-[0.22em] uppercase ml-2">Photobooth Studio</span>
+                    <span class="font-serif italic text-xl text-[#141B34]">Snaptic</span>
+                    <span class="font-mono text-[10px] text-[#36454F] tracking-[0.22em] uppercase ml-2">Photobooth Studio</span>
                 </div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-center gap-5 font-mono text-xs text-[#8B0000]">
+            <div class="flex flex-wrap items-center justify-center gap-5 font-mono text-xs text-[#36454F]">
                 <span>1200 &times; 1750 Twin Strip</span>
                 <span class="text-[#9E7B36]">&bull;</span>
                 <span>Live Motion &amp; QR</span>

@@ -8,11 +8,11 @@
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
             <span class="font-mono text-[10px] uppercase tracking-[0.26em] text-[#E5C185]">Katalog Studio</span>
-            <h1 class="font-serif text-4xl font-bold text-[#F5F0E1] tracking-tight mt-1">Kelola Frame</h1>
-            <p class="text-[16px] text-[#CBB8AE] mt-1.5">Kelola koleksi bingkai couture, tata letak slot, dan status ketersediaan di bilik foto.</p>
+            <h1 class="font-serif text-4xl font-bold text-[#FCF6EC] tracking-tight mt-1">Kelola Frame</h1>
+            <p class="text-sm text-[#CBB8AE] mt-1.5">Kelola koleksi bingkai couture, tata letak slot, dan status ketersediaan di bilik foto.</p>
         </div>
         <a href="{{ route('admin.frames.create') }}"
-           class="px-6 py-3 rounded-full bg-gradient-to-r from-[#F5F0E1] via-[#EAD5B5] to-[#D6B682] text-[#190208] text-xs font-bold shadow-[0_12px_28px_-6px_rgba(0,0,0,0.85),inset_0_1px_0_#FFFFFF] hover:-translate-y-0.5 active:scale-95 transition self-start sm:self-auto">
+           class="px-6 py-3 rounded-full bg-gradient-to-r from-[#FCF6EC] via-[#EAD5B5] to-[#D6B682] text-[#190208] text-xs font-bold shadow-[0_12px_28px_-6px_rgba(0,0,0,0.85),inset_0_1px_0_#FFFFFF] hover:-translate-y-0.5 active:scale-95 transition self-start sm:self-auto">
             + Tambah Frame
         </a>
     </div>
@@ -20,11 +20,11 @@
     <!-- Filter & Search -->
     <form method="GET" action="{{ route('admin.frames.index') }}" class="flex flex-wrap items-center gap-2.5 mt-7">
         <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama frame..."
-               class="px-4 py-2.5 rounded-full bg-[#0D0104] border border-[#E5C185]/25 text-xs text-[#F5F0E1] placeholder-[#7D645B] shadow-inner focus:outline-none focus:border-[#E5C185] transition">
+               class="px-4 py-2.5 rounded-full bg-[#0D0104] border border-[#E5C185]/25 text-xs text-[#FCF6EC] placeholder-[#7D645B] shadow-inner focus:outline-none focus:border-[#E5C185] transition">
 
         @foreach(['semua' => 'Semua', 'aktif' => 'Aktif', 'nonaktif' => 'Nonaktif'] as $key => $label)
             <a href="{{ route('admin.frames.index', ['status' => $key, 'search' => request('search')]) }}"
-               class="px-4 py-2 rounded-full text-xs font-semibold transition {{ $statusFilter === $key ? 'bg-gradient-to-r from-[#F5F0E1] to-[#EAD5B5] text-[#190208] shadow-md' : 'bg-[#160207] border border-[#E5C185]/20 text-[#CBB8AE] hover:border-[#E5C185]/50 hover:text-[#F5F0E1]' }}">
+               class="px-4 py-2 rounded-full text-xs font-semibold transition {{ $statusFilter === $key ? 'bg-gradient-to-r from-[#FCF6EC] to-[#EAD5B5] text-[#190208] shadow-md' : 'bg-[#160207] border border-[#E5C185]/20 text-[#CBB8AE] hover:border-[#E5C185]/50 hover:text-[#FCF6EC]' }}">
                 {{ $label }}
             </a>
         @endforeach
@@ -46,7 +46,7 @@
                 <tbody class="divide-y divide-[#E5C185]/10">
                     @forelse($frames as $frame)
                         <tr class="hover:bg-white/[0.02] transition">
-                            <td class="py-4 font-medium text-[#F5F0E1] flex items-center gap-4">
+                            <td class="py-4 font-medium text-[#FCF6EC] flex items-center gap-4">
                                 @if($frame->overlay_image)
                                     <div class="w-11 h-16 rounded-lg overflow-hidden border border-[#E5C185]/40 shadow-[0_8px_20px_rgba(0,0,0,0.85)] shrink-0 flex items-center justify-center"
                                          style="background-color: {{ $frame->bg_color }};">
@@ -59,7 +59,7 @@
                                           style="background-color: {{ $frame->bg_color }};"></span>
                                 @endif
                                 <div>
-                                    <div class="font-serif text-base font-bold text-[#F5F0E1]">{{ $frame->name }}</div>
+                                    <div class="font-serif text-base font-bold text-[#FCF6EC]">{{ $frame->name }}</div>
                                     <div class="font-mono text-[10px] text-[#9E877C] mt-0.5">
                                         {{ $frame->bg_color }} &middot; {{ $frame->canvas_width }}&times;{{ $frame->canvas_height }}px
                                     </div>
@@ -81,7 +81,7 @@
                             <td class="py-4 text-right">
                                 <div class="inline-flex items-center gap-3">
                                     <a href="{{ route('admin.frames.edit', $frame->id) }}"
-                                       class="font-mono text-[11px] text-[#E5C185] hover:text-[#F5F0E1] underline underline-offset-4 transition">
+                                       class="font-mono text-[11px] text-[#E5C185] hover:text-[#FCF6EC] underline underline-offset-4 transition">
                                         Edit
                                     </a>
                                     <span class="text-[#E5C185]/30">&bull;</span>
