@@ -5,7 +5,7 @@
     $gridCols = $itemCount === 4 ? 'lg:grid-cols-4' : 'md:grid-cols-3';
 @endphp
 
-<section id="katalog" class="max-w-7xl mx-auto px-6 pb-24">
+<section id="katalog" class="max-w-7xl mx-auto px-6 pb-24 bg-[#F2EFE9]/85 border-y border-[#E7E2DA]/80">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
         <div>
             <p class="font-mono text-[10px] font-medium uppercase tracking-[0.25em] text-[#4E131D] mb-2">Koleksi Pilihan</p>
@@ -42,7 +42,7 @@
 
             <div class="group flex flex-col">
                 <a href="{{ auth()->check() ? route('photobooth.booth', ['frame_id' => $frame->id]) : route('login') }}"
-                   class="relative aspect-[4/4.3] rounded-2xl bg-[#FFFFFF] border border-[#E7E2DA] snaptic-frame-shadow overflow-hidden mb-3.5 flex items-center justify-center p-5">
+                   class="relative aspect-[4/4.3] rounded-2xl bg-[#FFFFFF] border border-[#E7E2DA] shadow-[0_10px_28px_-6px_rgba(20,27,52,0.09),0_2px_6px_rgba(78,19,29,0.04)] hover:shadow-[0_18px_36px_-8px_rgba(20,27,52,0.14),0_4px_12px_rgba(78,19,29,0.08)] transition-all duration-300 overflow-hidden mb-3.5 flex items-center justify-center p-5">
                     @if($resolvedImg)
                         <img src="{{ $resolvedImg }}"
                              alt="{{ $frame->name }}" loading="lazy"
