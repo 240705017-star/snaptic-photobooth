@@ -129,7 +129,7 @@
                     </a>
 
                     <span class="px-3 py-1 rounded-full bg-[#F7F3EC] border border-[#E7E2DA] font-mono text-[9px] uppercase tracking-[0.2em] text-[#36454F]">
-                        Pendaftaran
+                        Daftar Akun
                     </span>
                 </div>
 
@@ -214,7 +214,7 @@
                     <!-- Primary Burgundy CTA -->
                     <button type="submit"
                             class="w-full h-11 mt-2 rounded-full bg-[#4E131D] text-[#FFFFFF] text-sm font-medium hover:bg-[#3A0D15] snaptic-cta-shadow cursor-pointer">
-                        Daftar Sekarang
+                        Daftar
                     </button>
                 </form>
 
