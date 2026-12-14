@@ -53,7 +53,7 @@
             <!-- Tombol Kontrol Mode Tampilan -->
             <div class="flex flex-wrap items-center justify-center gap-2 mt-5">
                 <button type="button" onclick="switchShowcaseMode('auto', true)" id="tab-auto"
-                        class="showcase-tab px-4 py-1.5 rounded-full text-xs font-bold bg-[#FCF6EC] text-[#190208] shadow transition cursor-pointer">
+                        class="showcase-tab px-4 py-1.5 rounded-full text-xs font-bold bg-[#F5F0E1] text-[#190208] shadow transition cursor-pointer">
                     Otomatis
                 </button>
                 <button type="button" onclick="switchShowcaseMode('strip', false)" id="tab-strip"
@@ -79,10 +79,10 @@
                 <span class="inline-block font-mono text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full bg-[#D9F95F] text-[#190208]">
                     Berhasil
                 </span>
-                <h1 class="font-serif text-4xl font-bold text-[#FCF6EC] tracking-tight mt-3">
+                <h1 class="font-serif text-4xl font-bold text-[#F5F0E1] tracking-tight mt-3">
                     Foto kamu sudah jadi!
                 </h1>
-                <p class="text-sm text-[#CBB8AE] mt-1">
+                <p class="text-[16px] text-[#CBB8AE] mt-1">
                     Scan QR Code di bawah menggunakan kamera HP untuk membuka halaman unduhan (JPG, PNG, GIF & Foto 1 per 1).
                 </p>
 
@@ -96,7 +96,7 @@
 
                     <div class="space-y-3 text-center sm:text-left">
                         <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-[#E5C185]">Instant Mobile Transfer</span>
-                        <h2 class="font-serif text-xl font-bold text-[#FCF6EC]">Scan untuk Simpan ke HP</h2>
+                        <h2 class="font-sans text-[24px] font-bold text-[#F5F0E1]">Scan untuk Simpan ke HP</h2>
                         <p class="text-xs text-[#CBB8AE] leading-relaxed">
                             Pastikan HP terhubung ke Wi-Fi yang sama. Setelah di-scan, kamu bisa langsung pilih download <strong>Strip JPG/PNG</strong>, <strong>Animasi GIF</strong>, atau <strong>tiap foto satuan</strong> di HP.
                         </p>
@@ -115,15 +115,15 @@
             <!-- Navigasi Bawah Tanpa Tombol Download -->
             <div class="mt-7 pt-6 border-t border-[#E5C185]/20 flex items-center justify-between">
                 <div class="flex items-center gap-4 text-xs font-semibold text-[#CBB8AE]">
-                    <a href="{{ route('photobooth.booth', ['frame_id' => $photostrip->frame_id]) }}" class="underline hover:text-[#FCF6EC]">
+                    <a href="{{ route('photobooth.booth', ['frame_id' => $photostrip->frame_id]) }}" class="underline hover:text-[#F5F0E1]">
                         Foto lagi
                     </a>
                     <span>•</span>
-                    <a href="{{ url('/gallery') }}" class="underline hover:text-[#FCF6EC]">
+                    <a href="{{ url('/gallery') }}" class="underline hover:text-[#F5F0E1]">
                         Buka galeri
                     </a>
                 </div>
-                <a href="{{ $mobileDownloadUrl }}" target="_blank" class="font-mono text-[11px] text-[#E5C185] underline hover:text-[#FCF6EC]">
+                <a href="{{ $mobileDownloadUrl }}" target="_blank" class="font-mono text-[11px] text-[#E5C185] underline hover:text-[#F5F0E1]">
                     Pratinjau halaman HP
                 </a>
             </div>
@@ -169,7 +169,7 @@
         });
         const activeBtn = document.getElementById(tabId);
         if (activeBtn) {
-            activeBtn.className = 'showcase-tab px-4 py-1.5 rounded-full text-xs font-bold bg-[#FCF6EC] text-[#190208] shadow transition cursor-pointer';
+            activeBtn.className = 'showcase-tab px-4 py-1.5 rounded-full text-xs font-bold bg-[#F5F0E1] text-[#190208] shadow transition cursor-pointer';
         }
     }
 

@@ -11,7 +11,7 @@
     <style>
         body {
             background-color: #190208;
-            color: #FCF6EC;
+            color: #F5F0E1;
             font-family: 'Inter', sans-serif;
         }
         .font-serif-editorial {
@@ -29,7 +29,7 @@
         <!-- Header -->
         <div class="text-center space-y-1.5">
             <p class="font-mono text-[10px] uppercase tracking-[0.28em] text-[#E5C185]">Snaptic Maison Atelier</p>
-            <h1 class="font-serif-editorial text-3xl font-bold text-[#FCF6EC]">Hasil Cetakan Kamu</h1>
+            <h1 class="font-serif-editorial text-3xl font-bold text-[#F5F0E1]">Hasil Cetakan Kamu</h1>
             <p class="text-xs text-[#EADBD0]/80">
                 {{ $photostrip->frame->name ?? 'Snaptic Strip' }} &bull; {{ $photostrip->created_at?->format('d M Y, H:i') }}
             </p>
@@ -56,7 +56,7 @@
                     Unduh Strip JPG
                 </button>
                 <a href="{{ $stripUrl }}" download="snaptic-strip-{{ $photostrip->id }}.png"
-                   class="w-full py-3 px-4 rounded-2xl bg-[#120105] border border-[#E5C185]/40 text-[#FCF6EC] font-medium text-xs text-center tracking-wide hover:border-[#E5C185] active:scale-95 transition">
+                   class="w-full py-3 px-4 rounded-2xl bg-[#120105] border border-[#E5C185]/40 text-[#F5F0E1] font-medium text-xs text-center tracking-wide hover:border-[#E5C185] active:scale-95 transition">
                     Unduh Strip PNG
                 </a>
             </div>

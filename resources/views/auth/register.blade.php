@@ -25,7 +25,7 @@
     </script>
     <style>
         body.snaptic-canvas {
-            background-color: #F7F3EC;
+            background-color: #F5F0E1;
             background-image:
                 radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.85) 0%, transparent 45%),
                 radial-gradient(circle at 82% 85%, rgba(235, 227, 215, 0.55) 0%, transparent 50%);
@@ -51,11 +51,11 @@
         }
     </style>
 </head>
-<body class="snaptic-canvas min-h-screen text-[#36454F] font-sans antialiased flex flex-col">
+<body class="snaptic-canvas min-h-screen text-[#8B0000] font-sans antialiased flex flex-col">
 
     <!-- Top Back Navigation (Sejajar lurus max-w-6xl dengan konten di bawah) -->
     <div class="w-full max-w-6xl mx-auto px-6 pt-7">
-        <a href="{{ url('/') }}" class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-[#36454F] hover:text-[#4E131D] transition-colors">
+        <a href="{{ url('/') }}" class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-[#8B0000] hover:text-[#8B0000] transition-colors">
             <span>&larr;</span>
             <span>Beranda</span>
         </a>
@@ -69,15 +69,15 @@
             <!-- Dual Strip Preview Card -->
             <div class="relative w-72 sm:w-80 h-72 mb-8 flex items-center justify-center">
                 <!-- Back Oxblood Strip -->
-                <div class="w-36 sm:w-40 rounded-2xl bg-[#4E131D] p-3 border border-[#C8A45D]/40 shadow-[0_18px_36px_-10px_rgba(78,19,29,0.35)] -rotate-6 -translate-x-8 translate-y-2">
+                <div class="w-36 sm:w-40 rounded-2xl bg-[#8B0000] p-3 border border-[#C8A45D]/40 shadow-[0_18px_36px_-10px_rgba(78,19,29,0.35)] -rotate-6 -translate-x-8 translate-y-2">
                     <div class="flex items-center justify-between font-mono text-[7px] tracking-widest text-[#FFF8F0]/75 mb-2">
                         <span>VELVET 01</span>
                         <span>24</span>
                     </div>
                     <div class="space-y-2">
-                        <div class="h-14 rounded-lg bg-[#3A0D15] border border-[#C8A45D]/20 flex items-end p-1.5 font-serif italic text-[9px] text-[#FFF8F0]/60">I</div>
-                        <div class="h-14 rounded-lg bg-[#3A0D15] border border-[#C8A45D]/20 flex items-end p-1.5 font-serif italic text-[9px] text-[#FFF8F0]/60">II</div>
-                        <div class="h-14 rounded-lg bg-[#3A0D15] border border-[#C8A45D]/20 flex items-end p-1.5 font-serif italic text-[9px] text-[#FFF8F0]/60">III</div>
+                        <div class="h-14 rounded-lg bg-[#6E0000] border border-[#C8A45D]/20 flex items-end p-1.5 font-serif italic text-[9px] text-[#FFF8F0]/60">I</div>
+                        <div class="h-14 rounded-lg bg-[#6E0000] border border-[#C8A45D]/20 flex items-end p-1.5 font-serif italic text-[9px] text-[#FFF8F0]/60">II</div>
+                        <div class="h-14 rounded-lg bg-[#6E0000] border border-[#C8A45D]/20 flex items-end p-1.5 font-serif italic text-[9px] text-[#FFF8F0]/60">III</div>
                     </div>
                     <div class="mt-2.5 flex items-center justify-between font-mono text-[7px] tracking-[0.22em] text-[#C8A45D]">
                         <span>SNAPTIC</span>
@@ -86,62 +86,62 @@
                 </div>
 
                 <!-- Front Pure White Archival Strip -->
-                <div class="w-36 sm:w-40 rounded-2xl bg-[#FFFFFF] p-3 border border-[#E7E2DA] shadow-[0_18px_36px_-10px_rgba(20,27,52,0.14)] rotate-6 translate-x-8 -translate-y-1">
-                    <div class="flex items-center justify-between font-mono text-[7px] tracking-widest text-[#36454F]/70 mb-2">
+                <div class="w-36 sm:w-40 rounded-2xl bg-[#FFFFFF] p-3 border border-[#8B0000] shadow-[0_18px_36px_-10px_rgba(20,27,52,0.14)] rotate-6 translate-x-8 -translate-y-1">
+                    <div class="flex items-center justify-between font-mono text-[7px] tracking-widest text-[#8B0000]/70 mb-2">
                         <span>ARCHIVAL</span>
                         <span>12.26</span>
                     </div>
                     <div class="space-y-2">
-                        <div class="h-14 rounded-lg bg-[#F7F3EC] border border-[#E7E2DA] flex items-end p-1.5 font-serif italic text-[9px] text-[#36454F]/60">I</div>
-                        <div class="h-14 rounded-lg bg-[#F7F3EC] border border-[#E7E2DA] flex items-end p-1.5 font-serif italic text-[9px] text-[#36454F]/60">II</div>
-                        <div class="h-14 rounded-lg bg-[#F7F3EC] border border-[#E7E2DA] flex items-end p-1.5 font-serif italic text-[9px] text-[#36454F]/60">III</div>
+                        <div class="h-14 rounded-lg bg-[#F5F0E1] border border-[#8B0000] flex items-end p-1.5 font-serif italic text-[9px] text-[#8B0000]/60">I</div>
+                        <div class="h-14 rounded-lg bg-[#F5F0E1] border border-[#8B0000] flex items-end p-1.5 font-serif italic text-[9px] text-[#8B0000]/60">II</div>
+                        <div class="h-14 rounded-lg bg-[#F5F0E1] border border-[#8B0000] flex items-end p-1.5 font-serif italic text-[9px] text-[#8B0000]/60">III</div>
                     </div>
-                    <div class="mt-2.5 flex items-center justify-between font-mono text-[7px] tracking-[0.22em] text-[#141B34] font-semibold">
+                    <div class="mt-2.5 flex items-center justify-between font-mono text-[7px] tracking-[0.22em] text-[#8B0000] font-semibold">
                         <span>SNAPTIC</span>
                         <span>STUDIO</span>
                     </div>
                 </div>
             </div>
 
-            <h1 class="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-[#141B34] leading-tight">
+            <h1 class="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-[#8B0000] leading-tight">
                 Abadikan momen,<br>
-                <span class="italic font-normal text-[#4E131D]">dalam bingkai.</span>
+                <span class="italic font-normal text-[#8B0000]">dalam bingkai.</span>
             </h1>
-            <p class="mt-3 text-sm text-[#36454F] max-w-sm leading-relaxed">
+            <p class="mt-3 text-sm text-[#8B0000] max-w-sm leading-relaxed">
                 Buat akun gratis untuk menyimpan semua cetakan foto strip HD dan Live Motion ke galeri pribadimu.
             </p>
         </div>
 
         <!-- Right Pure White Editorial Register Card -->
         <div class="lg:col-span-6 flex justify-center">
-            <div class="w-full max-w-md rounded-3xl bg-[#FFFFFF] border border-[#E7E2DA] p-7 sm:p-9 shadow-[0_14px_36px_-8px_rgba(20,27,52,0.1),0_4px_12px_rgba(78,19,29,0.04)]">
+            <div class="w-full max-w-md rounded-3xl bg-[#FFFFFF] border border-[#8B0000] p-7 sm:p-9 shadow-[0_14px_36px_-8px_rgba(20,27,52,0.1),0_4px_12px_rgba(78,19,29,0.04)]">
 
                 <!-- Brand Header (Consistent with Navbar & Login) -->
                 <div class="flex items-center justify-between mb-6">
                     <a href="{{ url('/') }}" class="inline-flex items-center gap-2.5 group">
-                        <span class="w-8 h-8 rounded-full bg-[#4E131D] flex items-center justify-center ring-1 ring-[#C8A45D]/60 group-hover:bg-[#3A0D15] transition-colors">
+                        <span class="w-8 h-8 rounded-full bg-[#8B0000] flex items-center justify-center ring-1 ring-[#C8A45D]/60 group-hover:bg-[#6E0000] transition-colors">
                             <x-snaptic-icon name="aperture" class="w-4 h-4 text-[#C8A45D] snaptic-logo-spin" />
                         </span>
                         <span class="flex items-baseline gap-1.5">
-                            <span class="font-serif italic text-xl font-medium tracking-tight text-[#141B34]">Snaptic</span>
+                            <span class="font-serif italic text-xl font-medium tracking-tight text-[#8B0000]">Snaptic</span>
                             <span class="font-mono text-[8px] uppercase tracking-[0.26em] text-[#9E7B36] font-semibold">Studio</span>
                         </span>
                     </a>
 
-                    <span class="px-3 py-1 rounded-full bg-[#F7F3EC] border border-[#E7E2DA] font-mono text-[9px] uppercase tracking-[0.2em] text-[#36454F]">
+                    <span class="px-3 py-1 rounded-full bg-[#F5F0E1] border border-[#8B0000] font-mono text-[9px] uppercase tracking-[0.2em] text-[#8B0000]">
                         Pendaftaran
                     </span>
                 </div>
 
-                <h2 class="font-serif text-2xl sm:text-[26px] font-medium text-[#141B34] tracking-tight">
+                <h2 class="font-sans text-[24px] sm:text-[26px] font-medium text-[#8B0000] tracking-tight">
                     Buat akun baru
                 </h2>
-                <p class="mt-1 text-xs sm:text-sm text-[#36454F]">
+                <p class="mt-1 text-xs sm:text-sm text-[#8B0000]">
                     Gratis, tidak sampai satu menit.
                 </p>
 
                 @if ($errors->any())
-                    <div class="mt-4 rounded-xl bg-[#4E131D]/8 border border-[#4E131D]/25 px-4 py-3 text-xs text-[#4E131D]">
+                    <div class="mt-4 rounded-xl bg-[#8B0000]/8 border border-[#8B0000]/25 px-4 py-3 text-xs text-[#8B0000]">
                         {{ $errors->first() }}
                     </div>
                 @endif
@@ -151,29 +151,29 @@
 
                     <!-- Nama Lengkap -->
                     <div>
-                        <label for="name" class="block text-xs font-medium text-[#141B34] mb-1.5">Nama lengkap</label>
+                        <label for="name" class="block text-xs font-medium text-[#8B0000] mb-1.5">Nama lengkap</label>
                         <input id="name" type="text" name="name" value="{{ old('name') }}" required autofocus
                                placeholder="Rani Aulia"
-                               class="w-full h-11 px-4 rounded-xl bg-[#F7F3EC]/65 border border-[#E7E2DA] text-sm text-[#141B34] placeholder-[#36454F]/45 focus:outline-none focus:bg-[#FFFFFF] focus:border-[#4E131D] focus:ring-2 focus:ring-[#4E131D]/15 transition-all">
+                               class="w-full h-11 px-4 rounded-xl bg-[#F5F0E1]/65 border border-[#8B0000] text-sm text-[#8B0000] placeholder-[#8B0000]/45 focus:outline-none focus:bg-[#FFFFFF] focus:border-[#8B0000] focus:ring-2 focus:ring-[#8B0000]/15 transition-all">
                     </div>
 
                     <!-- Email -->
                     <div>
-                        <label for="email" class="block text-xs font-medium text-[#141B34] mb-1.5">Email</label>
+                        <label for="email" class="block text-xs font-medium text-[#8B0000] mb-1.5">Email</label>
                         <input id="email" type="email" name="email" value="{{ old('email') }}" required
                                placeholder="kamu@email.com"
-                               class="w-full h-11 px-4 rounded-xl bg-[#F7F3EC]/65 border border-[#E7E2DA] text-sm text-[#141B34] placeholder-[#36454F]/45 focus:outline-none focus:bg-[#FFFFFF] focus:border-[#4E131D] focus:ring-2 focus:ring-[#4E131D]/15 transition-all">
+                               class="w-full h-11 px-4 rounded-xl bg-[#F5F0E1]/65 border border-[#8B0000] text-sm text-[#8B0000] placeholder-[#8B0000]/45 focus:outline-none focus:bg-[#FFFFFF] focus:border-[#8B0000] focus:ring-2 focus:ring-[#8B0000]/15 transition-all">
                     </div>
 
                     <!-- Password with Eye Icon Toggle -->
                     <div>
-                        <label for="password" class="block text-xs font-medium text-[#141B34] mb-1.5">Password</label>
+                        <label for="password" class="block text-xs font-medium text-[#8B0000] mb-1.5">Password</label>
                         <div class="relative">
                             <input id="password" type="password" name="password" required
                                    placeholder="Minimal 8 karakter"
-                                   class="w-full h-11 pl-4 pr-11 rounded-xl bg-[#F7F3EC]/65 border border-[#E7E2DA] text-sm text-[#141B34] placeholder-[#36454F]/45 focus:outline-none focus:bg-[#FFFFFF] focus:border-[#4E131D] focus:ring-2 focus:ring-[#4E131D]/15 transition-all">
+                                   class="w-full h-11 pl-4 pr-11 rounded-xl bg-[#F5F0E1]/65 border border-[#8B0000] text-sm text-[#8B0000] placeholder-[#8B0000]/45 focus:outline-none focus:bg-[#FFFFFF] focus:border-[#8B0000] focus:ring-2 focus:ring-[#8B0000]/15 transition-all">
                             <button type="button" data-toggle-pwd="password" aria-label="Tampilkan atau sembunyikan password"
-                                    class="absolute inset-y-0 right-0 px-3.5 flex items-center justify-center text-[#36454F]/70 hover:text-[#4E131D] transition-colors cursor-pointer">
+                                    class="absolute inset-y-0 right-0 px-3.5 flex items-center justify-center text-[#8B0000]/70 hover:text-[#8B0000] transition-colors cursor-pointer">
                                 <svg data-eye-open class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/>
                                     <circle cx="12" cy="12" r="3"/>
@@ -190,13 +190,13 @@
 
                     <!-- Konfirmasi Password with Eye Icon Toggle -->
                     <div>
-                        <label for="password_confirmation" class="block text-xs font-medium text-[#141B34] mb-1.5">Konfirmasi password</label>
+                        <label for="password_confirmation" class="block text-xs font-medium text-[#8B0000] mb-1.5">Konfirmasi password</label>
                         <div class="relative">
                             <input id="password_confirmation" type="password" name="password_confirmation" required
                                    placeholder="Ulangi password"
-                                   class="w-full h-11 pl-4 pr-11 rounded-xl bg-[#F7F3EC]/65 border border-[#E7E2DA] text-sm text-[#141B34] placeholder-[#36454F]/45 focus:outline-none focus:bg-[#FFFFFF] focus:border-[#4E131D] focus:ring-2 focus:ring-[#4E131D]/15 transition-all">
+                                   class="w-full h-11 pl-4 pr-11 rounded-xl bg-[#F5F0E1]/65 border border-[#8B0000] text-sm text-[#8B0000] placeholder-[#8B0000]/45 focus:outline-none focus:bg-[#FFFFFF] focus:border-[#8B0000] focus:ring-2 focus:ring-[#8B0000]/15 transition-all">
                             <button type="button" data-toggle-pwd="password_confirmation" aria-label="Tampilkan atau sembunyikan konfirmasi password"
-                                    class="absolute inset-y-0 right-0 px-3.5 flex items-center justify-center text-[#36454F]/70 hover:text-[#4E131D] transition-colors cursor-pointer">
+                                    class="absolute inset-y-0 right-0 px-3.5 flex items-center justify-center text-[#8B0000]/70 hover:text-[#8B0000] transition-colors cursor-pointer">
                                 <svg data-eye-open class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/>
                                     <circle cx="12" cy="12" r="3"/>
@@ -213,14 +213,14 @@
 
                     <!-- Primary Burgundy CTA -->
                     <button type="submit"
-                            class="w-full h-11 mt-2 rounded-full bg-[#4E131D] text-[#FFFFFF] text-sm font-medium hover:bg-[#3A0D15] snaptic-cta-shadow cursor-pointer">
+                            class="w-full h-11 mt-2 rounded-full bg-[#F5F0E1] text-[#8B0000] border border-[#8B0000] hover:bg-[#8B0000] hover:text-[#FFFFFF] text-sm font-medium hover:bg-[#6E0000] snaptic-cta-shadow cursor-pointer">
                         Daftar Sekarang
                     </button>
-                </form>
+       u         </form>
 
-                <p class="mt-5 text-center text-xs text-[#36454F]">
+                <p class="mt-5 text-center text-xs text-[#8B0000]">
                     Sudah punya akun?
-                    <a href="{{ route('login') }}" class="font-semibold text-[#4E131D] hover:underline">Masuk</a>
+                    <a href="{{ route('login') }}" class="font-semibold text-[#8B0000] hover:underline">Masuk</a>
                 </p>
             </div>
         </div>
