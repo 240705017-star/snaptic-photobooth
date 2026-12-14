@@ -74,9 +74,9 @@
                     </div>
 
                 <!-- Warm Sand Chamber -->
-                <div class="relative bg-[#FFF8F0] rounded-2xl p-4 border border-[#E7E2DA] flex flex-col items-center overflow-hidden">
+                <div class="relative bg-gradient-to-br from-[#59171B] via-[#9A5349] to-[#FED7B8] rounded-2xl p-4 border border-[#59171B]/20 shadow-inner flex flex-col items-center overflow-hidden">
                     <div id="demo-flash" class="pointer-events-none absolute inset-0 bg-white opacity-0 transition-opacity duration-150 z-20"></div>
-                    <div class="w-44 h-1.5 rounded-full bg-[#D6CCC0] mb-3"></div>
+                    <div class="w-44 h-1.5 rounded-full bg-[#FED7B8]/60 mb-3"></div>
 
                     <div id="demo-strip" class="animate-float w-44 p-2.5 rounded-xl shadow-[0_18px_36px_-10px_rgba(27,20,22,0.16)] border border-[#E7E2DA] transition-all duration-300" style="background-color: #FFFFFF;">
                         <div class="space-y-1.5">
