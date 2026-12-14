@@ -108,11 +108,25 @@
             transform: rotate(360deg) scale(0.92);
             transition-duration: 0.3s;
         }
-            .snaptic-band-recessed {
-            background: linear-gradient(180deg, #EDE9E2 0%, #F2EFE9 18%, #F2EFE9 82%, #EDE9E2 100%);
-            box-shadow: inset 0 14px 28px -16px rgba(20, 27, 52, 0.09), inset 0 -14px 28px -16px rgba(20, 27, 52, 0.09);
-            border-top: 1px solid rgba(231, 226, 218, 0.9);
-            border-bottom: 1px solid rgba(231, 226, 218, 0.9);
+                    .snaptic-full-bleed {
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+        }
+        .snaptic-band-recessed {
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+            background: linear-gradient(180deg, #ECE7DF 0%, #F2EFE9 15%, #F2EFE9 85%, #ECE7DF 100%);
+            box-shadow: inset 0 16px 32px -18px rgba(20, 27, 52, 0.11), inset 0 -16px 32px -18px rgba(20, 27, 52, 0.11);
+            border-top: 1px solid #E5DFD5;
+            border-bottom: 1px solid #E5DFD5;
         }
     </style>
     @stack('styles')
@@ -150,11 +164,25 @@
             transform: rotate(360deg) scale(0.92);
             transition-duration: 0.3s;
         }
-            .snaptic-band-recessed {
-            background: linear-gradient(180deg, #EDE9E2 0%, #F2EFE9 18%, #F2EFE9 82%, #EDE9E2 100%);
-            box-shadow: inset 0 14px 28px -16px rgba(20, 27, 52, 0.09), inset 0 -14px 28px -16px rgba(20, 27, 52, 0.09);
-            border-top: 1px solid rgba(231, 226, 218, 0.9);
-            border-bottom: 1px solid rgba(231, 226, 218, 0.9);
+                    .snaptic-full-bleed {
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+        }
+        .snaptic-band-recessed {
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+            background: linear-gradient(180deg, #ECE7DF 0%, #F2EFE9 15%, #F2EFE9 85%, #ECE7DF 100%);
+            box-shadow: inset 0 16px 32px -18px rgba(20, 27, 52, 0.11), inset 0 -16px 32px -18px rgba(20, 27, 52, 0.11);
+            border-top: 1px solid #E5DFD5;
+            border-bottom: 1px solid #E5DFD5;
         }
     </style>
     <style>
@@ -172,15 +200,29 @@
             transform: rotate(360deg) scale(0.92);
             transition-duration: 0.3s;
         }
-            .snaptic-band-recessed {
-            background: linear-gradient(180deg, #EDE9E2 0%, #F2EFE9 18%, #F2EFE9 82%, #EDE9E2 100%);
-            box-shadow: inset 0 14px 28px -16px rgba(20, 27, 52, 0.09), inset 0 -14px 28px -16px rgba(20, 27, 52, 0.09);
-            border-top: 1px solid rgba(231, 226, 218, 0.9);
-            border-bottom: 1px solid rgba(231, 226, 218, 0.9);
+                    .snaptic-full-bleed {
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+        }
+        .snaptic-band-recessed {
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+            background: linear-gradient(180deg, #ECE7DF 0%, #F2EFE9 15%, #F2EFE9 85%, #ECE7DF 100%);
+            box-shadow: inset 0 16px 32px -18px rgba(20, 27, 52, 0.11), inset 0 -16px 32px -18px rgba(20, 27, 52, 0.11);
+            border-top: 1px solid #E5DFD5;
+            border-bottom: 1px solid #E5DFD5;
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-[#4E131D] selection:text-[#F8F8F6]">
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#4E131D] selection:text-[#F8F8F6] overflow-x-hidden">
 
     <!-- Clean Ivory & Burgundy Sticky Header -->
         <!-- Floating Editorial Pill Navbar -->
