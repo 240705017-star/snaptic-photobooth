@@ -199,7 +199,7 @@
                                 class="h-9 rounded-full bg-[#F7F3EC] border border-[#E7E2DA] text-xs font-medium text-[#141B34] hover:border-[#4E131D]/45 hover:text-[#4E131D] transition-colors cursor-pointer">
                             User Demo
                         </button>
-                        <button type="button" onclick="fillDemoLogin('admin@gmail.com', 'password')"
+                        <button type="button" onclick="fillDemoLogin('admin@snaptic.id', 'password')"
                                 class="h-9 rounded-full bg-[#F7F3EC] border border-[#E7E2DA] text-xs font-medium text-[#141B34] hover:border-[#4E131D]/45 hover:text-[#4E131D] transition-colors cursor-pointer">
                             Admin Demo
                         </button>

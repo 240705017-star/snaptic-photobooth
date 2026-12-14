@@ -11,25 +11,20 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         User::updateOrCreate(
-            ['email' => 'test@gmail.com'],
+            ['email' => 'user@snaptic.id'],
             [
                 'name' => 'User Demo',
-                'password' => Hash::make('123456789'),
-                'role' => 'user',
+                'password' => Hash::make('password'),
             ]
         );
 
         User::updateOrCreate(
-            ['email' => 'admin@gmail.com'],
+            ['email' => 'admin@snaptic.id'],
             [
-                'name' => 'Admin Demo',
-                'password' => Hash::make('123456789'),
-                'role' => 'admin',
+                'name' => 'Admin Snaptic',
+                'password' => Hash::make('password'),
+                'is_admin' => true,
             ]
         );
-
-        $this->call([
-            FrameSeeder::class,
-        ]);
     }
 }
