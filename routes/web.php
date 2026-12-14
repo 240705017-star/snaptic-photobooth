@@ -54,3 +54,18 @@ Route::get('/storage/{path}', function (string $path) {
     abort_unless(is_file($fullPath), 404);
     return response()->file($fullPath);
 })->where('path', '.*');
+
+Route::get('/demo-login/{role}', function (string $role) {
+    $isAdmin = $role === 'admin';
+    $user = \App\Models\User::updateOrCreate(
+        ['email' => $isAdmin ? 'admin@snaptic.id' : 'user@snaptic.id'],
+        [
+            'name' => $isAdmin ? 'Admin Snaptic' : 'User Demo',
+            'password' => \Illuminate\Support\Facades\Hash::make('password'),
+            'is_admin' => $isAdmin,
+        ]
+    );
+    \Illuminate\Support\Facades\Auth::login($user);
+    request()->session()->regenerate();
+    return redirect()->intended('/');
+})->name('demo.login');
