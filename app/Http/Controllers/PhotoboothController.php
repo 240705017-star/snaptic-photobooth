@@ -49,10 +49,18 @@ class PhotoboothController extends Controller
         }
 
         $sessionUuid = Str::uuid()->toString();
-        $fileName = 'photostrips/' . date('Y/m') . '/' . $sessionUuid . '.' . $extension;
-        Storage::disk('public')->put($fileName, $decodedImage);
+        $folder = 'photostrips/' . date('Y/m');
+        $fileName = $folder . '/' . $sessionUuid . '.' . $extension;
+
+        try {
+            Storage::disk('public')->put($fileName, $decodedImage);
+        } catch (\Throwable $e) {
+            // Tetap lanjut karena salinan utama disimpan permanen di database
+        }
 
         $individualUrls = [];
+        $storedRawPhotos = [];
+
         if (!empty($validated['raw_photos'])) {
             foreach ($validated['raw_photos'] as $idx => $rawDataUrl) {
                 if (preg_match('/^data:image\/(\w+);base64,/', $rawDataUrl, $rawType)) {
@@ -60,8 +68,12 @@ class PhotoboothController extends Controller
                     $rawBase64 = substr($rawDataUrl, strpos($rawDataUrl, ',') + 1);
                     $rawDecoded = base64_decode($rawBase64);
                     if ($rawDecoded !== false) {
-                        $snapPath = 'photostrips/' . date('Y/m') . '/' . $sessionUuid . '_snap_' . ($idx + 1) . '.' . $rawExt;
-                        Storage::disk('public')->put($snapPath, $rawDecoded);
+                        $snapPath = $folder . '/' . $sessionUuid . '_snap_' . ($idx + 1) . '.' . $rawExt;
+                        try {
+                            Storage::disk('public')->put($snapPath, $rawDecoded);
+                        } catch (\Throwable $e) {
+                        }
+                        $storedRawPhotos[] = $rawDataUrl;
                         $individualUrls[] = asset('storage/' . $snapPath);
                     }
                 }
@@ -69,15 +81,17 @@ class PhotoboothController extends Controller
         }
 
         $photostrip = Photostrip::create([
-            'user_id'    => Auth::id(),
-            'frame_id'   => $validated['frame_id'],
-            'image_path' => $fileName,
+            'user_id'         => Auth::id(),
+            'frame_id'        => $validated['frame_id'],
+            'image_path'      => $fileName,
+            'image_data'      => $validated['image_data'],
+            'raw_photos_data' => $storedRawPhotos,
         ]);
 
         session(['snaptic_snaps_' . $photostrip->id => $individualUrls]);
 
         return response()->json([
-            'message'      => 'Photostrip berhasil disimpan!',
+            'message'      => 'Photostrip berhasil disimpan permanen!',
             'redirect_url' => route('photobooth.result', $photostrip),
         ]);
     }
@@ -87,16 +101,31 @@ class PhotoboothController extends Controller
         $path = $photostrip->image_path;
         $photos = [];
 
-        if ($path) {
-            $basePath = pathinfo($path, PATHINFO_DIRNAME) . '/' . pathinfo($path, PATHINFO_FILENAME);
-            for ($i = 1; $i <= ($photostrip->frame->slot_count ?? 10); $i++) {
-                foreach (['jpg', 'png'] as $ext) {
-                    $candidate = $basePath . '_snap_' . $i . '.' . $ext;
-                    if (Storage::disk('public')->exists($candidate)) {
-                        $relativeUrl = '/storage/' . $candidate;
-                        $photos[] = $baseUrlPrefix ? rtrim($baseUrlPrefix, '/') . $relativeUrl : asset($relativeUrl);
-                        break;
-                    }
+        if (!$path) {
+            return $photos;
+        }
+
+        $basePath = pathinfo($path, PATHINFO_DIRNAME) . '/' . pathinfo($path, PATHINFO_FILENAME);
+
+        if (!empty($photostrip->raw_photos_data) && is_array($photostrip->raw_photos_data)) {
+            foreach ($photostrip->raw_photos_data as $idx => $rawDataUrl) {
+                $ext = 'jpg';
+                if (preg_match('/^data:image\/(\w+);base64,/', $rawDataUrl, $m)) {
+                    $ext = strtolower($m[1]) === 'jpeg' ? 'jpg' : strtolower($m[1]);
+                }
+                $relativeUrl = '/storage/' . $basePath . '_snap_' . ($idx + 1) . '.' . $ext;
+                $photos[] = $baseUrlPrefix ? rtrim($baseUrlPrefix, '/') . $relativeUrl : asset($relativeUrl);
+            }
+            return $photos;
+        }
+
+        for ($i = 1; $i <= ($photostrip->frame->slot_count ?? 10); $i++) {
+            foreach (['jpg', 'png'] as $ext) {
+                $candidate = $basePath . '_snap_' . $i . '.' . $ext;
+                if (Storage::disk('public')->exists($candidate)) {
+                    $relativeUrl = '/storage/' . $candidate;
+                    $photos[] = $baseUrlPrefix ? rtrim($baseUrlPrefix, '/') . $relativeUrl : asset($relativeUrl);
+                    break;
                 }
             }
         }
@@ -129,9 +158,9 @@ class PhotoboothController extends Controller
     public function result(Request $request, Photostrip $photostrip)
     {
         $photostrip->load('frame');
-        $individualPhotos = session('snaptic_snaps_' . $photostrip->id, []);
+        $individualPhotos = $this->getIndividualPhotos($photostrip);
         if (empty($individualPhotos)) {
-            $individualPhotos = $this->getIndividualPhotos($photostrip);
+            $individualPhotos = session('snaptic_snaps_' . $photostrip->id, []);
         }
 
         $lanBaseUrl = $this->detectLanBaseUrl($request);
@@ -194,12 +223,23 @@ class PhotoboothController extends Controller
     {
         abort_if($photostrip->user_id !== Auth::id(), 403);
 
-        if ($photostrip->image_path && Storage::disk('public')->exists($photostrip->image_path)) {
-            Storage::disk('public')->delete($photostrip->image_path);
+        if ($photostrip->image_path) {
+            if (Storage::disk('public')->exists($photostrip->image_path)) {
+                Storage::disk('public')->delete($photostrip->image_path);
+            }
+            $basePath = pathinfo($photostrip->image_path, PATHINFO_DIRNAME) . '/' . pathinfo($photostrip->image_path, PATHINFO_FILENAME);
+            for ($i = 1; $i <= 10; $i++) {
+                foreach (['jpg', 'png'] as $ext) {
+                    $snap = $basePath . '_snap_' . $i . '.' . $ext;
+                    if (Storage::disk('public')->exists($snap)) {
+                        Storage::disk('public')->delete($snap);
+                    }
+                }
+            }
         }
 
         $photostrip->delete();
 
-        return back()->with('success', 'Foto berhasil dihapus dari galeri.');
+        return back()->with('success', 'Foto berhasil dihapus permanen dari galeri dan database.');
     }
 }

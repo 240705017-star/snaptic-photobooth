@@ -4,6 +4,7 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\PhotoboothController;
 use App\Http\Controllers\ProfileController;
+use App\Models\Photostrip;
 use Illuminate\Support\Facades\Route;
 
 // Halaman 1: Landing Page
@@ -49,23 +50,51 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 });
 
 require __DIR__.'/auth.php';
-Route::get('/storage/{path}', function (string $path) {
-    $fullPath = storage_path('app/public/' . ltrim($path, '/'));
-    abort_unless(is_file($fullPath), 404);
-    return response()->file($fullPath);
-})->where('path', '.*');
 
-Route::get('/demo-login/{role}', function (string $role) {
-    $isAdmin = $role === 'admin';
-    $user = \App\Models\User::updateOrCreate(
-        ['email' => $isAdmin ? 'admin@snaptic.id' : 'user@snaptic.id'],
-        [
-            'name' => $isAdmin ? 'Admin Snaptic' : 'User Demo',
-            'password' => \Illuminate\Support\Facades\Hash::make('password'),
-            'is_admin' => $isAdmin,
-        ]
-    );
-    \Illuminate\Support\Facades\Auth::login($user);
-    request()->session()->regenerate();
-    return redirect()->intended('/');
-})->name('demo.login');
+// Penyaji Media: Cek file fisik terlebih dahulu, lalu ambil permanen dari Database
+Route::get('/storage/{path}', function (string $path) {
+    $cleanPath = ltrim($path, '/');
+    $fullPath = storage_path('app/public/' . $cleanPath);
+
+    if (is_file($fullPath)) {
+        return response()->file($fullPath);
+    }
+
+    $serveDataUrl = function (?string $dataUrl) {
+        if (!$dataUrl || !preg_match('/^data:(image\/[\w+.-]+);base64,/', $dataUrl, $m)) {
+            return null;
+        }
+        $binary = base64_decode(substr($dataUrl, strpos($dataUrl, ',') + 1));
+        if ($binary === false) {
+            return null;
+        }
+        return response($binary, 200, [
+            'Content-Type'  => $m[1],
+            'Cache-Control' => 'public, max-age=31536000',
+        ]);
+    };
+
+    // 1. Cek apakah merupakan foto satuan (_snap_1, _snap_2, dst.)
+    if (preg_match('/^(.+)_snap_(\d+)\.\w+$/', $cleanPath, $matches)) {
+        $basePrefix = $matches[1];
+        $snapIndex = ((int) $matches[2]) - 1;
+        $strip = Photostrip::where('image_path', 'like', $basePrefix . '.%')->first();
+        if ($strip && is_array($strip->raw_photos_data) && isset($strip->raw_photos_data[$snapIndex])) {
+            $resp = $serveDataUrl($strip->raw_photos_data[$snapIndex]);
+            if ($resp) {
+                return $resp;
+            }
+        }
+    }
+
+    // 2. Cek apakah merupakan photostrip utama
+    $strip = Photostrip::where('image_path', $cleanPath)->first();
+    if ($strip && $strip->image_data) {
+        $resp = $serveDataUrl($strip->image_data);
+        if ($resp) {
+            return $resp;
+        }
+    }
+
+    abort(404);
+})->where('path', '.*');

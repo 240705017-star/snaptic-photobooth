@@ -6,7 +6,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class Photostrip extends Model
 {
-    protected $fillable = ['user_id', 'frame_id', 'image_path'];
+    protected $fillable = ['user_id', 'frame_id', 'image_path', 'image_data', 'raw_photos_data'];
+
+    protected $hidden = ['image_data', 'raw_photos_data'];
+
+    protected $casts = [
+        'raw_photos_data' => 'array',
+    ];
 
     public function user()
     {
