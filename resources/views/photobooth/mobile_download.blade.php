@@ -30,6 +30,7 @@
             color: #36454F;
         }
     </style>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://unpkg.com" crossorigin><link rel="preload" as="script" href="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"><link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"><link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"><link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js">
 </head>
 <body class="snaptic-canvas min-h-screen px-4 py-8 antialiased">
     <div class="max-w-md mx-auto space-y-6">

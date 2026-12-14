@@ -32,7 +32,6 @@
             backdrop-filter: blur(4px);
             pointer-events: none;
         }
-        /* Luxury Shimmer & Playful Micro-Hover for all Buttons, Pills & Badges */
         .snaptic-mag-btn {
             position: relative;
             overflow: hidden;
@@ -44,14 +43,14 @@
             inset: 0;
             background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.26) 50%, transparent 75%);
             transform: translate3d(-120%, 0, 0);
-            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
             pointer-events: none;
         }
         .snaptic-mag-btn:hover::after {
             transform: translate3d(120%, 0, 0);
         }
         .snaptic-mag-btn svg {
-            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
         .snaptic-mag-btn:hover svg:first-child {
             transform: rotate(90deg) scale(1.12);
@@ -60,7 +59,7 @@
             transform: translate3d(4px, 0, 0);
         }
         .snaptic-pill-hover {
-            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.22s ease, box-shadow 0.22s ease;
             will-change: transform;
         }
         .snaptic-pill-hover:hover {
@@ -73,55 +72,49 @@
 
     function loadScript(src) {
         return new Promise((resolve) => {
-            if (document.querySelector(`script[src="${src}"]`)) return resolve();
+            const existing = document.querySelector(`script[src="${src}"]`);
+            if (existing) {
+                if (existing.dataset.loaded === '1') return resolve();
+                existing.addEventListener('load', resolve, { once: true });
+                existing.addEventListener('error', resolve, { once: true });
+                return;
+            }
             const s = document.createElement('script');
             s.src = src;
-            s.async = true;
-            s.onload = resolve;
+            s.async = false;
+            s.onload = () => { s.dataset.loaded = '1'; resolve(); };
             s.onerror = resolve;
             document.head.appendChild(s);
         });
     }
 
-    async function bootMotion() {
-        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (prefersReduced) return;
+    // Start downloading immediately in <head>, don't wait for DOMContentLoaded!
+    const libsReady = Promise.all([
+        loadScript('https://unpkg.com/lenis@1.1.20/dist/lenis.min.js'),
+        loadScript('https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js'),
+        loadScript('https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js'),
+        loadScript('https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js'),
+    ]);
 
-        await Promise.all([
-            loadScript('https://unpkg.com/lenis@1.1.20/dist/lenis.min.js'),
-            loadScript('https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js'),
-            loadScript('https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js'),
-        ]);
-        await loadScript('https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js');
+    const domReady = new Promise((resolve) => {
+        if (document.readyState !== 'loading') resolve();
+        else document.addEventListener('DOMContentLoaded', resolve, { once: true });
+    });
 
+    let lenisInstance = null;
+
+    function scanAndAnimate(root = document) {
         const MotionLib = window.Motion || {};
         const mAnimate = MotionLib.animate;
         const mInView = MotionLib.inView;
 
-        // 1. LENIS SMOOTH SCROLL
-        let lenis = null;
-        if (window.Lenis) {
-            lenis = new Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 0.95 });
-            document.querySelectorAll('a[href*="#"]').forEach(anchor => {
-                anchor.addEventListener('click', e => {
-                    const url = new URL(anchor.href, window.location.origin);
-                    if (url.pathname === window.location.pathname && url.hash) {
-                        const target = document.querySelector(url.hash);
-                        if (target) {
-                            e.preventDefault();
-                            lenis.scrollTo(target, { offset: -88, duration: 1.05 });
-                        }
-                    }
-                });
-            });
-        }
-
-        // 2. GSAP + SCROLLTRIGGER (PER KATA, 1-PER-1, PARALLAX)
+        // GSAP + SCROLLTRIGGER
         if (window.gsap && window.ScrollTrigger) {
             gsap.registerPlugin(ScrollTrigger);
-            if (lenis) {
-                lenis.on('scroll', ScrollTrigger.update);
-                gsap.ticker.add(time => lenis.raf(time * 1000));
+            if (lenisInstance && !window.__snapticLenisBound) {
+                window.__snapticLenisBound = true;
+                lenisInstance.on('scroll', ScrollTrigger.update);
+                gsap.ticker.add(time => lenisInstance.raf(time * 1000));
                 gsap.ticker.lagSmoothing(0);
             }
 
@@ -155,66 +148,91 @@
                 walk(el);
             }
 
-            document.querySelectorAll('h1, h2').forEach(heading => {
-                if (heading.closest('#snaptic-splash') || heading.closest('header')) return;
+            root.querySelectorAll('h1, h2').forEach(heading => {
+                if (heading.dataset.headingAnimated || heading.closest('#snaptic-splash') || heading.closest('header')) return;
+                heading.dataset.headingAnimated = '1';
                 splitHeadingWords(heading);
                 const words = heading.querySelectorAll('.snaptic-word');
                 if (!words.length) return;
-                gsap.fromTo(words,
-                    { yPercent: 115, opacity: 0 },
-                    {
-                        yPercent: 0, opacity: 1, duration: 0.72, stagger: 0.055, ease: 'power3.out', clearProps: 'transform',
-                        scrollTrigger: { trigger: heading, start: 'top 92%', once: true }
-                    }
-                );
+                const inViewport = heading.getBoundingClientRect().top < window.innerHeight * 0.95;
+                if (inViewport) {
+                    gsap.fromTo(words,
+                        { yPercent: 110, opacity: 0 },
+                        { yPercent: 0, opacity: 1, duration: 0.65, stagger: 0.045, ease: 'power3.out', clearProps: 'transform' }
+                    );
+                } else {
+                    gsap.fromTo(words,
+                        { yPercent: 110, opacity: 0 },
+                        {
+                            yPercent: 0, opacity: 1, duration: 0.65, stagger: 0.045, ease: 'power3.out', clearProps: 'transform',
+                            scrollTrigger: { trigger: heading, start: 'top 92%', once: true }
+                        }
+                    );
+                }
             });
 
             ['main section', 'form', '.max-w-7xl', '.max-w-md'].forEach(sel => {
-                document.querySelectorAll(sel).forEach(container => {
+                root.querySelectorAll(sel).forEach(container => {
                     if (container.dataset.staggerDone || container.closest('#snaptic-splash')) return;
                     const items = Array.from(container.querySelectorAll(':scope > p, :scope > div > p, :scope > div > div > p, :scope > .space-y-4 > div, :scope > .space-y-5 > div, :scope > .space-y-3 > details, :scope > div > .flex-wrap, :scope > button[type="submit"], :scope > div > button[type="submit"]'))
                         .filter(el => !el.closest('#snaptic-splash') && el.offsetHeight > 0);
                     if (!items.length) return;
                     container.dataset.staggerDone = '1';
-                    gsap.fromTo(items,
-                        { y: 18, opacity: 0 },
-                        {
-                            y: 0, opacity: 1, duration: 0.6, stagger: 0.075, ease: 'power2.out', clearProps: 'transform',
-                            scrollTrigger: { trigger: container, start: 'top 90%', once: true }
-                        }
-                    );
+                    const inViewport = container.getBoundingClientRect().top < window.innerHeight * 0.94;
+                    if (inViewport) {
+                        gsap.fromTo(items,
+                            { y: 16, opacity: 0 },
+                            { y: 0, opacity: 1, duration: 0.52, stagger: 0.06, ease: 'power2.out', clearProps: 'transform' }
+                        );
+                    } else {
+                        gsap.fromTo(items,
+                            { y: 16, opacity: 0 },
+                            {
+                                y: 0, opacity: 1, duration: 0.52, stagger: 0.06, ease: 'power2.out', clearProps: 'transform',
+                                scrollTrigger: { trigger: container, start: 'top 92%', once: true }
+                            }
+                        );
+                    }
                 });
             });
 
-            document.querySelectorAll('main section .lg\\:col-span-5, .animate-float, #katalog .grid > div:nth-child(2), #framesGrid > div:nth-child(3n+2), #strip-preview').forEach((el, idx) => {
-                const offset = idx % 2 === 0 ? -16 : 14;
+            root.querySelectorAll('main section .lg\\:col-span-5, .animate-float, #katalog .grid > div:nth-child(2), #framesGrid > div:nth-child(3n+2), #strip-preview').forEach((el, idx) => {
+                if (el.dataset.parallaxDone) return;
+                el.dataset.parallaxDone = '1';
+                const offset = idx % 2 === 0 ? -15 : 13;
                 gsap.fromTo(el, { y: -offset }, {
                     y: offset, ease: 'none', force3D: true,
-                    scrollTrigger: { trigger: el.closest('section') || el.parentElement || el, start: 'top bottom', end: 'bottom top', scrub: 0.6 }
+                    scrollTrigger: { trigger: el.closest('section') || el.parentElement || el, start: 'top bottom', end: 'bottom top', scrub: 0.5 }
                 });
             });
+
+            ScrollTrigger.refresh();
         }
 
-        // 3. MOTION: CARD SPRING, LAYOUT GLIDE & PLAYFUL MAGNETIC HOVER FOR STATIC BUTTONS/PILLS
+        // MOTION: CARDS, MAGNETIC BUTTONS, PILLS & GLIDE
         if (mAnimate) {
-            const cards = Array.from(new Set(document.querySelectorAll('.luxury-card, .frame-card, #katalog .grid > div, #pengalaman .grid > div, .grid > .group, .rounded-3xl.bg-\\[\\#FFFFFF\\], .rounded-2xl.bg-\\[\\#FFFFFF\\]')))
+            const cards = Array.from(new Set(root.querySelectorAll('.luxury-card, .frame-card, #katalog .grid > div, #pengalaman .grid > div, .grid > .group, .rounded-3xl.bg-\\[\\#FFFFFF\\], .rounded-2xl.bg-\\[\\#FFFFFF\\]')))
                 .filter(c => !c.closest('header') && !c.closest('#snaptic-splash'));
 
             cards.forEach((card, i) => {
                 if (card.dataset.motionCard) return;
                 card.dataset.motionCard = '1';
+                const inViewport = card.getBoundingClientRect().top < window.innerHeight * 0.95;
                 const runEnter = () => {
-                    mAnimate(card, { opacity: [0, 1], transform: ['translate3d(0, 20px, 0) scale(0.975)', 'translate3d(0, 0, 0) scale(1)'] }, { duration: 0.52, delay: (i % 4) * 0.075, easing: [0.22, 1, 0.36, 1] });
+                    mAnimate(card, { opacity: [0, 1], transform: ['translate3d(0, 18px, 0) scale(0.98)', 'translate3d(0, 0, 0) scale(1)'] }, { duration: 0.46, delay: (i % 4) * 0.06, easing: [0.22, 1, 0.36, 1] });
                 };
-                if (mInView) { card.style.opacity = '0'; mInView(card, runEnter, { amount: 0.12 }); }
-                else runEnter();
+                if (inViewport || !mInView) {
+                    runEnter();
+                } else {
+                    card.style.opacity = '0';
+                    mInView(card, runEnter, { amount: 0.1 });
+                }
 
-                card.addEventListener('mouseenter', () => mAnimate(card, { transform: 'translate3d(0, -4px, 0) scale(1.008)' }, { duration: 0.26, easing: [0.22, 1, 0.36, 1] }));
-                card.addEventListener('mouseleave', () => mAnimate(card, { transform: 'translate3d(0, 0, 0) scale(1)' }, { duration: 0.3, easing: [0.22, 1, 0.36, 1] }));
+                card.addEventListener('mouseenter', () => mAnimate(card, { transform: 'translate3d(0, -4px, 0) scale(1.008)' }, { duration: 0.24, easing: [0.22, 1, 0.36, 1] }));
+                card.addEventListener('mouseleave', () => mAnimate(card, { transform: 'translate3d(0, 0, 0) scale(1)' }, { duration: 0.28, easing: [0.22, 1, 0.36, 1] }));
             });
 
-            // Magnetic + Playful Spring Hover on ALL Buttons & Action Pills across all pages
-            document.querySelectorAll('a.rounded-full, button.rounded-full, a.btn-burgundy, button[type="submit"], .slot-pill').forEach(btn => {
+            root.querySelectorAll('a.rounded-full, button.rounded-full, a.btn-burgundy, button[type="submit"], .slot-pill').forEach(btn => {
                 if (btn.dataset.magBound || btn.closest('#snaptic-splash')) return;
                 btn.dataset.magBound = '1';
                 btn.classList.add('snaptic-mag-btn');
@@ -227,31 +245,29 @@
                 }, { passive: true });
 
                 btn.addEventListener('mouseleave', () => {
-                    mAnimate(btn, { transform: 'translate3d(0, 0, 0) scale(1)' }, { duration: 0.38, easing: [0.34, 1.56, 0.64, 1] });
+                    mAnimate(btn, { transform: 'translate3d(0, 0, 0) scale(1)' }, { duration: 0.34, easing: [0.34, 1.56, 0.64, 1] });
                 });
             });
 
-            // Subtle playful hover lift on static badges, pills & form inputs
-            document.querySelectorAll('main .inline-flex.rounded-full, main input[type="text"], main input[type="email"], main input[type="password"], main select').forEach(el => {
+            root.querySelectorAll('main .inline-flex.rounded-full, main input[type="text"], main input[type="email"], main input[type="password"], main select').forEach(el => {
                 if (el.matches('a, button') || el.closest('#snaptic-splash')) return;
                 el.classList.add('snaptic-pill-hover');
             });
 
-            // Navbar Gliding Hover Pill
             const navList = document.getElementById('snaptic-nav-list');
             const navGlide = document.getElementById('snaptic-nav-glide');
             const navItems = navList ? navList.querySelectorAll('[data-nav-item]') : [];
-            if (navList && navGlide && navItems.length) {
+            if (navList && navGlide && navItems.length && !navList.dataset.glideBound) {
+                navList.dataset.glideBound = '1';
                 navItems.forEach(item => {
                     item.addEventListener('mouseenter', () => {
-                        mAnimate(navGlide, { opacity: 1, transform: `translate3d(${item.offsetLeft}px, 0, 0)`, width: `${item.offsetWidth}px` }, { duration: 0.26, easing: [0.22, 1, 0.36, 1] });
+                        mAnimate(navGlide, { opacity: 1, transform: `translate3d(${item.offsetLeft}px, 0, 0)`, width: `${item.offsetWidth}px` }, { duration: 0.24, easing: [0.22, 1, 0.36, 1] });
                     });
                 });
-                navList.addEventListener('mouseleave', () => mAnimate(navGlide, { opacity: 0 }, { duration: 0.2 }));
+                navList.addEventListener('mouseleave', () => mAnimate(navGlide, { opacity: 0 }, { duration: 0.18 }));
             }
 
-            // Shared Smooth Layout Highlight across ALL Grids
-            document.querySelectorAll('main .grid').forEach(grid => {
+            root.querySelectorAll('main .grid').forEach(grid => {
                 const children = Array.from(grid.children).filter(el => el.offsetHeight > 40);
                 if (children.length < 2 || grid.dataset.glideGrid) return;
                 grid.dataset.glideGrid = '1';
@@ -269,36 +285,80 @@
                             transform: `translate3d(${cell.offsetLeft - 6}px, ${cell.offsetTop - 6}px, 0)`,
                             width: `${cell.offsetWidth + 12}px`,
                             height: `${cell.offsetHeight + 12}px`,
-                        }, { duration: 0.32, easing: [0.22, 1, 0.36, 1] });
+                        }, { duration: 0.28, easing: [0.22, 1, 0.36, 1] });
                     });
                 });
-                grid.addEventListener('mouseleave', () => mAnimate(glowPill, { opacity: 0 }, { duration: 0.2 }));
+                grid.addEventListener('mouseleave', () => mAnimate(glowPill, { opacity: 0 }, { duration: 0.18 }));
+            });
+        }
+    }
+
+    async function bootMotion() {
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced) return;
+
+        await Promise.all([libsReady, domReady]);
+
+        if (window.Lenis && !lenisInstance) {
+            lenisInstance = new Lenis({ lerp: 0.09, smoothWheel: true, wheelMultiplier: 0.95 });
+            document.querySelectorAll('a[href*="#"]').forEach(anchor => {
+                anchor.addEventListener('click', e => {
+                    const url = new URL(anchor.href, window.location.origin);
+                    if (url.pathname === window.location.pathname && url.hash) {
+                        const target = document.querySelector(url.hash);
+                        if (target) {
+                            e.preventDefault();
+                            lenisInstance.scrollTo(target, { offset: -88, duration: 1.0 });
+                        }
+                    }
+                });
             });
         }
 
-        // 4. EFEK KLIK LUXURY DI SEMUA HALAMAN + ANIMASI SIMPAN KE GALERI
-        document.addEventListener('pointerdown', e => {
-            const ripple = document.createElement('span');
-            ripple.className = 'snaptic-click-ripple';
-            ripple.style.left = `${e.clientX}px`;
-            ripple.style.top = `${e.clientY}px`;
-            document.body.appendChild(ripple);
+        scanAndAnimate(document);
 
-            if (mAnimate) {
-                mAnimate(ripple, { transform: ['scale(0.35)', 'scale(2.5)'], opacity: [0.88, 0] }, { duration: 0.48, easing: [0.22, 1, 0.36, 1] }).finished.then(() => ripple.remove());
-            } else {
-                setTimeout(() => ripple.remove(), 420);
-            }
+        // Observe dynamic DOM updates (e.g. catalog filter / photo capture / frame grids)
+        if (document.body && !window.__snapticObserver) {
+            let debounceTimer = null;
+            window.__snapticObserver = new MutationObserver(() => {
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(() => scanAndAnimate(document), 60);
+            });
+            window.__snapticObserver.observe(document.body, { childList: true, subtree: true });
+        }
 
-            const clickable = e.target.closest('a, button, summary, label[for]');
-            if (clickable && mAnimate) {
-                mAnimate(clickable, { transform: ['scale(1)', 'scale(0.95)', 'scale(1)'] }, { duration: 0.26, easing: [0.34, 1.56, 0.64, 1] });
-                const labelTxt = (clickable.textContent || '').toLowerCase();
-                if (labelTxt.includes('simpan') && (labelTxt.includes('galeri') || labelTxt.includes('hasil') || labelTxt.includes('foto') || clickable.id?.toLowerCase().includes('save'))) {
-                    showLuxurySaveFeedback(mAnimate);
+        // Re-run instantly on browser back/forward cache restore (pageshow)
+        window.addEventListener('pageshow', (e) => {
+            if (e.persisted) scanAndAnimate(document);
+        });
+
+        // Global luxury click ripple & save feedback
+        if (!window.__snapticClickBound) {
+            window.__snapticClickBound = true;
+            document.addEventListener('pointerdown', e => {
+                const mAnimate = window.Motion?.animate;
+                const ripple = document.createElement('span');
+                ripple.className = 'snaptic-click-ripple';
+                ripple.style.left = `${e.clientX}px`;
+                ripple.style.top = `${e.clientY}px`;
+                document.body.appendChild(ripple);
+
+                if (mAnimate) {
+                    mAnimate(ripple, { transform: ['scale(0.35)', 'scale(2.5)'], opacity: [0.88, 0] }, { duration: 0.45, easing: [0.22, 1, 0.36, 1] }).finished.then(() => ripple.remove());
+                } else {
+                    setTimeout(() => ripple.remove(), 400);
                 }
-            }
-        }, { passive: true });
+
+                const clickable = e.target.closest('a, button, summary, label[for]');
+                if (clickable && mAnimate) {
+                    mAnimate(clickable, { transform: ['scale(1)', 'scale(0.95)', 'scale(1)'] }, { duration: 0.24, easing: [0.34, 1.56, 0.64, 1] });
+                    const labelTxt = (clickable.textContent || '').toLowerCase();
+                    if (labelTxt.includes('simpan') && (labelTxt.includes('galeri') || labelTxt.includes('hasil') || labelTxt.includes('foto') || clickable.id?.toLowerCase().includes('save'))) {
+                        showLuxurySaveFeedback(mAnimate);
+                    }
+                }
+            }, { passive: true });
+        }
     }
 
     function showLuxurySaveFeedback(mAnimate) {
@@ -321,12 +381,11 @@
         `;
         document.body.appendChild(overlay);
         if (mAnimate) {
-            mAnimate(overlay, { opacity: [0, 1] }, { duration: 0.22 });
-            mAnimate(overlay.firstElementChild, { transform: ['translate3d(0, 14px, 0) scale(0.94)', 'translate3d(0, 0, 0) scale(1)'] }, { duration: 0.34, easing: [0.22, 1, 0.36, 1] });
+            mAnimate(overlay, { opacity: [0, 1] }, { duration: 0.2 });
+            mAnimate(overlay.firstElementChild, { transform: ['translate3d(0, 14px, 0) scale(0.94)', 'translate3d(0, 0, 0) scale(1)'] }, { duration: 0.3, easing: [0.22, 1, 0.36, 1] });
         }
         setTimeout(() => overlay.remove(), 4500);
     }
 
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootMotion);
-    else bootMotion();
+    bootMotion();
 })();
