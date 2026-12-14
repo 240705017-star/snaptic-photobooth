@@ -64,10 +64,7 @@
                         </div>
                     </div>
 
-                    <span class="absolute top-3.5 right-3.5 font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-transparent border border-[#E7E2DA] text-[#141B34]">
-                        {{ $poseCount }} Pose
-                    </span>
-                </a>
+                    </a>
 
                 <div class="flex items-center justify-between gap-3 px-0.5">
                     <div class="min-w-0">

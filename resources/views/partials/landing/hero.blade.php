@@ -69,7 +69,7 @@
                         <div>
                             <p class="font-serif italic text-lg leading-none text-[#141B34]">Snaptic Mini Booth</p>
                             <p class="font-mono text-[9px] text-[#36454F] mt-1">Klik shutter untuk uji kilat</p>
-                        </div>
+                        </div><span class="ml-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F7F3EC] border border-[#C8A45D]/40 font-mono text-[9px] uppercase tracking-[0.2em] text-[#4E131D] font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-[#4E131D] animate-pulse"></span>Studio</span>
                     </div>
                     </div>
 
