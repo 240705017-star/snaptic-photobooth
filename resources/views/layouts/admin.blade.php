@@ -59,7 +59,7 @@
         .group:hover .snaptic-logo-spin { transform: rotate(180deg); }
         .group:active .snaptic-logo-spin { transform: rotate(360deg) scale(0.92); transition-duration: 0.25s; }
         /* Penyelarasan otomatis kelas lama di sub-halaman admin */
-        main h1, main h2, main h3 { font-family: 'Playfair Display', serif !important; color: #141B34 !important; }
+        main h1, main h2 { font-family: 'Playfair Display', serif !important; color: #141B34 !important; }
         main .bg-\[\#13161C\], main .bg-\[\#0E1015\], main .bg-\[\#0B0D11\], main .bg-\[\#190208\], main .bg-\[\#0D0104\], main .bg-\[\#0B0103\], main .bg-\[\#1F242D\], main .bg-\[\#181B22\] {
             background: #FFFFFF !important;
             border-color: #E7E2DA !important;
