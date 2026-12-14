@@ -71,7 +71,6 @@
 
                 <div class="flex items-center justify-between gap-3 px-0.5">
                     <div class="min-w-0">
-                        <p class="font-mono text-[9px] uppercase tracking-[0.2em] text-[#36454F]">{{ $layoutLabel }}</p>
                         <h3 class="text-sm font-semibold text-[#141B34] truncate mt-0.5 group-hover:text-[#4E131D] transition-colors">{{ $frame->name }}</h3>
                     </div>
 

@@ -71,10 +71,7 @@
                             <p class="font-mono text-[9px] text-[#36454F] mt-1">Klik shutter untuk uji kilat</p>
                         </div>
                     </div>
-                    <span id="demo-pose-badge" data-count="1" class="font-mono text-[10px] px-2.5 py-1 rounded-full bg-[#FFF8F0] text-[#4E131D] font-medium">
-                        Pose #1/4
-                    </span>
-                </div>
+                    </div>
 
                 <!-- Warm Sand Chamber -->
                 <div class="relative bg-[#FFF8F0] rounded-2xl p-4 border border-[#E7E2DA] flex flex-col items-center overflow-hidden">
