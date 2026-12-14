@@ -53,7 +53,7 @@
                                 </div>
                             @endforeach
 
-                            <img src="{{ asset('storage/' . $frame->overlay_image) }}?v={{ time() }}"
+                            <img onerror="this.remove()" src="{{ asset('storage/' . $frame->overlay_image) }}?v={{ time() }}"
                                  alt="{{ $frame->name }}"
                                  class="relative w-full h-full object-fill z-10">
                         </div>
