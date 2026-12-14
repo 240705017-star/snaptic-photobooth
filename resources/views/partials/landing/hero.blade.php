@@ -84,7 +84,7 @@
                     <div id="demo-strip" class="animate-float w-44 p-2.5 rounded-xl shadow-[0_18px_36px_-10px_rgba(27,20,22,0.16)] border border-[#E7E2DA] transition-all duration-300" style="background-color: #FFFFFF;">
                         <div class="space-y-1.5">
                             @foreach(array_slice($safePortraits, 0, 3) as $idx => $imgUrl)
-                                <div class="aspect-[16/10] rounded-lg overflow-hidden bg-[#F8F8F6]">
+                                <div class="aspect-[16/10] rounded-lg overflow-hidden bg-transparent">
                                     <img src="{{ $imgUrl }}" alt="Demo Pose {{ $idx + 1 }}" loading="lazy"
                                          class="demo-photo w-full h-full object-cover transition-all duration-300">
                                 </div>

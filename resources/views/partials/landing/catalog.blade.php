@@ -5,7 +5,7 @@
     $gridCols = $itemCount === 4 ? 'lg:grid-cols-4' : 'md:grid-cols-3';
 @endphp
 
-<section id="katalog" class="pb-24 bg-[#F2EFE9]/85 border-y border-[#E7E2DA]/80 w-full">
+<section id="katalog" class="pb-24 bg-transparent w-full">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
         <div>
@@ -64,7 +64,7 @@
                         </div>
                     </div>
 
-                    <span class="absolute top-3.5 right-3.5 font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-[#F8F8F6] border border-[#E7E2DA] text-[#141B34]">
+                    <span class="absolute top-3.5 right-3.5 font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-transparent border border-[#E7E2DA] text-[#141B34]">
                         {{ $poseCount }} Pose
                     </span>
                 </a>

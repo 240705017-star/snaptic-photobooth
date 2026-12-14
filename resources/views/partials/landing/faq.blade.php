@@ -1,4 +1,4 @@
-<section id="faq" class="max-w-4xl mx-auto px-6 pb-12 snaptic-band-recessed">
+<section id="faq" class="max-w-4xl mx-auto px-6 pb-12 ">
     <div class="text-center mb-10">
         <p class="font-mono text-[10px] font-medium uppercase tracking-[0.25em] text-[#4E131D] mb-2">Panduan Studio</p>
         <h2 class="text-3xl font-semibold text-[#141B34]">Pertanyaan Umum</h2>
@@ -37,7 +37,7 @@
         </p>
         <div class="pt-2">
             <a href="{{ auth()->check() ? route('photobooth.booth') : route('login') }}"
-               class="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-[#F8F8F6] text-[#141B34] font-semibold text-sm hover:bg-[#FFF8F0] transition">
+               class="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-transparent text-[#141B34] font-semibold text-sm hover:bg-[#FFF8F0] transition">
                 <x-snaptic-icon name="aperture" class="w-4 h-4 text-[#4E131D]" />
                 <span>Mulai Sesi Foto</span>
             </a>

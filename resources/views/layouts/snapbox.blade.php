@@ -108,12 +108,13 @@
             transform: rotate(360deg) scale(0.92);
             transition-duration: 0.3s;
         }
-                                    .snaptic-band-recessed {
-            width: 100%;
-            background: linear-gradient(180deg, #ECE7DF 0%, #F2EFE9 15%, #F2EFE9 85%, #ECE7DF 100%);
-            box-shadow: inset 0 12px 24px -14px rgba(20, 27, 52, 0.08), inset 0 -12px 24px -14px rgba(20, 27, 52, 0.08);
-            border-top: 1px solid #E5DFD5;
-            border-bottom: 1px solid #E5DFD5;
+                                            body.snaptic-canvas {
+            background-color: #F7F3EC;
+            background-image:
+                radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.85) 0%, transparent 45%),
+                radial-gradient(circle at 82% 38%, rgba(235, 227, 215, 0.55) 0%, transparent 50%),
+                radial-gradient(circle at 50% 85%, rgba(235, 227, 215, 0.5) 0%, transparent 55%);
+            box-shadow: inset 0 0 90px rgba(20, 27, 52, 0.045);
         }
     </style>
     @stack('styles')
@@ -151,12 +152,13 @@
             transform: rotate(360deg) scale(0.92);
             transition-duration: 0.3s;
         }
-                                    .snaptic-band-recessed {
-            width: 100%;
-            background: linear-gradient(180deg, #ECE7DF 0%, #F2EFE9 15%, #F2EFE9 85%, #ECE7DF 100%);
-            box-shadow: inset 0 12px 24px -14px rgba(20, 27, 52, 0.08), inset 0 -12px 24px -14px rgba(20, 27, 52, 0.08);
-            border-top: 1px solid #E5DFD5;
-            border-bottom: 1px solid #E5DFD5;
+                                            body.snaptic-canvas {
+            background-color: #F7F3EC;
+            background-image:
+                radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.85) 0%, transparent 45%),
+                radial-gradient(circle at 82% 38%, rgba(235, 227, 215, 0.55) 0%, transparent 50%),
+                radial-gradient(circle at 50% 85%, rgba(235, 227, 215, 0.5) 0%, transparent 55%);
+            box-shadow: inset 0 0 90px rgba(20, 27, 52, 0.045);
         }
     </style>
     <style>
@@ -174,12 +176,13 @@
             transform: rotate(360deg) scale(0.92);
             transition-duration: 0.3s;
         }
-                                    .snaptic-band-recessed {
-            width: 100%;
-            background: linear-gradient(180deg, #ECE7DF 0%, #F2EFE9 15%, #F2EFE9 85%, #ECE7DF 100%);
-            box-shadow: inset 0 12px 24px -14px rgba(20, 27, 52, 0.08), inset 0 -12px 24px -14px rgba(20, 27, 52, 0.08);
-            border-top: 1px solid #E5DFD5;
-            border-bottom: 1px solid #E5DFD5;
+                                            body.snaptic-canvas {
+            background-color: #F7F3EC;
+            background-image:
+                radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.85) 0%, transparent 45%),
+                radial-gradient(circle at 82% 38%, rgba(235, 227, 215, 0.55) 0%, transparent 50%),
+                radial-gradient(circle at 50% 85%, rgba(235, 227, 215, 0.5) 0%, transparent 55%);
+            box-shadow: inset 0 0 90px rgba(20, 27, 52, 0.045);
         }
     </style>
 </head>
