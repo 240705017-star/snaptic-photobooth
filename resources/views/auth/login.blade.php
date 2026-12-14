@@ -142,7 +142,7 @@
 
                 @if ($errors->any())
                     <div class="mt-4 rounded-xl bg-[#4E131D]/8 border border-[#4E131D]/25 px-4 py-3 text-xs text-[#4E131D]">
-                        {{ \->first() === 'These credentials do not match our records.' ? 'Email atau password tidak sesuai dengan akun yang terdaftar.' : \->first() }}
+                        {{ $errors->first() === 'These credentials do not match our records.' ? 'Email atau password tidak sesuai dengan akun yang terdaftar.' : $errors->first() }}
                     </div>
                 @endif
 
