@@ -1,4 +1,5 @@
-<section id="pengalaman" class="max-w-7xl mx-auto px-6 pb-24 snaptic-band-recessed">
+<section id="pengalaman" class="pb-24 snaptic-band-recessed w-full">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="bg-transparent p-8 sm:p-12">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
@@ -37,5 +38,6 @@
                 </p>
             </div>
         </div>
+    </div>
     </div>
 </section>

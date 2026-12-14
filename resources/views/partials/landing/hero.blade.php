@@ -8,7 +8,8 @@
     ];
 @endphp
 
-<section id="beranda" class="relative max-w-7xl mx-auto px-6 pt-14 pb-20 lg:pt-20 lg:pb-24">
+<section id="beranda" class="relative   pt-14 pb-20 lg:pt-20 lg:pb-24 w-full">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <!-- Left Editorial Copy -->
         <div class="lg:col-span-7 space-y-6">
@@ -116,5 +117,6 @@
                 </div>
             </div>
         </div>
+    </div>
     </div>
 </section>

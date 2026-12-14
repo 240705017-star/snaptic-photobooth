@@ -5,7 +5,8 @@
     $gridCols = $itemCount === 4 ? 'lg:grid-cols-4' : 'md:grid-cols-3';
 @endphp
 
-<section id="katalog" class="max-w-7xl mx-auto px-6 pb-24 bg-[#F2EFE9]/85 border-y border-[#E7E2DA]/80">
+<section id="katalog" class="pb-24 bg-[#F2EFE9]/85 border-y border-[#E7E2DA]/80 w-full">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
         <div>
             <p class="font-mono text-[10px] font-medium uppercase tracking-[0.25em] text-[#4E131D] mb-2">Koleksi Pilihan</p>
@@ -86,5 +87,6 @@
                 Koleksi frame sedang disiapkan oleh studio.
             </div>
         @endforelse
+    </div>
     </div>
 </section>

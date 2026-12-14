@@ -1,4 +1,5 @@
-<section id="cara-kerja" class="max-w-7xl mx-auto px-6 py-16 border-t border-[#E5C185]/15">
+<section id="cara-kerja" class="py-16 border-t border-[#E5C185]/15 w-full">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
         <div>
             <span class="font-mono text-[10px] uppercase tracking-[0.26em] text-[#E5C185]">Seamless Workflow</span>
@@ -27,5 +28,6 @@
             <h3 class="font-serif text-xl font-bold text-[#FCF6EC]">Cetak, GIF &amp; Scan QR</h3>
             <p class="text-xs text-[#CBB8AE] mt-2 leading-relaxed">Unduh strip resolusi penuh, animasi GIF, atau scan QR untuk menyimpan ke galeri HP.</p>
         </div>
+    </div>
     </div>
 </section>
