@@ -9,12 +9,12 @@
         <div>
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFF8F0] border border-[#E7E2DA] mb-3.5">
                 <span class="w-1.5 h-1.5 rounded-full bg-[#4E131D]"></span>
-                <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-[#4E131D] font-semibold">
+                <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-[#4E131D]">
                     CONTROL ROOM &bull; RINGKASAN STUDIO
                 </span>
             </div>
-            <h1 class="font-serif text-4xl sm:text-5xl font-bold text-[#141B34] tracking-tight leading-[1.08]">
-                Ringkasan <span class="italic font-semibold text-[#4E131D]">Studio.</span>
+            <h1 class="font-serif text-4xl sm:text-[46px] font-medium text-[#141B34] tracking-tight leading-[1.08]">
+                Ringkasan <span class="italic font-normal text-[#4E131D]">Studio.</span>
             </h1>
             <p class="text-sm text-[#36454F] mt-2.5 max-w-xl leading-relaxed">
                 Pantau aktivitas pemotretan, koleksi bingkai, dan pengguna terdaftar secara langsung.
@@ -37,7 +37,7 @@
                     <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M5 19.5c1.6-3.2 4.2-4.8 7-4.8s5.4 1.6 7 4.8"/></svg>
                 </span>
             </div>
-            <div class="font-serif text-4xl font-bold text-[#141B34] mt-3">
+            <div class="font-serif text-4xl font-medium text-[#141B34] mt-3">
                 {{ str_pad(number_format($totalUsers, 0, ',', '.'), 2, '0', STR_PAD_LEFT) }}
             </div>
             <div class="mt-4 pt-3 border-t border-[#E7E2DA] font-mono text-[10px] uppercase tracking-[0.16em] text-[#4E131D]">
@@ -52,7 +52,7 @@
                     <x-snaptic-icon name="gallery" class="w-3.5 h-3.5" />
                 </span>
             </div>
-            <div class="font-serif text-4xl font-bold text-[#141B34] mt-3">
+            <div class="font-serif text-4xl font-medium text-[#141B34] mt-3">
                 {{ str_pad(number_format($totalPhotos, 0, ',', '.'), 2, '0', STR_PAD_LEFT) }}
             </div>
             <div class="mt-4 pt-3 border-t border-[#E7E2DA] font-mono text-[10px] uppercase tracking-[0.16em] text-[#4E131D]">
@@ -67,7 +67,7 @@
                     <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
                 </span>
             </div>
-            <div class="font-serif text-4xl font-bold text-[#141B34] mt-3">
+            <div class="font-serif text-4xl font-medium text-[#141B34] mt-3">
                 {{ str_pad($activeFrames, 2, '0', STR_PAD_LEFT) }}
             </div>
             <div class="mt-4 pt-3 border-t border-[#E7E2DA] font-mono text-[10px] uppercase tracking-[0.16em] text-[#4E131D]">
@@ -82,7 +82,7 @@
                     <x-snaptic-icon name="camera" class="w-3.5 h-3.5" />
                 </span>
             </div>
-            <div class="font-serif text-4xl font-bold text-[#141B34] mt-3">
+            <div class="font-serif text-4xl font-medium text-[#141B34] mt-3">
                 {{ str_pad($todayPhotos, 2, '0', STR_PAD_LEFT) }}
             </div>
             <div class="mt-4 pt-3 border-t border-[#E7E2DA] font-mono text-[10px] uppercase tracking-[0.16em] text-[#4E131D]">
@@ -96,7 +96,7 @@
         <div class="flex items-center justify-between mb-6">
             <div>
                 <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-[#4E131D]">Statistik Mingguan</span>
-                <h2 class="font-serif text-xl font-bold text-[#141B34] mt-0.5">
+                <h2 class="font-serif text-xl font-medium text-[#141B34] mt-0.5">
                     Foto per Hari <span class="italic font-normal text-[#4E131D]">(7 Hari Terakhir)</span>
                 </h2>
             </div>
@@ -133,7 +133,7 @@
         <div class="flex items-center justify-between mb-5">
             <div>
                 <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-[#4E131D]">Log Studio</span>
-                <h2 class="font-serif text-xl font-bold text-[#141B34] mt-0.5">
+                <h2 class="font-serif text-xl font-medium text-[#141B34] mt-0.5">
                     Foto <span class="italic font-normal text-[#4E131D]">Terbaru</span>
                 </h2>
             </div>
