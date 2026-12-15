@@ -69,7 +69,7 @@
                         <div>
                             <p class="font-serif italic text-lg leading-none text-[#141B34]">Snaptic Mini Booth</p>
                             <p class="font-mono text-[9px] text-[#36454F] mt-1">Klik shutter untuk uji kilat</p>
-                        </div><span class="ml-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F7F3EC] border border-[#C8A45D]/40 font-mono text-[9px] uppercase tracking-[0.2em] text-[#4E131D] font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-[#4E131D] animate-pulse"></span>Studio</span>
+                        </div><span class="ml-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F7F3EC] border border-[#C8A45D]/40 font-mono text-[9px] uppercase tracking-[0.2em] text-[#4E131D] font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-[#4E131D] "></span>Studio</span>
                     </div>
                     </div>
 
@@ -78,7 +78,7 @@
                     <div id="demo-flash" class="pointer-events-none absolute inset-0 bg-white opacity-0 transition-opacity duration-150 z-20"></div>
                     <div class="w-44 h-1.5 rounded-full bg-[#FED7B8]/60 mb-3"></div>
 
-                    <div id="demo-strip" class="animate-float w-44 p-2.5 rounded-xl shadow-[0_18px_36px_-10px_rgba(27,20,22,0.16)] border border-[#E7E2DA] transition-all duration-300" style="background-color: #FFFFFF;">
+                    <div id="demo-strip" class=" w-44 p-2.5 rounded-xl shadow-[0_18px_36px_-10px_rgba(27,20,22,0.16)] border border-[#E7E2DA] transition-all duration-300" style="background-color: #FFFFFF;">
                         <div class="space-y-1.5">
                             @foreach(array_slice($safePortraits, 0, 3) as $idx => $imgUrl)
                                 <div class="aspect-[16/10] rounded-lg overflow-hidden bg-transparent">

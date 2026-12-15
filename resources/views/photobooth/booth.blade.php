@@ -179,7 +179,7 @@
                                     Ulangi
                                 </button>
                                 <button type="button" id="btn-continue-snap" onclick="continueNextSnap()"
-                                        class="px-5 py-2 rounded-full bg-[#4E131D] text-[#FFFFFF] text-xs font-bold shadow-lg hover:-translate-y-0.5 active:scale-95 transition cursor-pointer">
+                                        class="px-5 py-2 rounded-full bg-[#4E131D] text-[#FFFFFF] text-xs font-bold shadow-lg  active:scale-95 transition cursor-pointer">
                                     Lanjutkan (3s)
                                 </button>
                             </div>
@@ -191,7 +191,7 @@
                 <div id="upload-container" class="hidden w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-[#F7F3EC] to-[#F7F3EC]">
                     <p class="font-serif text-lg text-[#141B34] font-semibold">Pilih foto dari perangkatmu untuk mengisi slot</p>
                     <p class="text-xs text-[#36454F] mt-1.5">Filter aktif tetap diterapkan otomatis ke foto yang diunggah</p>
-                    <label class="mt-6 px-7 py-3 rounded-full bg-[#4E131D] text-[#FFFFFF] text-xs font-bold cursor-pointer shadow-lg hover:-translate-y-0.5 active:scale-95 transition">
+                    <label class="mt-6 px-7 py-3 rounded-full bg-[#4E131D] text-[#FFFFFF] text-xs font-bold cursor-pointer shadow-lg  active:scale-95 transition">
                         Pilih File Foto
                         <input type="file" id="file-input" accept="image/*" multiple class="hidden">
                     </label>

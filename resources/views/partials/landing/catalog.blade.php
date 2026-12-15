@@ -45,7 +45,7 @@
                     }
                 @endphp
 
-                <div class="frame-card group rounded-2xl bg-[#FFFFFF] luxury-card border border-[#E7E2DA] shadow-[0_10px_28px_-6px_rgba(20,27,52,0.09),0_2px_6px_rgba(78,19,29,0.04)] hover:shadow-[0_18px_36px_-8px_rgba(20,27,52,0.14),0_4px_12px_rgba(78,19,29,0.08)] p-5 flex flex-col items-center justify-between transition-all duration-300 hover:-translate-y-1">
+                <div class="frame-card group rounded-2xl bg-[#FFFFFF] luxury-card border border-[#E7E2DA] shadow-[0_10px_28px_-6px_rgba(20,27,52,0.09),0_2px_6px_rgba(78,19,29,0.04)] hover:shadow-[0_18px_36px_-8px_rgba(20,27,52,0.14),0_4px_12px_rgba(78,19,29,0.08)] p-5 flex flex-col items-center justify-between transition-all duration-300 ">
                     <div class="w-full py-6 px-4 rounded-xl bg-[#F7F3EC] border border-[#E7E2DA]/80 flex items-center justify-center h-[300px]">
                         @if($primaryUrl)
                             <div class="relative rounded-lg overflow-hidden shadow-[0_14px_32px_rgba(20,27,52,0.16)] border border-black/10 group-hover:scale-[1.02] transition-transform duration-300"

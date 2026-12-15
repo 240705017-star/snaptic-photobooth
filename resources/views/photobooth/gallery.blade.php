@@ -49,7 +49,7 @@
     @if($photostrips->count() > 0)
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 mt-10">
             @foreach($photostrips as $strip)
-                <div class="group rounded-2xl bg-[#FFFFFF] border border-[#E7E2DA] shadow-[0_10px_28px_-6px_rgba(20,27,52,0.09),0_2px_6px_rgba(78,19,29,0.04)] p-6 flex flex-col items-center justify-between transition duration-300 hover:-translate-y-1 hover:border-[#E7E2DA]">
+                <div class="group rounded-2xl bg-[#FFFFFF] border border-[#E7E2DA] shadow-[0_10px_28px_-6px_rgba(20,27,52,0.09),0_2px_6px_rgba(78,19,29,0.04)] p-6 flex flex-col items-center justify-between transition duration-300  hover:border-[#E7E2DA]">
 
                     <!-- Area Preview Hasil Photostrip -->
                     <a href="{{ route('photobooth.result', $strip) }}"

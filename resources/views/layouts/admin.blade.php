@@ -116,6 +116,12 @@
     
     
     <link rel="stylesheet" href="{{ asset('snaptic-layout-lock.css') }}?v=5">
+    <style id="disable-motion-override">
+        table, tr, tbody, thead, .luxury-card, [class*="rounded-"] {
+            animation: none !important;
+            transform: none !important;
+        }
+    </style>
 </head>
 <body class="snaptic-canvas min-h-screen flex flex-col antialiased selection:bg-[#4E131D] selection:text-[#F8F8F6] overflow-x-hidden">
 

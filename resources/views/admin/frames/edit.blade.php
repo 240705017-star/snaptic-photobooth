@@ -161,7 +161,7 @@
 
                 <div class="w-full py-7 px-4 rounded-2xl bg-[#F7F3EC] border border-[#E8DFD5] flex items-center justify-center">
                     <div id="framePreviewCanvas"
-                         class="relative w-48 rounded-xl overflow-hidden shadow-[0_14px_32px_rgba(20,27,52,0.14)] border border-[#E8DFD5] animate-float"
+                         class="relative w-48 rounded-xl overflow-hidden shadow-[0_14px_32px_rgba(20,27,52,0.14)] border border-[#E8DFD5] "
                          style="aspect-ratio: {{ $frame->canvas_width ?: 600 }} / {{ $frame->canvas_height ?: 1800 }}; background-color: {{ $frame->bg_color }};">
                         @foreach($frame->slots as $slot)
                             @php
