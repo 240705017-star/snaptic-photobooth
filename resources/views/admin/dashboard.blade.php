@@ -122,30 +122,30 @@
 
         <!-- Grafik Bar 7 Hari (Kiri) + Bingkai Terpopuler & Pintasan Studio (Kanan) -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        <!-- Kiri (7 kolom): Grafik Bar 7 Hari Terakhir -->
+        <!-- Kiri (7 kolom): Grafik Bar Minggu Ini (Senin - Minggu, Klik untuk Analitik Lengkap) -->
         <div class="lg:col-span-7 luxury-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
                 <div>
                     <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-[#4E131D]">Statistik Mingguan</span>
                     <h2 class="font-serif text-2xl font-medium text-[#141B34] mt-1">
-                        Foto per Hari <span class="italic font-normal text-[#4E131D]">(7 Hari)</span>
+                        <a href="{{ route('admin.analytics', ['period' => 'daily']) }}" class="hover:text-[#4E131D] transition">Foto per Hari <span class="italic font-normal text-[#4E131D]">(Sen &ndash; Min)</span></a>
                     </h2>
                 </div>
                 <div class="flex items-center gap-2 self-start sm:self-auto">
                     <span class="font-mono text-[11px] text-[#36454F] px-3 py-1 rounded-full bg-[#F5EFEA] border border-[#E7E2DA]">
                         Total: <strong class="text-[#141B34]">{{ collect($chartData)->sum('count') }}</strong> foto
                     </span>
-                    <span class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#4E131D] px-3 py-1 rounded-full bg-[#FFF8F0] border border-[#E7E2DA]">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#4E131D]"></span>
-                        Live
-                    </span>
+                    <a href="{{ route('admin.analytics', ['period' => 'monthly', 'range' => 6]) }}" class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] bg-[#4E131D] !text-white px-3.5 py-1.5 rounded-full hover:bg-[#3A0D15] transition">
+                        <span>Analitik Lengkap</span>
+                        <span>&rarr;</span>
+                    </a>
                 </div>
             </div>
 
             @php
                 $maxCount = max(collect($chartData)->max('count'), 1);
             @endphp
-            <div class="grid grid-cols-7 gap-2.5 sm:gap-3.5 items-end h-48 pt-8 px-1 border-t border-[#E7E2DA]/70">
+            <a href="{{ route('admin.analytics', ['period' => 'daily']) }}" title="Klik untuk membuka grafik detail per bulan & per tahun" class="grid grid-cols-7 gap-2.5 sm:gap-3.5 items-end h-48 pt-8 px-1 border-t border-[#E7E2DA]/70 cursor-pointer">
                 @foreach($chartData as $item)
                     @php
                         $hasData = $item['count'] > 0;

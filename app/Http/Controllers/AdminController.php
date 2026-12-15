@@ -19,14 +19,28 @@ class AdminController extends Controller
         $activeFrames = Frame::where('is_active', true)->count();
         $todayPhotos = Photostrip::whereDate('created_at', Carbon::today())->count();
 
-        // Statistik 7 hari terakhir (Sen - Min)
+        // Statistik minggu berjalan mulai dari Senin sampai Minggu (Sen - Min)
         $chartData = [];
-        $hariIndo = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
-        for ($i = 6; $i >= 0; $i--) {
-            $date = Carbon::today()->subDays($i);
+        $hariIndo = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+        $startOfWeek = Carbon::today()->startOfWeek(Carbon::MONDAY);
+        $endOfWeek = $startOfWeek->copy()->addDays(6);
+
+        $weeklyRaw = Photostrip::whereBetween('created_at', [
+                $startOfWeek->copy()->startOfDay(),
+                $endOfWeek->copy()->endOfDay(),
+            ])
+            ->selectRaw('DATE(created_at) as d, COUNT(*) as total')
+            ->groupBy('d')
+            ->pluck('total', 'd');
+
+        for ($i = 0; $i < 7; $i++) {
+            $date = $startOfWeek->copy()->addDays($i);
+            $dateKey = $date->toDateString();
             $chartData[] = [
-                'day' => $hariIndo[$date->dayOfWeek],
-                'count' => Photostrip::whereDate('created_at', $date)->count(),
+                'day' => $hariIndo[$i],
+                'date_label' => $date->translatedFormat('d M'),
+                'is_today' => $date->isToday(),
+                'count' => (int) ($weeklyRaw[$dateKey] ?? 0),
             ];
         }
 
@@ -37,6 +51,111 @@ class AdminController extends Controller
 
         return view('admin.dashboard', compact(
             'totalUsers', 'totalPhotos', 'activeFrames', 'todayPhotos', 'chartData', 'recentPhotos'
+        ));
+    }
+
+    // Halaman Analitik Grafik (Super Ringan: Filter Per Hari, Per Bulan, Per Tahun)
+    public function analytics(Request $request)
+    {
+        $period = in_array($request->get('period'), ['daily', 'monthly', 'yearly'], true)
+            ? $request->get('period')
+            : 'monthly';
+
+        $range = (int) $request->get('range', match ($period) {
+            'daily' => 7,
+            'yearly' => 5,
+            default => 6,
+        });
+
+        $series = [];
+        $periodTitle = '';
+        $unitLabel = '';
+
+        if ($period === 'daily') {
+            $range = 7;
+            $periodTitle = '7 Hari Minggu Ini (Senin – Minggu)';
+            $unitLabel = 'hari';
+            $hariIndo = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
+            $startOfWeek = Carbon::today()->startOfWeek(Carbon::MONDAY);
+            $endOfWeek = $startOfWeek->copy()->addDays(6);
+
+            $raw = Photostrip::whereBetween('created_at', [
+                    $startOfWeek->copy()->startOfDay(),
+                    $endOfWeek->copy()->endOfDay(),
+                ])
+                ->selectRaw('DATE(created_at) as bucket, COUNT(*) as total')
+                ->groupBy('bucket')
+                ->pluck('total', 'bucket');
+
+            for ($i = 0; $i < 7; $i++) {
+                $d = $startOfWeek->copy()->addDays($i);
+                $key = $d->toDateString();
+                $series[] = [
+                    'short' => mb_substr($hariIndo[$i], 0, 3),
+                    'label' => $hariIndo[$i] . ', ' . $d->translatedFormat('d M Y'),
+                    'count' => (int) ($raw[$key] ?? 0),
+                ];
+            }
+        } elseif ($period === 'yearly') {
+            $range = in_array($range, [3, 5], true) ? $range : 5;
+            $periodTitle = $range . ' Tahun Terakhir';
+            $unitLabel = 'tahun';
+            $startYear = Carbon::now()->subYears($range - 1)->startOfYear();
+
+            $rows = Photostrip::where('created_at', '>=', $startYear)
+                ->get(['created_at'])
+                ->groupBy(fn($item) => $item->created_at->format('Y'))
+                ->map->count();
+
+            for ($i = $range - 1; $i >= 0; $i--) {
+                $y = Carbon::now()->subYears($i)->format('Y');
+                $series[] = [
+                    'short' => $y,
+                    'label' => 'Tahun ' . $y,
+                    'count' => (int) ($rows[$y] ?? 0),
+                ];
+            }
+        } else {
+            $range = in_array($range, [3, 6, 12], true) ? $range : 6;
+            $periodTitle = $range . ' Bulan Terakhir';
+            $unitLabel = 'bulan';
+            $bulanIndo = [
+                1 => 'Jan', 2 => 'Feb', 3 => 'Mar', 4 => 'Apr',
+                5 => 'Mei', 6 => 'Jun', 7 => 'Jul', 8 => 'Agu',
+                9 => 'Sep', 10 => 'Okt', 11 => 'Nov', 12 => 'Des',
+            ];
+            $bulanFull = [
+                1 => 'Januari', 2 => 'Februari', 3 => 'Maret', 4 => 'April',
+                5 => 'Mei', 6 => 'Juni', 7 => 'Juli', 8 => 'Agustus',
+                9 => 'September', 10 => 'Oktober', 11 => 'November', 12 => 'Desember',
+            ];
+
+            $startMonth = Carbon::now()->subMonthsNoOverflow($range - 1)->startOfMonth();
+            $rows = Photostrip::where('created_at', '>=', $startMonth)
+                ->get(['created_at'])
+                ->groupBy(fn($item) => $item->created_at->format('Y-m'))
+                ->map->count();
+
+            for ($i = $range - 1; $i >= 0; $i--) {
+                $m = Carbon::now()->subMonthsNoOverflow($i);
+                $ym = $m->format('Y-m');
+                $monthNum = (int) $m->format('n');
+                $yearNum = $m->format('Y');
+                $series[] = [
+                    'short' => $bulanIndo[$monthNum] . ' ' . substr($yearNum, -2),
+                    'label' => $bulanFull[$monthNum] . ' ' . $yearNum,
+                    'count' => (int) ($rows[$ym] ?? 0),
+                ];
+            }
+        }
+
+        $totalInPeriod = collect($series)->sum('count');
+        $avgPerBucket = count($series) > 0 ? round($totalInPeriod / count($series), 1) : 0;
+        $peakItem = collect($series)->sortByDesc('count')->first();
+
+        return view('admin.analytics', compact(
+            'period', 'range', 'series', 'periodTitle', 'unitLabel',
+            'totalInPeriod', 'avgPerBucket', 'peakItem'
         ));
     }
 

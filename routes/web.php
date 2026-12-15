@@ -38,6 +38,7 @@ Route::middleware(['auth'])->group(function () {
 // Halaman Khusus Admin
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
+    Route::get('/analytics', [AdminController::class, 'analytics'])->name('analytics');
     Route::get('/frames', [AdminController::class, 'frames'])->name('frames.index');
     Route::get('/frames/create', [AdminController::class, 'createFrame'])->name('frames.create');
     Route::post('/frames', [AdminController::class, 'storeFrame'])->name('frames.store');
