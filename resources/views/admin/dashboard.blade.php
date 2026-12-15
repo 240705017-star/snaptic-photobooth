@@ -116,47 +116,114 @@
         </a>
     </div>
 
-    <!-- Grafik Bar 7 Hari Terakhir -->
-    <div class="luxury-card rounded-3xl p-7 sm:p-8">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-            <div>
-                <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-[#4E131D]">Statistik Mingguan</span>
-                <h2 class="font-serif text-2xl font-medium text-[#141B34] mt-1">
-                    Foto per Hari <span class="italic font-normal text-[#4E131D]">(7 Hari Terakhir)</span>
-                </h2>
+        <!-- Grafik Bar 7 Hari (Kiri) + Bingkai Terpopuler & Pintasan Studio (Kanan) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <!-- Kiri (7 kolom): Grafik Bar 7 Hari Terakhir -->
+        <div class="lg:col-span-7 luxury-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                <div>
+                    <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-[#4E131D]">Statistik Mingguan</span>
+                    <h2 class="font-serif text-2xl font-medium text-[#141B34] mt-1">
+                        Foto per Hari <span class="italic font-normal text-[#4E131D]">(7 Hari)</span>
+                    </h2>
+                </div>
+                <div class="flex items-center gap-2 self-start sm:self-auto">
+                    <span class="font-mono text-[11px] text-[#36454F] px-3 py-1 rounded-full bg-[#F5EFEA] border border-[#E7E2DA]">
+                        Total: <strong class="text-[#141B34]">{{ collect($chartData)->sum('count') }}</strong> foto
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#4E131D] px-3 py-1 rounded-full bg-[#FFF8F0] border border-[#E7E2DA]">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#4E131D]"></span>
+                        Live
+                    </span>
+                </div>
             </div>
-            <div class="flex items-center gap-2.5">
-                <span class="font-mono text-[11px] text-[#36454F] px-3.5 py-1.5 rounded-full bg-[#F5EFEA] border border-[#E7E2DA]">
-                    Total Minggu Ini: <strong class="text-[#141B34]">{{ collect($chartData)->sum('count') }}</strong> foto
-                </span>
-                <span class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#4E131D] px-3.5 py-1.5 rounded-full bg-[#FFF8F0] border border-[#E7E2DA]">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#4E131D]"></span>
-                    Real-time
-                </span>
+
+            @php
+                $maxCount = max(collect($chartData)->max('count'), 1);
+            @endphp
+            <div class="grid grid-cols-7 gap-2.5 sm:gap-3.5 items-end h-48 pt-8 px-1 border-t border-[#E7E2DA]/70">
+                @foreach($chartData as $item)
+                    @php
+                        $hasData = $item['count'] > 0;
+                        $heightPercent = $hasData ? max(($item['count'] / $maxCount) * 100, 22) : 10;
+                    @endphp
+                    <div class="flex flex-col items-center h-full justify-end">
+                        <div class="w-full max-w-[38px] rounded-xl transition-all duration-300 relative group border"
+                             style="height: {{ $heightPercent }}%; background: {{ $hasData ? 'linear-gradient(180deg, #4E131D 0%, #6D1D2B 100%)' : '#F5EFEA' }}; border-color: {{ $hasData ? '#4E131D' : '#E7E2DA' }};">
+                            <span class="opacity-0 group-hover:opacity-100 transition absolute -top-8 left-1/2 -translate-x-1/2 font-mono text-[10px] font-semibold bg-[#141B34] px-2.5 py-0.5 rounded-full text-[#FFFFFF] whitespace-nowrap shadow-sm z-10">
+                                {{ $item['count'] }} foto
+                            </span>
+                        </div>
+                        <span class="font-mono text-[11px] {{ $hasData ? 'text-[#141B34] font-semibold' : 'text-[#36454F]' }} mt-3">{{ $item['day'] }}</span>
+                    </div>
+                @endforeach
             </div>
         </div>
 
-        @php
-            $maxCount = max(collect($chartData)->max('count'), 1);
-        @endphp
-        <div class="grid grid-cols-7 gap-4 items-end h-44 pt-8 px-2 border-t border-[#E7E2DA]/70">
-            @foreach($chartData as $item)
-                @php
-                    $hasData = $item['count'] > 0;
-                    $heightPercent = $hasData ? max(($item['count'] / $maxCount) * 100, 22) : 10;
-                @endphp
-                <div class="flex flex-col items-center h-full justify-end">
-                    <div class="w-full max-w-[44px] rounded-xl transition-all duration-300 relative group border"
-                         style="height: {{ $heightPercent }}%; background: {{ $hasData ? 'linear-gradient(180deg, #4E131D 0%, #6D1D2B 100%)' : '#F5EFEA' }}; border-color: {{ $hasData ? '#4E131D' : '#E7E2DA' }};">
-                        <span class="opacity-0 group-hover:opacity-100 transition absolute -top-8 left-1/2 -translate-x-1/2 font-mono text-[10px] font-semibold bg-[#141B34] px-2.5 py-0.5 rounded-full text-[#FFFFFF] whitespace-nowrap shadow-sm">
-                            {{ $item['count'] }} foto
-                        </span>
+        <!-- Kanan (5 kolom): Bingkai Terpopuler & Pintasan Studio -->
+        <div class="lg:col-span-5 luxury-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
+            @php
+                $topFrames = \App\Models\Frame::withCount('photos')
+                    ->orderByDesc('photos_count')
+                    ->take(3)
+                    ->get();
+                $topMax = max($topFrames->max('photos_count') ?? 1, 1);
+            @endphp
+
+            <div>
+                <div class="flex items-center justify-between gap-2 mb-5">
+                    <div>
+                        <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-[#4E131D]">Favorit Studio</span>
+                        <h2 class="font-serif text-2xl font-medium text-[#141B34] mt-1">
+                            Bingkai <span class="italic font-normal text-[#4E131D]">Terpopuler</span>
+                        </h2>
                     </div>
-                    <span class="font-mono text-[11px] {{ $hasData ? 'text-[#141B34] font-semibold' : 'text-[#36454F]' }} mt-3">{{ $item['day'] }}</span>
+                    <a href="{{ route('admin.frames.index') }}" class="font-mono text-[11px] text-[#4E131D] hover:underline">
+                        Semua &rarr;
+                    </a>
                 </div>
-            @endforeach
+
+                <div class="space-y-4 pt-4 border-t border-[#E7E2DA]/70">
+                    @forelse($topFrames as $idx => $frame)
+                        @php
+                            $barPct = $frame->photos_count > 0 ? max(($frame->photos_count / $topMax) * 100, 14) : 6;
+                        @endphp
+                        <div>
+                            <div class="flex items-center justify-between text-xs mb-1.5">
+                                <span class="font-semibold text-[#141B34] truncate pr-2">
+                                    <span class="font-mono text-[10px] text-[#4E131D] mr-1.5">0{{ $idx + 1 }}</span>
+                                    {{ $frame->name }}
+                                </span>
+                                <span class="font-mono text-[11px] text-[#36454F] shrink-0">
+                                    {{ $frame->photos_count }}x dipakai
+                                </span>
+                            </div>
+                            <div class="w-full h-2 rounded-full bg-[#F5EFEA] overflow-hidden border border-[#E7E2DA]/70">
+                                <div class="h-full rounded-full transition-all duration-500"
+                                     style="width: {{ $barPct }}%; background: {{ $frame->photos_count > 0 ? '#4E131D' : '#D9D1C5' }};"></div>
+                            </div>
+                        </div>
+                    @empty
+                        <p class="text-xs text-[#36454F] py-4">Belum ada data penggunaan bingkai.</p>
+                    @endforelse
+                </div>
+            </div>
+
+            <!-- Pintasan Cepat Admin -->
+            <div class="mt-6 pt-4 border-t border-[#E7E2DA]/70 flex flex-wrap items-center gap-2">
+                <a href="{{ route('admin.frames.create') }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#4E131D] text-[#FFFFFF] text-[11px] font-medium hover:bg-[#3A0D15] transition">
+                    <x-snaptic-icon name="plus" class="w-3 h-3 text-[#FFFFFF]" />
+                    <span>Buat Frame</span>
+                </a>
+                <a href="{{ url('/booth') }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#F5EFEA] border border-[#E7E2DA] text-[#141B34] text-[11px] font-medium hover:border-[#4E131D]/40 transition">
+                    <x-snaptic-icon name="camera" class="w-3 h-3 text-[#4E131D]" />
+                    <span>Uji Bilik Foto</span>
+                </a>
+            </div>
         </div>
     </div>
+
+    
 
     <!-- Tabel Foto Terbaru -->
     <div class="luxury-card rounded-3xl p-7 sm:p-8">
