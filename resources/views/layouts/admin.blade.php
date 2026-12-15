@@ -99,11 +99,11 @@
     @stack('styles')
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="preconnect" href="https://unpkg.com" crossorigin>
-    <script defer src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
-    <script defer src="{{ asset('js/snaptic-motion.js') }}?v=2026v6"></script>
+    
+    
+    
+    
+    
     <link rel="stylesheet" href="{{ asset('snaptic-layout-lock.css') }}?v=5">
 </head>
 <body class="snaptic-canvas min-h-screen flex flex-col antialiased selection:bg-[#4E131D] selection:text-[#F8F8F6] overflow-x-hidden">
