@@ -1,6 +1,6 @@
 @extends('layouts.snapbox')
 
-@section('title', 'Galeri Saya Ã¢â‚¬â€ Snaptic Maison Atelier')
+@section('title', 'Galeri Saya — Snaptic Studio')
 
 @section('content')
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-24">
@@ -68,7 +68,7 @@
                     <!-- Info & Aksi -->
                     <div class="w-full text-center mt-6">
                         <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-[#36454F]">
-                            {{ $strip->created_at->translatedFormat('d M Y Ã¢â‚¬Â¢ H:i') }}
+                            {{ $strip->created_at->translatedFormat('d M Y • H:i') }}
                         </span>
                         <h2 class="font-serif text-xl font-medium text-[#141B34] mt-1 truncate">
                             {{ $strip->frame->name ?? 'Snaptic Edition' }}
@@ -81,7 +81,7 @@
                             </a>
 
                             <form method="POST" action="{{ route('gallery.destroy', $strip) }}"
-                                  onsubmit="return confirm('Hapus foto ini dari galeri?');">
+                                  onsubmit="return openDeleteGalleryModal(event, this, {{ \Illuminate\Support\Js::from($strip->frame->name ?? 'Snaptic Edition') }});">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit"
