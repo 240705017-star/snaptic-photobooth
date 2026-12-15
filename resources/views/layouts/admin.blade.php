@@ -69,18 +69,18 @@
         main .border-\[\#222631\], main .border-\[\#2A2F3D\], main .border-\[\#E5C185\]\/18, main .border-\[\#E5C185\]\/22, main .border-\[\#E5C185\]\/25, main .border-\[\#E5C185\]\/30 {
             border-color: #E7E2DA !important;
         }
-        main .bg-\[\#D4FF33\], main a[href*="frames/create"], main button[type="submit"]:not([class*="red"]):not([class*="rose"]) {
+        main .bg-\[\#D4FF33\], main a[href*="frames/create"], main button[type="submit"]:not([class*="red"]):not([class*="rose"]):not([data-status-toggle]) {
             background-color: #4E131D !important;
             color: #FFFFFF !important;
             border-color: #4E131D !important;
             box-shadow: 0 8px 20px rgba(78, 19, 29, 0.25) !important;
         }
-        main .bg-\[\#D4FF33\]:hover, main a[href*="frames/create"]:hover, main button[type="submit"]:not([class*="red"]):not([class*="rose"]):hover {
+        main .bg-\[\#D4FF33\]:hover, main a[href*="frames/create"]:hover, main button[type="submit"]:not([class*="red"]):not([class*="rose"]):not([data-status-toggle]):hover {
             background-color: #3A0D15 !important;
         }
         main .text-\[\#D4FF33\], main .text-\[\#E5C185\] { color: #4E131D !important; }
         main .text-\[\#FCF6EC\], main .text-white:not(button):not(a) { color: #141B34 !important; }
-        main a[href*="frames/create"], main a[href*="frames/create"] *, main button[type="submit"]:not([class*="red"]):not([class*="rose"]), main button[type="submit"]:not([class*="red"]):not([class*="rose"]) * {
+        main a[href*="frames/create"], main a[href*="frames/create"] *, main button[type="submit"]:not([class*="red"]):not([class*="rose"]):not([data-status-toggle]), main button[type="submit"]:not([class*="red"]):not([class*="rose"]):not([data-status-toggle]) * {
             color: #FFFFFF !important;
         }
         main .text-gray-400, main .text-gray-500, main .text-\[\#CBB8AE\], main .text-\[\#CBB8AE\]\/70, main .text-\[\#CBB8AE\]\/80 { color: #36454F !important; }

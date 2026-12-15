@@ -73,8 +73,11 @@
                             <td class="py-4 px-4 font-medium text-[#141B34] flex items-center gap-4">
                                 @php
                                     $fname = $frame->overlay_image ? basename($frame->overlay_image) : '';
-                                    $primaryUrl = $frame->overlay_image ? asset('storage/' . ltrim($frame->overlay_image, '/')) : '';
-                                    $fallbackUrl = $fname ? asset('images/frames/' . $fname) : '';
+                                    $slugName = \Illuminate\Support\Str::slug($frame->name) . '.png';
+                                    $primaryUrl = $frame->overlay_image ? asset('storage/' . ltrim($frame->overlay_image, '/')) : asset('images/frames/' . $slugName);
+                                    $fallbackUrl = $fname && file_exists(public_path('images/frames/' . $fname))
+                                        ? asset('images/frames/' . $fname)
+                                        : (file_exists(public_path('images/frames/' . $slugName)) ? asset('images/frames/' . $slugName) : '');
                                     $ratioW = max((int) ($frame->canvas_width ?: 1200), 1);
                                     $ratioH = max((int) ($frame->canvas_height ?: 1750), 1);
                                 @endphp
@@ -90,7 +93,7 @@
                                         <div class="absolute bg-[#FFFFFF] border border-black/10"
                                              style="left: {{ $leftPct }}%; top: {{ $topPct }}%; width: {{ $widthPct }}%; height: {{ $heightPct }}%;"></div>
                                     @endforeach
-                                    @if($frame->overlay_image)
+                                    @if($frame->overlay_image || $fallbackUrl)
                                         <img src="{{ $primaryUrl }}"
                                              data-fallback="{{ $fallbackUrl }}"
                                              onerror="if(!this.dataset.tried && this.dataset.fallback){this.dataset.tried='1';this.src=this.dataset.fallback;}else{this.remove();}"
@@ -111,7 +114,7 @@
                                 <form method="POST" action="{{ route('admin.frames.toggle', $frame->id) }}" class="inline">
                                     @csrf
                                     @method('PATCH')
-                                    <button type="submit" title="Klik untuk mengubah status tampil di user"
+                                    <button type="submit" data-status-toggle title="Klik untuk mengubah status tampil di user"
                                             class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-[10px] font-semibold transition cursor-pointer {{ $frame->is_active ? '!bg-[#F5EFEA] !border !border-[#4E131D]/25 !text-[#4E131D] hover:!bg-[#4E131D] hover:!text-[#FFFFFF]' : '!bg-[#FAF6F0] !border !border-[#E7E2DA] !text-[#36454F] hover:!border-[#4E131D]/40' }}"
                                             style="box-shadow: none !important;">
                                         <span class="w-1.5 h-1.5 rounded-full {{ $frame->is_active ? 'bg-current' : 'bg-[#36454F]/50' }}"></span>
