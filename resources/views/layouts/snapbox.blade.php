@@ -202,5 +202,47 @@
 
     
     @stack('scripts')
-    </body>
+        <style id="snaptic-light-motion">
+        .luxury-card, .frame-card {
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+            will-change: transform;
+        }
+        .luxury-card:hover, .frame-card:hover {
+            transform: translate3d(0, -4px, 0);
+        }
+        a:active, button:active, summary:active, .luxury-card:active, .frame-card:active {
+            transform: scale(0.975);
+            transition-duration: 0.12s;
+        }
+        .snaptic-click-ripple {
+            position: fixed;
+            width: 24px;
+            height: 24px;
+            margin-left: -12px;
+            margin-top: -12px;
+            border-radius: 9999px;
+            border: 1.5px solid rgba(78, 19, 29, 0.5);
+            background: radial-gradient(circle, rgba(200, 164, 93, 0.25) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 9998;
+            will-change: transform, opacity;
+        }
+    </style>
+    <script>
+        document.addEventListener('pointerdown', function (e) {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            if (e.target.closest('header')) return;
+            const ripple = document.createElement('span');
+            ripple.className = 'snaptic-click-ripple';
+            ripple.style.left = e.clientX + 'px';
+            ripple.style.top = e.clientY + 'px';
+            document.body.appendChild(ripple);
+            const anim = ripple.animate([
+                { transform: 'scale(0.35)', opacity: 0.85 },
+                { transform: 'scale(2.3)', opacity: 0 }
+            ], { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+            anim.onfinish = () => ripple.remove();
+        }, { passive: true });
+    </script>
+</body>
 </html>
