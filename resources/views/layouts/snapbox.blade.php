@@ -67,6 +67,17 @@
         .snaptic-card-shadow { box-shadow: 0 6px 18px -6px rgba(20, 27, 52, 0.07); }
         .snaptic-cta-shadow { box-shadow: 0 8px 20px rgba(78, 19, 29, 0.25); }
         
+            .snaptic-logo-spin, header a.group svg, footer .group svg {
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-origin: center;
+        }
+        .group:hover .snaptic-logo-spin, header a.group:hover svg, footer .group:hover svg {
+            transform: rotate(180deg);
+        }
+        .group:active .snaptic-logo-spin, header a.group:active svg, footer .group:active svg {
+            transform: rotate(360deg) scale(0.92);
+            transition-duration: 0.25s;
+        }
     </style>
     @stack('styles')
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://unpkg.com" crossorigin>
@@ -244,6 +255,17 @@
             pointer-events: none;
             z-index: 9998;
             will-change: transform, opacity;
+        }
+            .snaptic-logo-spin, header a.group svg, footer .group svg {
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-origin: center;
+        }
+        .group:hover .snaptic-logo-spin, header a.group:hover svg, footer .group:hover svg {
+            transform: rotate(180deg);
+        }
+        .group:active .snaptic-logo-spin, header a.group:active svg, footer .group:active svg {
+            transform: rotate(360deg) scale(0.92);
+            transition-duration: 0.25s;
         }
     </style>
     <script>
