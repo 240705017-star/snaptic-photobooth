@@ -26,5 +26,7 @@ class DatabaseSeeder extends Seeder
         if (Schema::hasColumn('users', 'role')) $admin->role = 'admin';
         if (Schema::hasColumn('users', 'is_admin')) $admin->is_admin = true;
         $admin->save();
+
+        $this->call(FrameSeeder::class);
     }
 }
