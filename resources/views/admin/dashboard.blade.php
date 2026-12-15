@@ -21,7 +21,7 @@
             </p>
         </div>
 
-        <a href="{{ url('/booth') }}" target="_blank"
+        <a href="{{ route('photobooth.booth') }}" target="_blank"
            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FFFFFF] border border-[#E7E2DA] text-[#141B34] text-[13px] font-medium hover:border-[#4E131D]/40 hover:text-[#4E131D] transition self-start sm:self-auto shrink-0">
             <x-snaptic-icon name="camera" class="w-4 h-4 text-[#4E131D]" />
             <span>Buka Bilik Foto</span>

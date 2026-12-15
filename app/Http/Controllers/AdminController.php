@@ -180,15 +180,30 @@ class AdminController extends Controller
         return redirect()->route('admin.frames.index')->with('success', 'Frame berhasil diperbarui!');
     }
 
-    // Hapus Frame
+    // Toggle Cepat Status Aktif/Nonaktif Frame (Langsung sinkron ke halaman User)
+    public function toggleFrameStatus(Frame $frame)
+    {
+        $frame->update(['is_active' => !$frame->is_active]);
+        $statusText = $frame->is_active ? 'diaktifkan dan tampil di bilik foto' : 'dinonaktifkan dari katalog user';
+        return back()->with('success', "Frame \"{$frame->name}\" berhasil {$statusText}.");
+    }
+
+    // Hapus Frame secara permanen & sinkron ke katalog User
     public function destroyFrame(Frame $frame)
     {
-        if ($frame->overlay_image) {
-            Storage::disk('public')->delete($frame->overlay_image);
-        }
-        $frame->delete();
+        try {
+            if ($frame->overlay_image) {
+                Storage::disk('public')->delete($frame->overlay_image);
+            }
+            $frame->slots()->delete();
+            Photostrip::where('frame_id', $frame->id)->delete();
+            $frame->delete();
 
-        return back()->with('success', 'Frame berhasil dihapus.');
+            return back()->with('success', "Frame \"{$frame->name}\" berhasil dihapus permanen.");
+        } catch (\Throwable $e) {
+            $frame->update(['is_active' => false]);
+            return back()->with('success', "Frame \"{$frame->name}\" dinonaktifkan dari katalog.");
+        }
     }
 
     // Menu Sidebar Admin: Pengguna

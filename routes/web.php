@@ -43,6 +43,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::post('/frames', [AdminController::class, 'storeFrame'])->name('frames.store');
     Route::get('/frames/{frame}/edit', [AdminController::class, 'editFrame'])->name('frames.edit');
     Route::put('/frames/{frame}', [AdminController::class, 'updateFrame'])->name('frames.update');
+    Route::patch('/frames/{frame}/toggle', [AdminController::class, 'toggleFrameStatus'])->name('frames.toggle');
     Route::delete('/frames/{frame}', [AdminController::class, 'destroyFrame'])->name('frames.destroy');
     Route::get('/users', [AdminController::class, 'users'])->name('users');
     Route::get('/photos', [AdminController::class, 'photos'])->name('photos');

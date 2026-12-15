@@ -4,24 +4,24 @@
 
 @section('content')
 <div class="space-y-8">
-    <!-- Header Editorial (Konsisten dengan Dashboard & Halaman User) -->
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-2">
+    <!-- Header Editorial -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
         <div>
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFF8F0] border border-[#E7E2DA] mb-4">
                 <span class="w-1.5 h-1.5 rounded-full bg-[#4E131D]"></span>
                 <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-[#4E131D]">
-                    KATALOG STUDIO &bull; MANAJEMEN BINGKAI
+                    KATALOG STUDIO &bull; SINKRON REAL-TIME
                 </span>
             </div>
-            <h1 class="font-serif text-5xl sm:text-6xl lg:text-[64px] font-medium text-[#141B34] tracking-tight leading-[1.06]">
+            <h1 class="font-serif text-5xl sm:text-6xl font-medium text-[#141B34] tracking-tight leading-[1.06]">
                 Kelola <span class="italic font-normal text-[#4E131D]">Frame.</span>
             </h1>
-            <p class="text-base sm:text-lg text-[#36454F] mt-4 max-w-xl leading-relaxed">
-                Kelola koleksi bingkai studio, tata letak slot, dan status ketersediaan di layar bilik foto.
+            <p class="text-sm sm:text-base text-[#36454F] mt-3 max-w-xl leading-relaxed">
+                Setiap penambahan, perubahan status, atau penghapusan bingkai di sini otomatis terhubung langsung ke katalog pengguna.
             </p>
         </div>
 
-        <a href="{{ url('/booth') }}" target="_blank"
+        <a href="{{ route('photobooth.booth') }}" target="_blank"
            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FFFFFF] border border-[#E7E2DA] text-[#141B34] text-[13px] font-medium hover:border-[#4E131D]/40 hover:text-[#4E131D] transition self-start sm:self-auto shrink-0">
             <x-snaptic-icon name="camera" class="w-4 h-4 text-[#4E131D]" />
             <span>Pratinjau Bilik Foto</span>
@@ -63,7 +63,7 @@
                         <th class="py-3.5 px-4 font-semibold rounded-l-xl">Frame &amp; Pratinjau</th>
                         <th class="py-3.5 px-4 font-semibold">Jenis Tata Letak</th>
                         <th class="py-3.5 px-4 font-semibold">Jumlah Slot</th>
-                        <th class="py-3.5 px-4 font-semibold">Status</th>
+                        <th class="py-3.5 px-4 font-semibold">Status (Klik Ubah)</th>
                         <th class="py-3.5 px-4 font-semibold text-right rounded-r-xl">Aksi</th>
                     </tr>
                 </thead>
@@ -71,19 +71,32 @@
                     @forelse($frames as $frame)
                         <tr class="hover:bg-[#FFF8F0] transition">
                             <td class="py-4 px-4 font-medium text-[#141B34] flex items-center gap-4">
-                                <div class="w-11 h-16 rounded-xl overflow-hidden border border-[#E7E2DA] shadow-xs shrink-0 flex items-center justify-center relative"
-                                     style="background-color: {{ $frame->bg_color ?: '#FFFFFF' }};">
+                                @php
+                                    $fname = $frame->overlay_image ? basename($frame->overlay_image) : '';
+                                    $primaryUrl = $frame->overlay_image ? asset('storage/' . ltrim($frame->overlay_image, '/')) : '';
+                                    $fallbackUrl = $fname ? asset('images/frames/' . $fname) : '';
+                                    $ratioW = max((int) ($frame->canvas_width ?: 1200), 1);
+                                    $ratioH = max((int) ($frame->canvas_height ?: 1750), 1);
+                                @endphp
+                                <div class="relative h-20 rounded-lg overflow-hidden border border-[#E7E2DA] shadow-sm shrink-0 flex items-center justify-center"
+                                     style="width: auto; aspect-ratio: {{ $ratioW }} / {{ $ratioH }}; background-color: {{ $frame->bg_color ?: '#FFFFFF' }};">
+                                    @foreach($frame->slots as $slot)
+                                        @php
+                                            $leftPct = ($slot->x / $ratioW) * 100;
+                                            $topPct = ($slot->y / $ratioH) * 100;
+                                            $widthPct = ($slot->width / $ratioW) * 100;
+                                            $heightPct = ($slot->height / $ratioH) * 100;
+                                        @endphp
+                                        <div class="absolute bg-[#FFFFFF] border border-black/10"
+                                             style="left: {{ $leftPct }}%; top: {{ $topPct }}%; width: {{ $widthPct }}%; height: {{ $heightPct }}%;"></div>
+                                    @endforeach
                                     @if($frame->overlay_image)
-                                        <img src="{{ asset('storage/' . $frame->overlay_image) }}"
+                                        <img src="{{ $primaryUrl }}"
+                                             data-fallback="{{ $fallbackUrl }}"
+                                             onerror="if(!this.dataset.tried && this.dataset.fallback){this.dataset.tried='1';this.src=this.dataset.fallback;}else{this.remove();}"
                                              alt="{{ $frame->name }}"
-                                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                                             class="w-full h-full object-contain">
+                                             class="relative w-full h-full object-fill z-10">
                                     @endif
-                                    <div style="display: {{ $frame->overlay_image ? 'none' : 'flex' }};"
-                                         class="w-full h-full flex-col items-center justify-center gap-1 p-1.5">
-                                        <span class="w-full flex-1 rounded-[3px] bg-[#FFFFFF]/90 border border-[#141B34]/15"></span>
-                                        <span class="w-full flex-1 rounded-[3px] bg-[#FFFFFF]/90 border border-[#141B34]/15"></span>
-                                    </div>
                                 </div>
                                 <div>
                                     <div class="font-serif text-base font-semibold text-[#141B34]">{{ $frame->name }}</div>
@@ -95,17 +108,16 @@
                             <td class="py-4 px-4 font-medium text-[#141B34]">{{ $frame->layout_type }}</td>
                             <td class="py-4 px-4 font-mono text-xs font-medium text-[#4E131D]">{{ $frame->slot_count }} Slot</td>
                             <td class="py-4 px-4">
-                                @if($frame->is_active)
-                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5EFEA] border border-[#4E131D]/20 text-[#4E131D] font-mono text-[10px] font-semibold">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-[#4E131D]"></span>
-                                        Aktif
-                                    </span>
-                                @else
-                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF6F0] border border-[#E7E2DA] text-[#36454F] font-mono text-[10px]">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-[#36454F]/50"></span>
-                                        Nonaktif
-                                    </span>
-                                @endif
+                                <form method="POST" action="{{ route('admin.frames.toggle', $frame->id) }}" class="inline">
+                                    @csrf
+                                    @method('PATCH')
+                                    <button type="submit" title="Klik untuk mengubah status tampil di user"
+                                            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-[10px] font-semibold transition cursor-pointer {{ $frame->is_active ? '!bg-[#F5EFEA] !border !border-[#4E131D]/25 !text-[#4E131D] hover:!bg-[#4E131D] hover:!text-[#FFFFFF]' : '!bg-[#FAF6F0] !border !border-[#E7E2DA] !text-[#36454F] hover:!border-[#4E131D]/40' }}"
+                                            style="box-shadow: none !important;">
+                                        <span class="w-1.5 h-1.5 rounded-full {{ $frame->is_active ? 'bg-current' : 'bg-[#36454F]/50' }}"></span>
+                                        <span>{{ $frame->is_active ? 'Aktif' : 'Nonaktif' }}</span>
+                                    </button>
+                                </form>
                             </td>
                             <td class="py-4 px-4 text-right">
                                 <div class="inline-flex items-center gap-2">
@@ -114,11 +126,11 @@
                                         Edit
                                     </a>
                                     <form method="POST" action="{{ route('admin.frames.destroy', $frame->id) }}"
-                                          onsubmit="return confirm('Yakin ingin menghapus frame {{ $frame->name }}?')">
+                                          onsubmit="return confirm('Hapus permanen frame {{ $frame->name }}? Frame ini juga akan langsung hilang dari katalog pengguna.')">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit"
-                                                class="px-3.5 py-1.5 rounded-full bg-[#FFF8F0] border border-[#E7E2DA] text-[11px] font-medium text-[#4E131D] hover:bg-[#4E131D] hover:text-[#FFFFFF] hover:border-[#4E131D] transition cursor-pointer">
+                                                class="px-3.5 py-1.5 rounded-full !bg-[#4E131D] !text-[#FFFFFF] text-[11px] font-medium hover:!bg-[#3A0D15] transition cursor-pointer">
                                             Hapus
                                         </button>
                                     </form>
