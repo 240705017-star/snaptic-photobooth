@@ -248,14 +248,14 @@
                         <div id="slot-box-{{ $index }}"
                              onclick="previewSlotLive({{ $index }})"
                              title="Klik untuk putar Live Photo slot #{{ $slot->slot_number }}"
-                             class="group absolute overflow-hidden flex items-center justify-center bg-black/25 border border-dashed border-[#4E131D]/45 z-10 transition-all cursor-pointer"
+                             class="group absolute overflow-hidden flex items-center justify-center bg-[#FFFFFF] border border-dashed border-[#4E131D]/45 z-10 transition-all cursor-pointer"
                              style="left: {{ $leftPct }}%; top: {{ $topPct }}%; width: {{ $widthPct }}%; height: {{ $heightPct }}%;">
                             <img id="slot-img-{{ $index }}" src="" alt="" class="hidden w-full h-full object-cover">
                             <video id="slot-vid-{{ $index }}" muted loop playsinline class="hidden absolute inset-0 w-full h-full object-cover z-10"></video>
                             <span id="slot-live-tag-{{ $index }}" class="hidden absolute top-1 left-1 px-1.5 py-0.5 rounded bg-[#4E131D] text-[#FFFFFF] font-mono text-[8px] font-extrabold z-20">
                                 LIVE
                             </span>
-                            <span id="slot-label-{{ $index }}" class="font-mono text-[10px] font-bold text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] z-30">
+                            <span id="slot-label-{{ $index }}" class="font-mono text-[10px] font-bold text-[#4E131D]/80 z-30">
                                 {{ $slot->slot_number }}
                             </span>
                         </div>
@@ -272,7 +272,7 @@
                         @foreach($selectedFrame->slots as $index => $slot)
                             <div id="slot-box-{{ $index }}"
                                  onclick="previewSlotLive({{ $index }})"
-                                 class="relative aspect-[4/3] rounded overflow-hidden flex items-center justify-center border border-dashed border-[#4E131D]/45 bg-black/25 cursor-pointer">
+                                 class="relative aspect-[4/3] rounded overflow-hidden flex items-center justify-center border border-dashed border-[#4E131D]/45 bg-[#FFFFFF] cursor-pointer">
                                 <img id="slot-img-{{ $index }}" src="" alt="" class="hidden w-full h-full object-cover">
                                 <video id="slot-vid-{{ $index }}" muted loop playsinline class="hidden absolute inset-0 w-full h-full object-cover z-10"></video>
                                 <span id="slot-live-tag-{{ $index }}" class="hidden absolute top-1 left-1 px-1.5 py-0.5 rounded bg-[#4E131D] text-[#FFFFFF] font-mono text-[8px] font-extrabold z-20">
