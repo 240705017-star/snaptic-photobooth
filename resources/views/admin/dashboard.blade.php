@@ -162,10 +162,25 @@
 
         <!-- Kanan (5 kolom): Bingkai Terpopuler & Pintasan Studio -->
         <div class="lg:col-span-5 luxury-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
-            @php
-                $usageMap = \App\Models\Photo::selectRaw('frame_id, COUNT(*) as total')
-                    ->groupBy('frame_id')
-                    ->pluck('total', 'frame_id');
+                        @php
+                $usageMap = collect();
+                try {
+                    $photoModel = $recentPhotos->first();
+                    $photoTable = $photoModel ? $photoModel->getTable() : (
+                        \Illuminate\Support\Facades\Schema::hasTable('photostrips') ? 'photostrips' : (
+                            \Illuminate\Support\Facades\Schema::hasTable('photos') ? 'photos' : null
+                        )
+                    );
+                    if ($photoTable) {
+                        $usageMap = \Illuminate\Support\Facades\DB::table($photoTable)
+                            ->selectRaw('frame_id, COUNT(*) as total')
+                            ->groupBy('frame_id')
+                            ->pluck('total', 'frame_id');
+                    }
+                } catch (\Throwable $e) {
+                    $usageMap = collect();
+                }
+
                 $topFrames = \App\Models\Frame::all()
                     ->map(function ($f) use ($usageMap) {
                         $f->photos_count = (int) ($usageMap[$f->id] ?? 0);
