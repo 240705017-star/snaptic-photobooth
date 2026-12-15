@@ -1,38 +1,169 @@
 @extends('layouts.admin')
 
-@section('title', 'Pengguna — SnapBox Admin')
+@section('title', 'Kelola Pengguna — Snaptic Studio')
 
 @section('content')
-<div class="max-w-5xl">
-    <h1 class="text-4xl font-extrabold text-white tracking-tight">Pengguna</h1>
+<div>
+    <!-- Header Editorial -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F5EFEA] border border-[#E8DFD5] mb-3">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#4E131D]"></span>
+                <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-[#4E131D] font-bold">
+                    Direktori Akun &bull; Akses Studio
+                </span>
+            </div>
+            <h1 class="font-serif text-4xl sm:text-5xl font-bold text-[#141B34] tracking-tight leading-none">
+                Kelola <span class="italic font-normal text-[#4E131D]">Pengguna.</span>
+            </h1>
+            <p class="text-sm text-[#36454F] mt-2.5 max-w-xl leading-relaxed">
+                Daftar seluruh akun pengguna dan administrator yang terdaftar serta aktivitas sesi pemotretan mereka.
+            </p>
+        </div>
 
-    <div class="bg-[#13161C] border border-[#222631] rounded-2xl p-6 mt-8">
-        <table class="w-full text-left text-xs">
+        <a href="{{ route('photobooth.booth') }}"
+           class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-white border border-[#E8DFD5] text-xs font-semibold text-[#141B34] hover:border-[#4E131D] hover:text-[#4E131D] shadow-xs transition self-start sm:self-auto">
+            <svg class="w-3.5 h-3.5 text-[#4E131D]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                <circle cx="12" cy="13" r="3"/>
+            </svg>
+            Buka Bilik Foto &nearr;
+        </a>
+    </div>
+
+    <!-- Toolbar Pencarian & Filter Peran -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-8">
+        <div class="flex flex-wrap items-center gap-2">
+            <div class="relative">
+                <input type="text"
+                       id="userSearchInput"
+                       oninput="filterUsersTable()"
+                       placeholder="Cari nama atau email..."
+                       class="w-60 sm:w-64 pl-4 pr-9 py-2 rounded-full bg-white border border-[#E8DFD5] text-xs text-[#141B34] placeholder-[#36454F]/60 focus:outline-none focus:border-[#4E131D] transition">
+                <svg class="w-3.5 h-3.5 text-[#36454F] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+                </svg>
+            </div>
+
+            <button type="button" onclick="setUserRoleFilter('all', this)"
+                    class="user-role-pill px-4 py-2 rounded-full text-xs font-semibold bg-[#4E131D] text-white transition cursor-pointer">
+                Semua
+            </button>
+            <button type="button" onclick="setUserRoleFilter('user', this)"
+                    class="user-role-pill px-4 py-2 rounded-full text-xs font-semibold bg-white border border-[#E8DFD5] text-[#36454F] hover:border-[#4E131D]/40 transition cursor-pointer">
+                User
+            </button>
+            <button type="button" onclick="setUserRoleFilter('admin', this)"
+                    class="user-role-pill px-4 py-2 rounded-full text-xs font-semibold bg-white border border-[#E8DFD5] text-[#36454F] hover:border-[#4E131D]/40 transition cursor-pointer">
+                Admin
+            </button>
+        </div>
+
+        <div class="font-mono text-xs text-[#36454F]">
+            Total <span id="visibleUserCount" class="font-bold text-[#141B34]">{{ method_exists($users, 'total') ? $users->total() : $users->count() }}</span> pengguna terdaftar
+        </div>
+    </div>
+
+    <!-- Tabel Pengguna Lebar Penuh -->
+    <div class="bg-white border border-[#E8DFD5] rounded-[28px] p-6 sm:p-8 shadow-xs mt-5 overflow-x-auto">
+        <table class="w-full text-left text-xs min-w-[680px]">
             <thead>
-                <tr class="text-gray-400 border-b border-[#222631]">
-                    <th class="pb-3.5 font-medium">Nama</th>
-                    <th class="pb-3.5 font-medium">Email</th>
-                    <th class="pb-3.5 font-medium">Role</th>
-                    <th class="pb-3.5 font-medium">Total Foto</th>
-                    <th class="pb-3.5 font-medium">Bergabung</th>
+                <tr class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#36454F] bg-[#F7F3EC] border-b border-[#E8DFD5]">
+                    <th class="py-3.5 px-4 rounded-l-xl font-semibold">Pengguna</th>
+                    <th class="py-3.5 px-4 font-semibold">Email</th>
+                    <th class="py-3.5 px-4 font-semibold">Peran</th>
+                    <th class="py-3.5 px-4 font-semibold">Total Foto</th>
+                    <th class="py-3.5 px-4 rounded-r-xl text-right font-semibold">Bergabung</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-[#222631]/60">
-                @foreach($users as $user)
-                    <tr>
-                        <td class="py-4 font-medium text-white">{{ $user->name }}</td>
-                        <td class="py-4 text-gray-300">{{ $user->email }}</td>
-                        <td class="py-4">
-                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold {{ $user->role === 'admin' ? 'bg-[#D4FF33] text-black' : 'bg-[#0B0D11] border border-[#222631] text-gray-300' }}">
-                                {{ ucfirst($user->role) }}
-                            </span>
+            <tbody id="usersTableBody" class="divide-y divide-[#F0E9DF]">
+                @forelse($users as $user)
+                    @php
+                        $initials = collect(explode(' ', trim($user->name)))
+                            ->filter()
+                            ->take(2)
+                            ->map(fn($part) => mb_strtoupper(mb_substr($part, 0, 1)))
+                            ->implode('') ?: 'U';
+                        $roleVal = strtolower($user->role ?? 'user');
+                    @endphp
+                    <tr class="user-row hover:bg-[#FAF6F0]/70 transition"
+                        data-role="{{ $roleVal }}"
+                        data-search="{{ strtolower($user->name . ' ' . $user->email) }}">
+                        <td class="py-4 px-4">
+                            <div class="flex items-center gap-3">
+                                <span class="w-9 h-9 rounded-full flex items-center justify-center font-mono text-[11px] font-bold shrink-0 {{ $roleVal === 'admin' ? 'bg-[#4E131D] text-white' : 'bg-[#F5EFEA] border border-[#E8DFD5] text-[#4E131D]' }}">
+                                    {{ $initials }}
+                                </span>
+                                <span class="font-serif text-base font-bold text-[#141B34]">{{ $user->name }}</span>
+                            </div>
                         </td>
-                        <td class="py-4 text-gray-300">{{ $user->photostrips_count }} foto</td>
-                        <td class="py-4 text-gray-400">{{ $user->created_at->translatedFormat('d M Y') }}</td>
+                        <td class="py-4 px-4 font-mono text-xs text-[#36454F]">
+                            {{ $user->email }}
+                        </td>
+                        <td class="py-4 px-4">
+                            @if($roleVal === 'admin')
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#4E131D] text-white font-mono text-[11px] font-semibold">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                                    Admin
+                                </span>
+                            @else
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5EFEA] border border-[#E8DFD5] text-[#4E131D] font-mono text-[11px] font-semibold">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[#4E131D]"></span>
+                                    User
+                                </span>
+                            @endif
+                        </td>
+                        <td class="py-4 px-4 font-mono text-xs font-semibold text-[#141B34]">
+                            {{ $user->photostrips_count }} foto
+                        </td>
+                        <td class="py-4 px-4 text-right font-mono text-xs text-[#36454F]">
+                            {{ $user->created_at->translatedFormat('d M Y') }}
+                        </td>
                     </tr>
-                @endforeach
+                @empty
+                    <tr>
+                        <td colspan="5" class="py-12 text-center text-xs text-[#36454F]">
+                            Belum ada pengguna yang terdaftar.
+                        </td>
+                    </tr>
+                @endforelse
             </tbody>
         </table>
+
+        @if(method_exists($users, 'links'))
+            <div class="mt-6 pt-4 border-t border-[#F0E9DF]">
+                {{ $users->links() }}
+            </div>
+        @endif
     </div>
 </div>
+
+<script>
+    let currentUserRoleFilter = 'all';
+
+    function setUserRoleFilter(role, btnEl) {
+        currentUserRoleFilter = role;
+        document.querySelectorAll('.user-role-pill').forEach(btn => {
+            btn.className = 'user-role-pill px-4 py-2 rounded-full text-xs font-semibold bg-white border border-[#E8DFD5] text-[#36454F] hover:border-[#4E131D]/40 transition cursor-pointer';
+        });
+        btnEl.className = 'user-role-pill px-4 py-2 rounded-full text-xs font-semibold bg-[#4E131D] text-white transition cursor-pointer';
+        filterUsersTable();
+    }
+
+    function filterUsersTable() {
+        const query = (document.getElementById('userSearchInput')?.value || '').toLowerCase().trim();
+        let visible = 0;
+
+        document.querySelectorAll('#usersTableBody .user-row').forEach(row => {
+            const matchRole = currentUserRoleFilter === 'all' || row.dataset.role === currentUserRoleFilter;
+            const matchQuery = !query || (row.dataset.search || '').includes(query);
+            const show = matchRole && matchQuery;
+            row.style.display = show ? '' : 'none';
+            if (show) visible++;
+        });
+
+        const counterEl = document.getElementById('visibleUserCount');
+        if (counterEl) counterEl.textContent = visible;
+    }
+</script>
 @endsection
