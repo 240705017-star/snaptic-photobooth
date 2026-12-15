@@ -237,11 +237,28 @@
             will-change: transform;
         }
         .luxury-card:hover, .frame-card:hover {
-            transform: translate3d(0, -5px, 0) scale(1.01);
+            transform: translate3d(0, -4px, 0);
         }
         main a:active, main button:active, main summary:active, .luxury-card:active, .frame-card:active {
-            transform: scale(0.97);
+            transform: scale(0.975);
             transition-duration: 0.12s;
+        }
+        .snaptic-glass-glide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-radius: 1.5rem;
+            background: rgba(78, 19, 29, 0.045);
+            box-shadow: inset 0 0 0 1px rgba(78, 19, 29, 0.22), 0 12px 28px -10px rgba(78, 19, 29, 0.10);
+            pointer-events: none;
+            opacity: 0;
+            z-index: 0;
+            will-change: transform, width, height, opacity;
+            transition:
+                transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                width 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                height 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.22s ease;
         }
         .snaptic-click-ripple {
             position: fixed;
@@ -261,7 +278,7 @@
         window.addEventListener('DOMContentLoaded', function () {
             if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-            // 1. Judul h1 & h2 muncul per kata (seperti GSAP SplitText, 0 KB library)
+            // 1. Judul h1 & h2 muncul per kata (super ringan, 0 KB library)
             function splitHeadingWords(el) {
                 if (el.dataset.wordsSplit) return;
                 el.dataset.wordsSplit = '1';
@@ -300,14 +317,13 @@
                     io.unobserve(target);
 
                     if (target.matches('h1, h2')) {
-                        const words = target.querySelectorAll('.snaptic-word');
-                        words.forEach((w, idx) => {
+                        target.querySelectorAll('.snaptic-word').forEach((w, idx) => {
                             w.animate([
                                 { transform: 'translate3d(0, 115%, 0)', opacity: 0 },
                                 { transform: 'translate3d(0, 0, 0)', opacity: 1 }
                             ], {
-                                duration: 680,
-                                delay: idx * 50,
+                                duration: 640,
+                                delay: idx * 48,
                                 easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
                                 fill: 'forwards'
                             });
@@ -315,10 +331,10 @@
                     } else {
                         const delay = Number(target.dataset.staggerDelay || 0);
                         target.animate([
-                            { transform: 'translate3d(0, 22px, 0) scale(0.975)', opacity: 0 },
+                            { transform: 'translate3d(0, 20px, 0) scale(0.98)', opacity: 0 },
                             { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1 }
                         ], {
-                            duration: 560,
+                            duration: 520,
                             delay: delay,
                             easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
                             fill: 'forwards'
@@ -332,17 +348,44 @@
                 io.observe(h);
             });
 
-            // 2. Kartu fitur, kartu katalog frame, & kartu admin muncul 1-per-1 (stagger)
+            // 2. Bayangan kaca meluncur smooth antar kartu + stagger entrance (User & Admin)
             document.querySelectorAll('main .grid').forEach(grid => {
-                const cards = grid.querySelectorAll(':scope > .luxury-card, :scope > .frame-card, :scope > div');
-                cards.forEach((card, i) => {
-                    card.style.opacity = '0';
-                    card.dataset.staggerDelay = String((i % 4) * 85);
-                    io.observe(card);
+                const cells = Array.from(grid.children).filter(el => !el.classList.contains('snaptic-glass-glide'));
+                if (!cells.length) return;
+
+                if (getComputedStyle(grid).position === 'static') {
+                    grid.style.position = 'relative';
+                }
+
+                const glass = document.createElement('div');
+                glass.setAttribute('aria-hidden', 'true');
+                glass.className = 'snaptic-glass-glide';
+                grid.appendChild(glass);
+
+                const moveGlassTo = (cell) => {
+                    glass.style.width = `${cell.offsetWidth + 12}px`;
+                    glass.style.height = `${cell.offsetHeight + 12}px`;
+                    glass.style.transform = `translate3d(${cell.offsetLeft - 6}px, ${cell.offsetTop - 6}px, 0)`;
+                    glass.style.opacity = '1';
+                };
+
+                cells.forEach((cell, i) => {
+                    cell.style.position = 'relative';
+                    cell.style.zIndex = '1';
+                    cell.style.opacity = '0';
+                    cell.dataset.staggerDelay = String((i % 4) * 80);
+                    io.observe(cell);
+
+                    cell.addEventListener('pointerenter', () => moveGlassTo(cell), { passive: true });
+                    cell.addEventListener('pointerdown', () => moveGlassTo(cell), { passive: true });
                 });
+
+                grid.addEventListener('pointerleave', () => {
+                    glass.style.opacity = '0';
+                }, { passive: true });
             });
 
-            // 3. Klik ripple ringan khusus di area konten utama (bukan navbar atas)
+            // 3. Klik ripple ringan di area konten (bukan navbar atas)
             document.addEventListener('pointerdown', function (e) {
                 if (e.target.closest('header')) return;
                 const ripple = document.createElement('span');
@@ -353,7 +396,7 @@
                 const anim = ripple.animate([
                     { transform: 'scale(0.35)', opacity: 0.85 },
                     { transform: 'scale(2.4)', opacity: 0 }
-                ], { duration: 450, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+                ], { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
                 anim.onfinish = () => ripple.remove();
             }, { passive: true });
         });
