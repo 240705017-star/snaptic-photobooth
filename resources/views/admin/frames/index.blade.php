@@ -126,7 +126,7 @@
                                         Edit
                                     </a>
                                     <form method="POST" action="{{ route('admin.frames.destroy', $frame->id) }}"
-                                          onsubmit="return confirm('Hapus permanen frame {{ $frame->name }}? Frame ini juga akan langsung hilang dari katalog pengguna.')">
+                                          onsubmit="return openDeleteFrameModal(event, this, {{ \Illuminate\Support\Js::from($frame->name) }})">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit"
