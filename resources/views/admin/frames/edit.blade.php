@@ -1,23 +1,28 @@
 @extends('layouts.admin')
 
-@section('title', 'Edit Frame — Snaptic Maison Atelier')
+@section('title', 'Edit Frame — Snaptic Studio')
 
 @section('content')
 <div>
-    <!-- Header -->
+    <!-- Header Editorial -->
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-            <span class="font-mono text-[10px] uppercase tracking-[0.26em] text-[#4E131D]">Konfigurasi Bingkai</span>
-            <h1 class="font-serif text-4xl font-bold text-[#FCF6EC] tracking-tight mt-1">
-                Edit Frame: {{ $frame->name }}
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F5EFEA] border border-[#E8DFD5] mb-3">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#4E131D]"></span>
+                <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-[#4E131D] font-bold">
+                    Konfigurasi Bingkai &bull; {{ $frame->name }}
+                </span>
+            </div>
+            <h1 class="font-serif text-4xl sm:text-5xl font-bold text-[#141B34] tracking-tight leading-none">
+                Edit <span class="italic font-normal text-[#4E131D]">Frame.</span>
             </h1>
-            <p class="text-sm text-[#CBB8AE] mt-1.5">
+            <p class="text-sm text-[#36454F] mt-2.5 max-w-xl leading-relaxed">
                 Sesuaikan identitas bingkai, gambar overlay PNG, serta koordinat presisi setiap slot foto.
             </p>
         </div>
 
         <a href="{{ route('admin.frames.index') }}"
-           class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#190208] border border-[#E5C185]/35 text-xs font-semibold text-[#FCF6EC] hover:border-[#E5C185] transition self-start sm:self-auto">
+           class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-white border border-[#E8DFD5] text-xs font-semibold text-[#141B34] hover:border-[#4E131D] hover:text-[#4E131D] shadow-xs transition self-start sm:self-auto">
             &larr; Kembali ke Daftar
         </a>
     </div>
@@ -28,16 +33,16 @@
         @method('PUT')
 
         <!-- Kolom Kiri: Form Pengaturan Frame -->
-        <div class="lg:col-span-7 luxury-card rounded-3xl p-7 space-y-5">
-            <div class="pb-3 border-b border-[#E5C185]/15">
-                <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-[#4E131D]">Detail Utama</span>
-                <h2 class="font-serif text-lg font-bold text-[#FCF6EC] mt-0.5">Informasi & Tampilan</h2>
+        <div class="lg:col-span-7 bg-white border border-[#E8DFD5] rounded-[28px] p-7 sm:p-8 shadow-xs space-y-5">
+            <div class="pb-4 border-b border-[#E8DFD5]">
+                <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-[#4E131D] font-bold">Detail Utama</span>
+                <h2 class="font-serif text-xl font-bold text-[#141B34] mt-0.5">Informasi & Tampilan</h2>
             </div>
 
             <div>
-                <label class="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#CBB8AE] mb-2">Nama Frame</label>
+                <label class="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#36454F] font-semibold mb-2">Nama Frame</label>
                 <input type="text" name="name" value="{{ old('name', $frame->name) }}" required
-                       class="w-full px-4 py-3 rounded-2xl bg-[#0B0103] border border-[#E5C185]/28 text-sm text-[#FCF6EC] focus:outline-none focus:border-[#E5C185]">
+                       class="w-full px-4 py-3 rounded-2xl bg-[#F7F3EC] border border-[#E8DFD5] text-sm font-medium text-[#141B34] focus:outline-none focus:bg-white focus:border-[#4E131D] transition">
             </div>
 
             @php
@@ -45,6 +50,8 @@
                     'Editorial Collage',
                     'Cinema Ticket',
                     'Collage 10',
+                    'Twin Strip 8',
+                    'Twin Strip 6',
                     'Strip 3',
                     'Strip 4',
                     'Grid 2x2',
@@ -57,9 +64,9 @@
             @endphp
 
             <div>
-                <label class="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#CBB8AE] mb-2">Jenis Layout</label>
+                <label class="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#36454F] font-semibold mb-2">Jenis Layout</label>
                 <select name="layout_type"
-                        class="w-full px-4 py-3 rounded-2xl bg-[#0B0103] border border-[#E5C185]/28 text-sm text-[#FCF6EC] focus:outline-none focus:border-[#E5C185]">
+                        class="w-full px-4 py-3 rounded-2xl bg-[#F7F3EC] border border-[#E8DFD5] text-sm font-medium text-[#141B34] focus:outline-none focus:bg-white focus:border-[#4E131D] transition">
                     @foreach($layoutOptions as $option)
                         <option value="{{ $option }}" {{ old('layout_type', $frame->layout_type) === $option ? 'selected' : '' }}>
                             {{ $option }}
@@ -72,58 +79,58 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                    <label class="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#CBB8AE] mb-2">Warna Latar (Hex)</label>
+                    <label class="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#36454F] font-semibold mb-2">Warna Latar (Hex)</label>
                     <div class="flex items-center gap-2.5">
-                        <span class="w-10 h-10 rounded-xl border border-[#E5C185]/35 shrink-0"
+                        <span class="w-11 h-11 rounded-xl border border-[#E8DFD5] shadow-2xs shrink-0"
                               id="bgColorSwatch"
                               style="background-color: {{ $frame->bg_color }};"></span>
                         <input type="text" name="bg_color" value="{{ old('bg_color', $frame->bg_color) }}" required
                                oninput="document.getElementById('bgColorSwatch').style.backgroundColor = this.value; document.getElementById('framePreviewCanvas').style.backgroundColor = this.value;"
-                               class="w-full px-4 py-3 rounded-2xl bg-[#0B0103] border border-[#E5C185]/28 font-mono text-xs text-[#FCF6EC]">
+                               class="w-full px-4 py-3 rounded-2xl bg-[#F7F3EC] border border-[#E8DFD5] font-mono text-xs font-semibold text-[#141B34] focus:outline-none focus:bg-white focus:border-[#4E131D] transition">
                     </div>
                 </div>
                 <div>
-                    <label class="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#CBB8AE] mb-2">Warna Teks (Hex)</label>
+                    <label class="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#36454F] font-semibold mb-2">Warna Teks (Hex)</label>
                     <div class="flex items-center gap-2.5">
-                        <span class="w-10 h-10 rounded-xl border border-[#E5C185]/35 shrink-0"
+                        <span class="w-11 h-11 rounded-xl border border-[#E8DFD5] shadow-2xs shrink-0"
                               id="textColorSwatch"
                               style="background-color: {{ $frame->text_color }};"></span>
                         <input type="text" name="text_color" value="{{ old('text_color', $frame->text_color) }}" required
                                oninput="document.getElementById('textColorSwatch').style.backgroundColor = this.value;"
-                               class="w-full px-4 py-3 rounded-2xl bg-[#0B0103] border border-[#E5C185]/28 font-mono text-xs text-[#FCF6EC]">
+                               class="w-full px-4 py-3 rounded-2xl bg-[#F7F3EC] border border-[#E8DFD5] font-mono text-xs font-semibold text-[#141B34] focus:outline-none focus:bg-white focus:border-[#4E131D] transition">
                     </div>
                 </div>
             </div>
 
             <div>
-                <label class="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#CBB8AE] mb-2">
+                <label class="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#36454F] font-semibold mb-2">
                     Ganti Overlay PNG (Opsional)
                 </label>
-                <div class="p-4 rounded-2xl bg-[#0B0103]/80 border border-dashed border-[#E5C185]/30">
+                <div class="p-4 rounded-2xl bg-[#F7F3EC] border border-dashed border-[#D6C7B8]">
                     <input type="file" name="overlay_image" accept="image/png" id="overlayFileInput"
-                           class="w-full text-xs text-[#CBB8AE] file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-[#FCF6EC] file:text-[#190208] hover:file:opacity-90 cursor-pointer">
-                    <p class="font-mono text-[10px] text-[#CBB8AE]/70 mt-2">
-                        File aktif: {{ $frame->overlay_image ?? 'Belum ada overlay PNG' }}
+                           class="w-full text-xs text-[#36454F] file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-[#4E131D] file:text-white hover:file:bg-[#3A0D15] file:transition cursor-pointer">
+                    <p class="font-mono text-[11px] text-[#36454F] mt-2.5">
+                        File aktif: <span class="font-semibold text-[#141B34]">{{ $frame->overlay_image ? basename($frame->overlay_image) : 'Belum ada overlay PNG' }}</span>
                     </p>
                 </div>
             </div>
 
             <div>
-                <label class="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#CBB8AE] mb-2">Status Katalog</label>
+                <label class="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#36454F] font-semibold mb-2">Status Katalog</label>
                 <select name="is_active"
-                        class="w-full px-4 py-3 rounded-2xl bg-[#0B0103] border border-[#E5C185]/28 text-sm text-[#FCF6EC] focus:outline-none focus:border-[#E5C185]">
+                        class="w-full px-4 py-3 rounded-2xl bg-[#F7F3EC] border border-[#E8DFD5] text-sm font-medium text-[#141B34] focus:outline-none focus:bg-white focus:border-[#4E131D] transition">
                     <option value="1" {{ $frame->is_active ? 'selected' : '' }}>Aktif (Tampil di Bilik Foto)</option>
                     <option value="0" {{ !$frame->is_active ? 'selected' : '' }}>Nonaktif (Disembunyikan)</option>
                 </select>
             </div>
 
-            <div class="flex items-center gap-3 pt-4 border-t border-[#E5C185]/15">
+            <div class="flex items-center gap-3 pt-5 border-t border-[#E8DFD5]">
                 <button type="submit"
-                        class="px-7 py-3 rounded-full bg-gradient-to-r from-[#FCF6EC] to-[#EAD5B5] text-[#190208] text-xs font-bold shadow-md hover:opacity-90 transition cursor-pointer">
+                        class="px-7 py-3 rounded-full bg-[#4E131D] text-white text-xs font-semibold shadow-sm hover:bg-[#3A0D15] transition cursor-pointer">
                     Simpan Perubahan
                 </button>
                 <a href="{{ route('admin.frames.index') }}"
-                   class="px-6 py-3 rounded-full bg-[#190208] border border-[#E5C185]/30 text-[#FCF6EC] text-xs font-semibold hover:border-[#E5C185] transition">
+                   class="px-6 py-3 rounded-full bg-white border border-[#E8DFD5] text-[#141B34] text-xs font-semibold hover:border-[#4E131D] hover:text-[#4E131D] transition">
                     Batal
                 </a>
             </div>
@@ -131,21 +138,30 @@
 
         <!-- Kolom Kanan: Visual Preview Frame + Koordinat Slot -->
         <div class="lg:col-span-5 space-y-6">
+            @php
+                $fname = $frame->overlay_image ? basename($frame->overlay_image) : '';
+                $slugName = \Illuminate\Support\Str::slug($frame->name) . '.png';
+                $primaryUrl = $frame->overlay_image ? asset('storage/' . ltrim($frame->overlay_image, '/')) : asset('images/frames/' . $slugName);
+                $fallbackUrl = $fname && file_exists(public_path('images/frames/' . $fname))
+                    ? asset('images/frames/' . $fname)
+                    : (file_exists(public_path('images/frames/' . $slugName)) ? asset('images/frames/' . $slugName) : '');
+            @endphp
+
             <!-- Live Preview Frame PNG -->
-            <div class="luxury-card rounded-3xl p-7">
+            <div class="bg-white border border-[#E8DFD5] rounded-[28px] p-7 shadow-xs">
                 <div class="flex items-center justify-between mb-4">
                     <div>
-                        <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-[#4E131D]">Visual Frame</span>
-                        <h2 class="font-serif text-base font-bold text-[#FCF6EC] mt-0.5">Preview Desain Aktif</h2>
+                        <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-[#4E131D] font-bold">Visual Frame</span>
+                        <h2 class="font-serif text-lg font-bold text-[#141B34] mt-0.5">Preview Desain Aktif</h2>
                     </div>
-                    <span class="font-mono text-[10px] text-[#CBB8AE] px-2.5 py-1 rounded-full bg-[#0B0103] border border-[#E5C185]/20">
-                        {{ $frame->canvas_width }}×{{ $frame->canvas_height }}px
+                    <span class="font-mono text-[10px] font-semibold text-[#36454F] px-3 py-1 rounded-full bg-[#F7F3EC] border border-[#E8DFD5]">
+                        {{ $frame->canvas_width }}&times;{{ $frame->canvas_height }}px
                     </span>
                 </div>
 
-                <div class="w-full py-6 px-4 rounded-2xl bg-[#0B0103]/80 border border-[#E5C185]/18 flex items-center justify-center">
+                <div class="w-full py-7 px-4 rounded-2xl bg-[#F7F3EC] border border-[#E8DFD5] flex items-center justify-center">
                     <div id="framePreviewCanvas"
-                         class="relative w-48 rounded-lg overflow-hidden shadow-[0_20px_45px_rgba(0,0,0,0.95)] border border-[#E5C185]/35"
+                         class="relative w-48 rounded-xl overflow-hidden shadow-[0_14px_32px_rgba(20,27,52,0.14)] border border-[#E8DFD5] animate-float"
                          style="aspect-ratio: {{ $frame->canvas_width ?: 600 }} / {{ $frame->canvas_height ?: 1800 }}; background-color: {{ $frame->bg_color }};">
                         @foreach($frame->slots as $slot)
                             @php
@@ -156,15 +172,16 @@
                                 $widthPct  = ($slot->width / $cW) * 100;
                                 $heightPct = ($slot->height / $cH) * 100;
                             @endphp
-                            <div class="absolute bg-white/15 border border-dashed border-[#E5C185]/50 flex items-center justify-center"
+                            <div class="absolute bg-white/75 border border-dashed border-[#4E131D]/35 flex items-center justify-center"
                                  style="left: {{ $leftPct }}%; top: {{ $topPct }}%; width: {{ $widthPct }}%; height: {{ $heightPct }}%;">
-                                <span class="font-mono text-[8px] font-bold text-[#FCF6EC]/80">#{{ $slot->slot_number }}</span>
+                                <span class="font-mono text-[8px] font-bold text-[#4E131D]/70">#{{ $slot->slot_number }}</span>
                             </div>
                         @endforeach
 
-                        @if($frame->overlay_image)
+                        @if($frame->overlay_image || $fallbackUrl)
                             <img id="overlayPreviewImg"
-                                 src="{{ asset('storage/' . $frame->overlay_image) }}?v={{ time() }}"
+                                 src="{{ $primaryUrl }}?v={{ time() }}"
+                                 @if($fallbackUrl) onerror="this.onerror=null; this.src='{{ $fallbackUrl }}?v={{ time() }}';" @else onerror="this.style.display='none';" @endif
                                  alt="{{ $frame->name }}"
                                  class="relative w-full h-full object-cover z-10">
                         @else
@@ -175,10 +192,10 @@
             </div>
 
             <!-- Tabel Koordinat Slot -->
-            <div class="luxury-card rounded-3xl p-7">
-                <div class="mb-4">
-                    <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-[#4E131D]">Kalibrasi Area Foto</span>
-                    <h2 class="font-serif text-base font-bold text-[#FCF6EC] mt-0.5">
+            <div class="bg-white border border-[#E8DFD5] rounded-[28px] p-7 shadow-xs">
+                <div class="mb-4 pb-3 border-b border-[#E8DFD5]">
+                    <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-[#4E131D] font-bold">Kalibrasi Area Foto</span>
+                    <h2 class="font-serif text-lg font-bold text-[#141B34] mt-0.5">
                         Koordinat Slot ({{ $frame->slots->count() }} Slot)
                     </h2>
                 </div>
@@ -186,15 +203,15 @@
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-xs">
                         <thead>
-                            <tr class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#CBB8AE] border-b border-[#E5C185]/18">
-                                <th class="pb-2.5">Slot</th>
-                                <th class="pb-2.5">X</th>
-                                <th class="pb-2.5">Y</th>
-                                <th class="pb-2.5">Lebar</th>
-                                <th class="pb-2.5">Tinggi</th>
+                            <tr class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#36454F] border-b border-[#E8DFD5]">
+                                <th class="pb-2.5 font-semibold">Slot</th>
+                                <th class="pb-2.5 font-semibold">X</th>
+                                <th class="pb-2.5 font-semibold">Y</th>
+                                <th class="pb-2.5 font-semibold">Lebar</th>
+                                <th class="pb-2.5 font-semibold">Tinggi</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-[#E5C185]/12">
+                        <tbody class="divide-y divide-[#F0E9DF]">
                             @foreach($frame->slots as $idx => $slot)
                                 <tr>
                                     <td class="py-2.5 font-mono text-[11px] font-bold text-[#4E131D]">
@@ -202,19 +219,19 @@
                                     </td>
                                     <td class="py-2 pr-1.5">
                                         <input type="number" name="slots[{{ $idx }}][x]" value="{{ $slot->x }}"
-                                               class="w-16 px-2 py-1.5 rounded-lg bg-[#0B0103] border border-[#E5C185]/22 font-mono text-[11px] text-[#FCF6EC]">
+                                               class="w-16 px-2.5 py-1.5 rounded-xl bg-[#F7F3EC] border border-[#E8DFD5] font-mono text-[11px] font-semibold text-[#141B34] focus:outline-none focus:bg-white focus:border-[#4E131D] transition">
                                     </td>
                                     <td class="py-2 pr-1.5">
                                         <input type="number" name="slots[{{ $idx }}][y]" value="{{ $slot->y }}"
-                                               class="w-16 px-2 py-1.5 rounded-lg bg-[#0B0103] border border-[#E5C185]/22 font-mono text-[11px] text-[#FCF6EC]">
+                                               class="w-16 px-2.5 py-1.5 rounded-xl bg-[#F7F3EC] border border-[#E8DFD5] font-mono text-[11px] font-semibold text-[#141B34] focus:outline-none focus:bg-white focus:border-[#4E131D] transition">
                                     </td>
                                     <td class="py-2 pr-1.5">
                                         <input type="number" name="slots[{{ $idx }}][width]" value="{{ $slot->width }}"
-                                               class="w-16 px-2 py-1.5 rounded-lg bg-[#0B0103] border border-[#E5C185]/22 font-mono text-[11px] text-[#FCF6EC]">
+                                               class="w-16 px-2.5 py-1.5 rounded-xl bg-[#F7F3EC] border border-[#E8DFD5] font-mono text-[11px] font-semibold text-[#141B34] focus:outline-none focus:bg-white focus:border-[#4E131D] transition">
                                     </td>
                                     <td class="py-2">
                                         <input type="number" name="slots[{{ $idx }}][height]" value="{{ $slot->height }}"
-                                               class="w-16 px-2 py-1.5 rounded-lg bg-[#0B0103] border border-[#E5C185]/22 font-mono text-[11px] text-[#FCF6EC]">
+                                               class="w-16 px-2.5 py-1.5 rounded-xl bg-[#F7F3EC] border border-[#E8DFD5] font-mono text-[11px] font-semibold text-[#141B34] focus:outline-none focus:bg-white focus:border-[#4E131D] transition">
                                     </td>
                                 </tr>
                             @endforeach
@@ -234,6 +251,7 @@
         if (!file) return;
         const previewImg = document.getElementById('overlayPreviewImg');
         previewImg.src = URL.createObjectURL(file);
+        previewImg.style.display = 'block';
         previewImg.classList.remove('hidden');
     });
 </script>
