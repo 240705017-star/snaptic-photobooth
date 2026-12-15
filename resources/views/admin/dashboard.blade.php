@@ -232,16 +232,22 @@
                 </div>
             </div>
 
-            <!-- Pintasan Cepat Admin -->
-            <div class="mt-6 pt-4 border-t border-[#E7E2DA]/70 flex flex-wrap items-center gap-2">
-                <a href="{{ route('admin.frames.create') }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#4E131D] text-[#FFFFFF] text-[11px] font-medium hover:bg-[#3A0D15] transition">
-                    <x-snaptic-icon name="plus" class="w-3 h-3 text-[#FFFFFF]" />
-                    <span>Buat Frame</span>
-                </a>
-                <a href="{{ url('/booth') }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#F5EFEA] border border-[#E7E2DA] text-[#141B34] text-[11px] font-medium hover:border-[#4E131D]/40 transition">
-                    <x-snaptic-icon name="camera" class="w-3 h-3 text-[#4E131D]" />
-                    <span>Uji Bilik Foto</span>
-                </a>
+            <!-- Insight Ringkas Studio (Non-duplikatif & Informatif) -->
+            @php
+                $weeklyTotal = collect($chartData)->sum('count');
+                $dailyAvg = number_format($weeklyTotal / 7, 1, ',', '.');
+                $usedFramesCount = $usageMap->filter(fn($c) => $c > 0)->count();
+                $adoptionPct = $activeFrames > 0 ? round(($usedFramesCount / $activeFrames) * 100) : 0;
+            @endphp
+            <div class="mt-6 pt-4 border-t border-[#E7E2DA]/70 grid grid-cols-2 gap-2.5">
+                <div class="px-3.5 py-2.5 rounded-2xl bg-[#FAF6F0] border border-[#E7E2DA]/80">
+                    <p class="font-mono text-[9px] uppercase tracking-[0.18em] text-[#36454F]">Rata-rata / Hari</p>
+                    <p class="font-serif text-lg font-semibold text-[#141B34] mt-0.5">{{ $dailyAvg }} <span class="font-sans text-[11px] font-normal text-[#36454F]">sesi</span></p>
+                </div>
+                <div class="px-3.5 py-2.5 rounded-2xl bg-[#FAF6F0] border border-[#E7E2DA]/80">
+                    <p class="font-mono text-[9px] uppercase tracking-[0.18em] text-[#36454F]">Adopsi Frame</p>
+                    <p class="font-serif text-lg font-semibold text-[#4E131D] mt-0.5">{{ $adoptionPct }}% <span class="font-sans text-[11px] font-normal text-[#36454F]">terpakai</span></p>
+                </div>
             </div>
         </div>
     </div>
