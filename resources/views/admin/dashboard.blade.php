@@ -5,7 +5,7 @@
 @section('content')
 <div class="space-y-9">
     <!-- Header Editorial -->
-    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-6 pb-2">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-2">
         <div>
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFF8F0] border border-[#E7E2DA] mb-4">
                 <span class="w-1.5 h-1.5 rounded-full bg-[#4E131D]"></span>
@@ -135,7 +135,7 @@
                     <span class="font-mono text-[11px] text-[#36454F] px-3 py-1 rounded-full bg-[#F5EFEA] border border-[#E7E2DA]">
                         Total: <strong class="text-[#141B34]">{{ collect($chartData)->sum('count') }}</strong> foto
                     </span>
-                    <a href="{{ route('admin.analytics', ['period' => 'monthly', 'range' => 6]) }}" class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] bg-[#4E131D] !text-white px-3.5 py-1.5 rounded-full hover:bg-[#3A0D15] transition">
+                    <a href="{{ route('admin.analytics', ['period' => 'monthly', 'range' => 6]) }}" class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] bg-[#4E131D] !text-[#FFFFFF] px-3.5 py-1.5 rounded-full hover:bg-[#3A0D15] transition">
                         <span>Analitik Lengkap</span>
                         <span>&rarr;</span>
                     </a>
