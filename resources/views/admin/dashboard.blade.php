@@ -163,10 +163,17 @@
         <!-- Kanan (5 kolom): Bingkai Terpopuler & Pintasan Studio -->
         <div class="lg:col-span-5 luxury-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
             @php
-                $topFrames = \App\Models\Frame::withCount('photos')
-                    ->orderByDesc('photos_count')
+                $usageMap = \App\Models\Photo::selectRaw('frame_id, COUNT(*) as total')
+                    ->groupBy('frame_id')
+                    ->pluck('total', 'frame_id');
+                $topFrames = \App\Models\Frame::all()
+                    ->map(function ($f) use ($usageMap) {
+                        $f->photos_count = (int) ($usageMap[$f->id] ?? 0);
+                        return $f;
+                    })
+                    ->sortByDesc('photos_count')
                     ->take(3)
-                    ->get();
+                    ->values();
                 $topMax = max($topFrames->max('photos_count') ?? 1, 1);
             @endphp
 
