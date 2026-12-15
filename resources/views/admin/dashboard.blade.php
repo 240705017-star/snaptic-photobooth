@@ -120,22 +120,25 @@
         </a>
     </div>
 
-        <!-- Grafik Bar 7 Hari (Kiri) + Bingkai Terpopuler & Pintasan Studio (Kanan) -->
+            <!-- Grafik Bar Minggu Ini (Kiri) + Bingkai Terpopuler & Pintasan Studio (Kanan) -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-        <!-- Kiri (7 kolom): Grafik Bar Minggu Ini (Senin - Minggu, Klik untuk Analitik Lengkap) -->
+        <!-- Kiri (7 kolom): Grafik Bar Minggu Ini (Senin - Minggu) -->
         <div class="lg:col-span-7 luxury-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
                 <div>
                     <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-[#4E131D]">Statistik Mingguan</span>
                     <h2 class="font-serif text-2xl font-medium text-[#141B34] mt-1">
-                        <a href="{{ route('admin.analytics', ['period' => 'daily']) }}" class="hover:text-[#4E131D] transition">Foto per Hari <span class="italic font-normal text-[#4E131D]">(Sen &ndash; Min)</span></a>
+                        <a href="{{ route('admin.analytics', ['period' => 'daily']) }}" class="hover:text-[#4E131D] transition">
+                            Foto per Hari <span class="italic font-normal text-[#4E131D]">(Sen &ndash; Min)</span>
+                        </a>
                     </h2>
                 </div>
                 <div class="flex items-center gap-2 self-start sm:self-auto">
                     <span class="font-mono text-[11px] text-[#36454F] px-3 py-1 rounded-full bg-[#F5EFEA] border border-[#E7E2DA]">
                         Total: <strong class="text-[#141B34]">{{ collect($chartData)->sum('count') }}</strong> foto
                     </span>
-                    <a href="{{ route('admin.analytics', ['period' => 'monthly', 'range' => 6]) }}" class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] bg-[#4E131D] !text-[#FFFFFF] px-3.5 py-1.5 rounded-full hover:bg-[#3A0D15] transition">
+                    <a href="{{ route('admin.analytics', ['period' => 'monthly', 'range' => 6]) }}"
+                       class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] bg-[#4E131D] !text-[#FFFFFF] px-3.5 py-1.5 rounded-full hover:bg-[#3A0D15] transition">
                         <span>Analitik Lengkap</span>
                         <span>&rarr;</span>
                     </a>
@@ -145,14 +148,14 @@
             @php
                 $maxCount = max(collect($chartData)->max('count'), 1);
             @endphp
-            <a href="{{ route('admin.analytics', ['period' => 'daily']) }}" title="Klik untuk membuka grafik detail per bulan & per tahun" class="grid grid-cols-7 gap-2.5 sm:gap-3.5 items-end h-48 pt-8 px-1 border-t border-[#E7E2DA]/70 cursor-pointer">
+            <div class="grid grid-cols-7 gap-2.5 sm:gap-3.5 items-end h-48 pt-8 px-1 border-t border-[#E7E2DA]/70">
                 @foreach($chartData as $item)
                     @php
                         $hasData = $item['count'] > 0;
                         $heightPercent = $hasData ? max(($item['count'] / $maxCount) * 100, 22) : 10;
                     @endphp
                     <div class="flex flex-col items-center h-full justify-end">
-                        <div class="w-full max-w-[38px] rounded-xl transition-all duration-300 relative group border"
+                        <div class="w-full max-w-[38px] rounded-xl relative group border"
                              style="height: {{ $heightPercent }}%; background: {{ $hasData ? 'linear-gradient(180deg, #4E131D 0%, #6D1D2B 100%)' : '#F5EFEA' }}; border-color: {{ $hasData ? '#4E131D' : '#E7E2DA' }};">
                             <span class="opacity-0 group-hover:opacity-100 transition absolute -top-8 left-1/2 -translate-x-1/2 font-mono text-[10px] font-semibold bg-[#141B34] px-2.5 py-0.5 rounded-full text-[#FFFFFF] whitespace-nowrap shadow-sm z-10">
                                 {{ $item['count'] }} foto
@@ -166,7 +169,7 @@
 
         <!-- Kanan (5 kolom): Bingkai Terpopuler & Pintasan Studio -->
         <div class="lg:col-span-5 luxury-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
-                        @php
+            @php
                 $usageMap = collect();
                 try {
                     $photoModel = $recentPhotos->first();
@@ -225,7 +228,7 @@
                                 </span>
                             </div>
                             <div class="w-full h-2 rounded-full bg-[#F5EFEA] overflow-hidden border border-[#E7E2DA]/70">
-                                <div class="h-full rounded-full transition-all duration-500"
+                                <div class="h-full rounded-full"
                                      style="width: {{ $barPct }}%; background: {{ $frame->photos_count > 0 ? '#4E131D' : '#D9D1C5' }};"></div>
                             </div>
                         </div>
@@ -235,7 +238,6 @@
                 </div>
             </div>
 
-            <!-- Insight Ringkas Studio (Non-duplikatif & Informatif) -->
             @php
                 $weeklyTotal = collect($chartData)->sum('count');
                 $dailyAvg = number_format($weeklyTotal / 7, 1, ',', '.');
@@ -254,6 +256,8 @@
             </div>
         </div>
     </div>
+
+    
 
     
 
