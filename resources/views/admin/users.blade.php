@@ -46,7 +46,7 @@
             </div>
 
             <button type="button" onclick="setUserRoleFilter('all', this)"
-                    class="user-role-pill px-4 py-2 rounded-full text-xs font-semibold bg-[#4E131D] text-white transition cursor-pointer">
+                    class="user-role-pill px-4 py-2 rounded-full text-xs font-semibold bg-[#4E131D] !text-white transition cursor-pointer">
                 Semua
             </button>
             <button type="button" onclick="setUserRoleFilter('user', this)"
@@ -90,11 +90,16 @@
                         data-role="{{ $roleVal }}"
                         data-search="{{ strtolower($user->name . ' ' . $user->email) }}">
                         <td class="py-4 px-4">
-                            <div class="flex items-center gap-3">
-                                <span class="w-9 h-9 rounded-full flex items-center justify-center font-mono text-[11px] font-bold shrink-0 {{ $roleVal === 'admin' ? 'bg-[#4E131D] text-white' : 'bg-[#F5EFEA] border border-[#E8DFD5] text-[#4E131D]' }}">
+                            <div class="flex items-center gap-3.5">
+                                <span class="w-9 h-9 rounded-full flex items-center justify-center font-mono text-[11px] font-bold shrink-0 {{ $roleVal === 'admin' ? 'bg-[#FDF2F4] border border-[#4E131D]/30 !text-[#4E131D]' : 'bg-[#F5EFEA] border border-[#E8DFD5] !text-[#36454F]' }}">
                                     {{ $initials }}
                                 </span>
-                                <span class="font-serif text-base font-bold text-[#141B34]">{{ $user->name }}</span>
+                                <div>
+                                    <div class="font-serif text-base font-bold text-[#141B34] leading-snug">{{ $user->name }}</div>
+                                    <div class="font-mono text-[10px] text-[#36454F]/75">
+                                        {{ $roleVal === 'admin' ? 'Administrator Studio' : 'Anggota Studio' }}
+                                    </div>
+                                </div>
                             </div>
                         </td>
                         <td class="py-4 px-4 font-mono text-xs text-[#36454F]">
@@ -102,13 +107,13 @@
                         </td>
                         <td class="py-4 px-4">
                             @if($roleVal === 'admin')
-                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#4E131D] text-white font-mono text-[11px] font-semibold">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FDF2F4] border border-[#4E131D]/25 !text-[#4E131D] font-mono text-[11px] font-semibold">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[#4E131D]"></span>
                                     Admin
                                 </span>
                             @else
-                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F5EFEA] border border-[#E8DFD5] text-[#4E131D] font-mono text-[11px] font-semibold">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-[#4E131D]"></span>
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F7F3EC] border border-[#E8DFD5] !text-[#36454F] font-mono text-[11px] font-semibold">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[#36454F]/60"></span>
                                     User
                                 </span>
                             @endif
@@ -130,11 +135,18 @@
             </tbody>
         </table>
 
-        @if(method_exists($users, 'links'))
-            <div class="mt-6 pt-4 border-t border-[#F0E9DF]">
-                {{ $users->links() }}
-            </div>
-        @endif
+        <!-- Footer Ringkasan Senada Halaman Kelola Frame -->
+        <div class="mt-6 pt-4 border-t border-[#F0E9DF] flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-mono text-[11px] text-[#36454F]">
+            <span>
+                Menampilkan <strong id="footerVisibleCount" class="text-[#141B34]">{{ $users->count() }}</strong> dari <strong class="text-[#141B34]">{{ method_exists($users, 'total') ? $users->total() : $users->count() }}</strong> pengguna terdaftar
+            </span>
+
+            @if(method_exists($users, 'links'))
+                <div>
+                    {{ $users->links() }}
+                </div>
+            @endif
+        </div>
     </div>
 </div>
 
@@ -146,7 +158,7 @@
         document.querySelectorAll('.user-role-pill').forEach(btn => {
             btn.className = 'user-role-pill px-4 py-2 rounded-full text-xs font-semibold bg-white border border-[#E8DFD5] text-[#36454F] hover:border-[#4E131D]/40 transition cursor-pointer';
         });
-        btnEl.className = 'user-role-pill px-4 py-2 rounded-full text-xs font-semibold bg-[#4E131D] text-white transition cursor-pointer';
+        btnEl.className = 'user-role-pill px-4 py-2 rounded-full text-xs font-semibold bg-[#4E131D] !text-white transition cursor-pointer';
         filterUsersTable();
     }
 
@@ -163,7 +175,9 @@
         });
 
         const counterEl = document.getElementById('visibleUserCount');
+        const footerCounterEl = document.getElementById('footerVisibleCount');
         if (counterEl) counterEl.textContent = visible;
+        if (footerCounterEl) footerCounterEl.textContent = visible;
     }
 </script>
 @endsection
