@@ -63,7 +63,7 @@
                 <div class="flex items-center justify-between mb-3.5 pb-3 border-b border-[#FFF8F0]">
                     <div class="flex items-center gap-2.5">
                         <button type="button" id="snaptic-mascot" onclick="triggerMiniSnap()" title="Uji kilat kamera"
-                                class="w-9 h-9 rounded-xl bg-[#4E131D] text-[#FFFFFF] snaptic-cta-shadow snaptic-cta-shadow flex items-center justify-center hover:bg-[#141B34] transition cursor-pointer">
+                                class="w-9 h-9 rounded-full bg-[#4E131D] text-[#FFFFFF] snaptic-cta-shadow snaptic-cta-shadow flex items-center justify-center hover:bg-[#141B34] transition cursor-pointer">
                             <x-snaptic-icon name="aperture" class="w-4 h-4" />
                         </button>
                         <div>
