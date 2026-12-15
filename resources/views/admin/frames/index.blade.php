@@ -103,9 +103,6 @@
                                 </div>
                                 <div>
                                     <div class="font-serif text-base font-semibold text-[#141B34]">{{ $frame->name }}</div>
-                                    <div class="font-mono text-[11px] text-[#36454F] mt-0.5">
-                                        {{ strtoupper($frame->bg_color) }} &bull; {{ $frame->canvas_width }}&times;{{ $frame->canvas_height }}px
-                                    </div>
                                 </div>
                             </td>
                             <td class="py-4 px-4 font-medium text-[#141B34]">{{ $frame->layout_type }}</td>
