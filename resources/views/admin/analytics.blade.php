@@ -51,20 +51,20 @@
         <div class="flex flex-wrap items-center gap-2">
             <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#36454F] mr-1">Rentang:</span>
             @if($period === 'daily')
-                <span class="px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold bg-[#FDF2F4] border border-[#4E131D]/25 text-[#4E131D]">
+                <span class="px-4 py-2 rounded-full text-xs font-semibold bg-[#4E131D] !text-white">
                     Minggu Ini (7 Hari)
                 </span>
             @elseif($period === 'monthly')
                 @foreach([3 => '3 Bulan Terakhir', 6 => '6 Bulan Terakhir', 12 => '12 Bulan Terakhir'] as $mVal => $mLabel)
                     <a href="{{ route('admin.analytics', ['period' => 'monthly', 'range' => $mVal]) }}"
-                       class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition {{ $range === $mVal ? 'bg-[#141B34] !text-white' : 'bg-white border border-[#E8DFD5] text-[#36454F] hover:border-[#4E131D]/40' }}">
+                       class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition {{ $range === $mVal ? 'bg-[#4E131D] !text-white' : 'bg-[#F7F3EC] border border-[#E8DFD5] text-[#36454F] hover:border-[#4E131D]/40 hover:text-[#141B34]' }}">
                         {{ $mLabel }}
                     </a>
                 @endforeach
             @else
                 @foreach([3 => '3 Tahun Terakhir', 5 => '5 Tahun Terakhir'] as $yVal => $yLabel)
                     <a href="{{ route('admin.analytics', ['period' => 'yearly', 'range' => $yVal]) }}"
-                       class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition {{ $range === $yVal ? 'bg-[#141B34] !text-white' : 'bg-white border border-[#E8DFD5] text-[#36454F] hover:border-[#4E131D]/40' }}">
+                       class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition {{ $range === $yVal ? 'bg-[#4E131D] !text-white' : 'bg-[#F7F3EC] border border-[#E8DFD5] text-[#36454F] hover:border-[#4E131D]/40 hover:text-[#141B34]' }}">
                         {{ $yLabel }}
                     </a>
                 @endforeach
