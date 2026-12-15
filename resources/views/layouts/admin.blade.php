@@ -55,9 +55,9 @@
         }
         .snaptic-navbar-shadow { box-shadow: 0 6px 20px -6px rgba(20, 27, 52, 0.08); }
         .snaptic-cta-shadow { box-shadow: 0 8px 20px rgba(78, 19, 29, 0.25); }
-        .snaptic-logo-spin { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
-        .group:hover .snaptic-logo-spin { transform: rotate(180deg); }
-        .group:active .snaptic-logo-spin { transform: rotate(360deg) scale(0.92); transition-duration: 0.25s; }
+        . { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+        .group:hover . { transform: rotate(180deg); }
+        .group:active . { transform: rotate(360deg) scale(0.92); transition-duration: 0.25s; }
         /* Penyelarasan otomatis kelas lama di sub-halaman admin */
         main h1, main h2 { font-family: 'Playfair Display', serif !important; color: #141B34 !important; }
         main .bg-\[\#13161C\], main .bg-\[\#0E1015\], main .bg-\[\#0B0D11\], main .bg-\[\#190208\], main .bg-\[\#0D0104\], main .bg-\[\#0B0103\], main .bg-\[\#1F242D\], main .bg-\[\#181B22\] {
@@ -110,11 +110,11 @@
 
     <!-- Floating Editorial Pill Navbar (100% identik dengan halaman user) -->
     <header class="sticky top-0 z-50 pt-3.5 px-4 sm:px-6 pointer-events-none">
-        <div class="max-w-7xl mx-auto h-16 px-4 sm:px-6 rounded-full bg-[#FFFFFF]/95 backdrop-blur-md border border-[#E7E2DA] snaptic-navbar-shadow flex items-center justify-between gap-4 pointer-events-auto">
+        <div class="max-w-7xl mx-auto h-16 px-4 sm:px-6 rounded-full bg-[#FFFFFF] border border-[#E7E2DA] snaptic-navbar-shadow flex items-center justify-between gap-4 pointer-events-auto">
             <!-- Brand -->
             <a href="{{ route('admin.dashboard') }}" class="inline-flex items-center gap-3 group shrink-0">
-                <span class="w-9 h-9 rounded-full bg-[#4E131D] flex items-center justify-center ring-1 ring-[#FFFFFF]/25 group-hover:bg-[#3A0D15] transition-colors duration-300">
-                    <x-snaptic-icon name="aperture" class="w-4 h-4 text-[#FFFFFF] snaptic-logo-spin" />
+                <span class="w-9 h-9 rounded-full bg-[#4E131D] flex items-center justify-center ring-1 ring-[#FFFFFF]/25 group-hover:bg-[#3A0D15] transition-colors duration-150">
+                    <x-snaptic-icon name="aperture" class="w-4 h-4 text-[#FFFFFF]" />
                 </span>
                 <span class="flex items-baseline gap-2">
                     <span class="font-serif italic text-2xl font-medium tracking-tight text-[#141B34]">Snaptic</span>
@@ -124,22 +124,20 @@
 
             <!-- Menu Utama Admin dengan Gliding Hover Pill (Motion Layout) -->
             <nav id="snaptic-nav-list" class="relative hidden md:flex items-center gap-1 text-[14px] font-medium">
-                <span id="snaptic-nav-glide" aria-hidden="true" class="pointer-events-none absolute top-0 left-0 h-full rounded-full bg-[#F5EFEA] opacity-0"></span>
-
                 <a href="{{ route('admin.dashboard') }}" data-nav-item
-                   class="relative z-10 px-4 py-2 rounded-full inline-flex items-center gap-2 transition-colors duration-200 {{ request()->routeIs('admin.dashboard') ? 'bg-[#F5EFEA] text-[#4E131D] font-semibold' : 'text-[#36454F] hover:text-[#141B34]' }}">
+                   class="relative z-10 px-4 py-2 rounded-full inline-flex items-center gap-2 transition-colors duration-150 {{ request()->routeIs('admin.dashboard') ? 'bg-[#F5EFEA] text-[#4E131D] font-semibold' : 'text-[#36454F] hover:bg-[#F5EFEA]/70 hover:text-[#141B34]' }}">
                     <x-snaptic-icon name="home" class="w-4 h-4 {{ request()->routeIs('admin.dashboard') ? 'text-[#4E131D]' : 'text-[#36454F]' }}" />
                     <span>Dashboard</span>
                 </a>
 
                 <a href="{{ route('admin.frames.index') }}" data-nav-item
-                   class="relative z-10 px-4 py-2 rounded-full inline-flex items-center gap-2 transition-colors duration-200 {{ request()->routeIs('admin.frames.*') ? 'bg-[#F5EFEA] text-[#4E131D] font-semibold' : 'text-[#36454F] hover:text-[#141B34]' }}">
+                   class="relative z-10 px-4 py-2 rounded-full inline-flex items-center gap-2 transition-colors duration-150 {{ request()->routeIs('admin.frames.*') ? 'bg-[#F5EFEA] text-[#4E131D] font-semibold' : 'text-[#36454F] hover:bg-[#F5EFEA]/70 hover:text-[#141B34]' }}">
                     <x-snaptic-icon name="frames" class="w-4 h-4 {{ request()->routeIs('admin.frames.*') ? 'text-[#4E131D]' : 'text-[#36454F]' }}" />
                     <span>Kelola Frame</span>
                 </a>
 
                 <a href="{{ route('admin.users') }}" data-nav-item
-                   class="relative z-10 px-4 py-2 rounded-full inline-flex items-center gap-2 transition-colors duration-200 {{ request()->routeIs('admin.users') ? 'bg-[#F5EFEA] text-[#4E131D] font-semibold' : 'text-[#36454F] hover:text-[#141B34]' }}">
+                   class="relative z-10 px-4 py-2 rounded-full inline-flex items-center gap-2 transition-colors duration-150 {{ request()->routeIs('admin.users') ? 'bg-[#F5EFEA] text-[#4E131D] font-semibold' : 'text-[#36454F] hover:bg-[#F5EFEA]/70 hover:text-[#141B34]' }}">
                     <svg class="w-4 h-4 {{ request()->routeIs('admin.users') ? 'text-[#4E131D]' : 'text-[#36454F]' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
                     </svg>
@@ -147,7 +145,7 @@
                 </a>
 
                 <a href="{{ route('admin.photos') }}" data-nav-item
-                   class="relative z-10 px-4 py-2 rounded-full inline-flex items-center gap-2 transition-colors duration-200 {{ request()->routeIs('admin.photos') ? 'bg-[#F5EFEA] text-[#4E131D] font-semibold' : 'text-[#36454F] hover:text-[#141B34]' }}">
+                   class="relative z-10 px-4 py-2 rounded-full inline-flex items-center gap-2 transition-colors duration-150 {{ request()->routeIs('admin.photos') ? 'bg-[#F5EFEA] text-[#4E131D] font-semibold' : 'text-[#36454F] hover:bg-[#F5EFEA]/70 hover:text-[#141B34]' }}">
                     <x-snaptic-icon name="gallery" class="w-4 h-4 {{ request()->routeIs('admin.photos') ? 'text-[#4E131D]' : 'text-[#36454F]' }}" />
                     <span>Hasil Foto</span>
                 </a>
@@ -171,16 +169,16 @@
                 <div class="relative group">
                     <button type="button" class="inline-flex items-center gap-2 p-1 pr-3 rounded-full bg-[#F5EFEA] border border-[#E7E2DA] group-hover:border-[#4E131D]/40 transition-colors cursor-pointer">
                         <span class="w-7 h-7 rounded-full bg-[#141B34] text-[#FFFFFF] font-mono text-[10px] font-semibold flex items-center justify-center ring-1 ring-[#FFFFFF]/25">{{ $initials ?: 'AD' }}</span>
-                        <span class="text-xs font-medium text-[#36454F] group-hover:text-[#141B34] max-w-[90px] truncate hidden sm:inline transition-colors">{{ auth()->user()->name ?? 'Admin Snaptic' }}</span>
-                        <svg class="w-3.5 h-3.5 text-[#36454F] group-hover:text-[#4E131D] group-hover:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                        <span class="text-xs font-medium text-[#36454F] group-hover:bg-[#F5EFEA]/70 hover:text-[#141B34] max-w-[90px] truncate hidden sm:inline transition-colors">{{ auth()->user()->name ?? 'Admin Snaptic' }}</span>
+                        <svg class="w-3.5 h-3.5 text-[#36454F] group-hover:text-[#4E131D] group-hover:rotate-180 transition-transform duration-150" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
                     </button>
-                    <div class="absolute right-0 top-full pt-2 w-52 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 transition-all duration-200 z-50">
+                    <div class="absolute right-0 top-full pt-2 w-52 opacity-0 invisible translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 transition-all duration-150 z-50">
                         <div class="p-2 rounded-2xl bg-[#FFFFFF] border border-[#E7E2DA] shadow-[0_14px_34px_rgba(20,27,52,0.12)]">
                             <div class="px-3 py-2 border-b border-[#E7E2DA]/70 mb-1.5">
                                 <p class="font-mono text-[9px] uppercase tracking-[0.2em] text-[#4E131D]">Control Room</p>
                                 <p class="text-xs font-semibold text-[#141B34] truncate mt-0.5">{{ auth()->user()->name ?? 'Admin Snaptic' }}</p>
                             </div>
-                            <a href="{{ url('/') }}" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-[#36454F] hover:bg-[#F5EFEA] hover:text-[#141B34] transition-colors mb-1">
+                            <a href="{{ url('/') }}" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-[#36454F] hover:bg-[#F5EFEA] hover:bg-[#F5EFEA]/70 hover:text-[#141B34] transition-colors mb-1">
                                 <x-snaptic-icon name="camera" class="w-4 h-4 shrink-0" />
                                 <span>Buka Web Utama</span>
                             </a>
@@ -213,7 +211,7 @@
         <div class="max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
             <div class="flex items-center gap-3 group cursor-pointer">
                 <span class="w-8 h-8 rounded-full bg-[#4E131D] text-[#FFFFFF] ring-1 ring-[#FFFFFF]/25 flex items-center justify-center">
-                    <x-snaptic-icon name="aperture" class="w-4 h-4 snaptic-logo-spin" />
+                    <x-snaptic-icon name="aperture" class="w-4 h-4" />
                 </span>
                 <div>
                     <span class="font-serif italic text-xl text-[#141B34]">Snaptic</span>
