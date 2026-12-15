@@ -5,7 +5,7 @@
 @section('content')
 <div class="space-y-9">
     <!-- Header Editorial -->
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-2">
+    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-6 pb-2">
         <div>
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFF8F0] border border-[#E7E2DA] mb-4">
                 <span class="w-1.5 h-1.5 rounded-full bg-[#4E131D]"></span>
@@ -22,8 +22,11 @@
         </div>
 
         <a href="{{ route('photobooth.booth') }}" target="_blank"
-           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FFFFFF] border border-[#E7E2DA] text-[#141B34] text-[13px] font-medium hover:border-[#4E131D]/40 hover:text-[#4E131D] transition self-start sm:self-auto shrink-0">
-            <x-snaptic-icon name="camera" class="w-4 h-4 text-[#4E131D]" />
+           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FFFFFF] border border-[#E7E2DA] text-[#141B34] text-[13px] font-medium hover:border-[#4E131D]/40 hover:text-[#4E131D] transition self-start sm:mt-1 shrink-0">
+            <svg class="w-4 h-4 text-[#4E131D]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                <circle cx="12" cy="13" r="3"/>
+            </svg>
             <span>Buka Bilik Foto</span>
             <span class="text-xs text-[#36454F]">&nearr;</span>
         </a>
