@@ -201,48 +201,134 @@
     </footer>
 
     
-    @stack('scripts')
-        <style id="snaptic-light-motion">
+    @stack('scripts')    <style id="snaptic-light-motion">
+        .snaptic-word-mask { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+        .snaptic-word { display: inline-block; will-change: transform, opacity; }
         .luxury-card, .frame-card {
-            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
             will-change: transform;
         }
         .luxury-card:hover, .frame-card:hover {
-            transform: translate3d(0, -4px, 0);
+            transform: translate3d(0, -5px, 0) scale(1.01);
         }
-        a:active, button:active, summary:active, .luxury-card:active, .frame-card:active {
-            transform: scale(0.975);
+        main a:active, main button:active, main summary:active, .luxury-card:active, .frame-card:active {
+            transform: scale(0.97);
             transition-duration: 0.12s;
         }
         .snaptic-click-ripple {
             position: fixed;
-            width: 24px;
-            height: 24px;
-            margin-left: -12px;
-            margin-top: -12px;
+            width: 26px;
+            height: 26px;
+            margin-left: -13px;
+            margin-top: -13px;
             border-radius: 9999px;
-            border: 1.5px solid rgba(78, 19, 29, 0.5);
-            background: radial-gradient(circle, rgba(200, 164, 93, 0.25) 0%, transparent 70%);
+            border: 1.5px solid rgba(78, 19, 29, 0.55);
+            background: radial-gradient(circle, rgba(200, 164, 93, 0.28) 0%, transparent 70%);
             pointer-events: none;
             z-index: 9998;
             will-change: transform, opacity;
         }
     </style>
     <script>
-        document.addEventListener('pointerdown', function (e) {
+        window.addEventListener('DOMContentLoaded', function () {
             if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-            if (e.target.closest('header')) return;
-            const ripple = document.createElement('span');
-            ripple.className = 'snaptic-click-ripple';
-            ripple.style.left = e.clientX + 'px';
-            ripple.style.top = e.clientY + 'px';
-            document.body.appendChild(ripple);
-            const anim = ripple.animate([
-                { transform: 'scale(0.35)', opacity: 0.85 },
-                { transform: 'scale(2.3)', opacity: 0 }
-            ], { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
-            anim.onfinish = () => ripple.remove();
-        }, { passive: true });
+
+            // 1. Judul h1 & h2 muncul per kata (seperti GSAP SplitText, 0 KB library)
+            function splitHeadingWords(el) {
+                if (el.dataset.wordsSplit) return;
+                el.dataset.wordsSplit = '1';
+                const wrapTextNode = (node) => {
+                    const text = node.nodeValue;
+                    if (!text || !text.trim()) return;
+                    const frag = document.createDocumentFragment();
+                    text.split(/(\s+)/).forEach(part => {
+                        if (!part) return;
+                        if (/^\s+$/.test(part)) {
+                            frag.appendChild(document.createTextNode(part));
+                        } else {
+                            const mask = document.createElement('span');
+                            mask.className = 'snaptic-word-mask';
+                            const word = document.createElement('span');
+                            word.className = 'snaptic-word';
+                            word.style.opacity = '0';
+                            word.textContent = part;
+                            mask.appendChild(word);
+                            frag.appendChild(mask);
+                        }
+                    });
+                    node.parentNode.replaceChild(frag, node);
+                };
+                const walk = (node) => {
+                    if (node.nodeType === Node.TEXT_NODE) wrapTextNode(node);
+                    else if (node.nodeType === Node.ELEMENT_NODE && node.tagName !== 'BR') Array.from(node.childNodes).forEach(walk);
+                };
+                walk(el);
+            }
+
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    const target = entry.target;
+                    io.unobserve(target);
+
+                    if (target.matches('h1, h2')) {
+                        const words = target.querySelectorAll('.snaptic-word');
+                        words.forEach((w, idx) => {
+                            w.animate([
+                                { transform: 'translate3d(0, 115%, 0)', opacity: 0 },
+                                { transform: 'translate3d(0, 0, 0)', opacity: 1 }
+                            ], {
+                                duration: 680,
+                                delay: idx * 50,
+                                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                                fill: 'forwards'
+                            });
+                        });
+                    } else {
+                        const delay = Number(target.dataset.staggerDelay || 0);
+                        target.animate([
+                            { transform: 'translate3d(0, 22px, 0) scale(0.975)', opacity: 0 },
+                            { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1 }
+                        ], {
+                            duration: 560,
+                            delay: delay,
+                            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                            fill: 'forwards'
+                        });
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('main h1, main h2').forEach(h => {
+                splitHeadingWords(h);
+                io.observe(h);
+            });
+
+            // 2. Kartu fitur, kartu katalog frame, & kartu admin muncul 1-per-1 (stagger)
+            document.querySelectorAll('main .grid').forEach(grid => {
+                const cards = grid.querySelectorAll(':scope > .luxury-card, :scope > .frame-card, :scope > div');
+                cards.forEach((card, i) => {
+                    card.style.opacity = '0';
+                    card.dataset.staggerDelay = String((i % 4) * 85);
+                    io.observe(card);
+                });
+            });
+
+            // 3. Klik ripple ringan khusus di area konten utama (bukan navbar atas)
+            document.addEventListener('pointerdown', function (e) {
+                if (e.target.closest('header')) return;
+                const ripple = document.createElement('span');
+                ripple.className = 'snaptic-click-ripple';
+                ripple.style.left = e.clientX + 'px';
+                ripple.style.top = e.clientY + 'px';
+                document.body.appendChild(ripple);
+                const anim = ripple.animate([
+                    { transform: 'scale(0.35)', opacity: 0.85 },
+                    { transform: 'scale(2.4)', opacity: 0 }
+                ], { duration: 450, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+                anim.onfinish = () => ripple.remove();
+            }, { passive: true });
+        });
     </script>
 </body>
 </html>
