@@ -348,10 +348,16 @@
                 io.observe(h);
             });
 
-            // 2. Bayangan kaca meluncur smooth antar kartu + stagger entrance (User & Admin)
-            document.querySelectorAll('main .grid').forEach(grid => {
-                const cells = Array.from(grid.children).filter(el => !el.classList.contains('snaptic-glass-glide'));
-                if (!cells.length) return;
+            // 2. Bayangan kaca meluncur HANYA di grid kartu (bukan Hero section)
+            document.querySelectorAll('#katalog .grid, #pengalaman .grid, main .grid').forEach(grid => {
+                // Lewati grid milik Hero section (yang punya h1) atau grid statistik kecil
+                if (grid.querySelector('h1') || grid.closest('.lg\\:col-span-7')) return;
+
+                const cells = Array.from(grid.children).filter(el =>
+                    !el.classList.contains('snaptic-glass-glide') &&
+                    (el.classList.contains('luxury-card') || el.classList.contains('frame-card') || el.querySelector('.luxury-card, .frame-card') || grid.closest('#katalog, #pengalaman'))
+                );
+                if (cells.length < 2) return;
 
                 if (getComputedStyle(grid).position === 'static') {
                     grid.style.position = 'relative';
