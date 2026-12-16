@@ -82,8 +82,6 @@
     @stack('styles')
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://unpkg.com" crossorigin>
 <link rel="stylesheet" href="{{ asset('snaptic-layout-lock.css') }}?v=1">
-
-
 <style id="snaptic-luxury-stage">
         @view-transition {
             navigation: auto;

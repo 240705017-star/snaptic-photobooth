@@ -31,8 +31,6 @@
         }
     </style>
 <link rel="stylesheet" href="{{ asset('snaptic-layout-lock.css') }}?v=1">
-
-
 <style id="snaptic-luxury-stage">
         @view-transition {
             navigation: auto;
