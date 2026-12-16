@@ -504,6 +504,195 @@
             });
         })();
     </script>
+<style id="snaptic-responsive-engine">
+        /* Penyesuaian otomatis layar HP (<= 640px), iPad/Tablet (641px - 1024px), dan Desktop */
+        html {
+            font-size: clamp(14.5px, 0.35vw + 13.5px, 16px);
+            -webkit-text-size-adjust: 100%;
+        }
+        body.snaptic-canvas {
+            overflow-x: hidden;
+            width: 100%;
+        }
+        /* Pastikan semua tabel & grid lebar di HP/iPad otomatis responsif tanpa merusak layout desktop */
+        @media (max-width: 1023px) {
+            main {
+                padding-left: clamp(1rem, 3.5vw, 1.75rem) !important;
+                padding-right: clamp(1rem, 3.5vw, 1.75rem) !important;
+            }
+            main table {
+                display: block;
+                width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+        }
+        @media (max-width: 639px) {
+            main h1 {
+                font-size: clamp(1.85rem, 7.5vw, 2.5rem) !important;
+                line-height: 1.15 !important;
+            }
+            main h2 {
+                font-size: clamp(1.4rem, 5.5vw, 1.85rem) !important;
+            }
+            .luxury-card,
+            .frame-card,
+            .admin-photo-card {
+                border-radius: 1.25rem !important;
+            }
+        }
+
+        /* Editorial Burger Drawer (Smooth GPU Transform + Backdrop Blur) */
+        .snaptic-burger-btn {
+            display: none;
+        }
+        @media (max-width: 767px) {
+            .snaptic-burger-btn {
+                display: inline-flex;
+            }
+        }
+        .snaptic-drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 27, 52, 0.32);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 280ms cubic-bezier(0.16, 1, 0.3, 1), visibility 280ms ease;
+            z-index: 90;
+        }
+        .snaptic-drawer-backdrop.is-open {
+            opacity: 1;
+            visibility: visible;
+        }
+        .snaptic-mobile-drawer {
+            position: fixed;
+            top: 5.25rem;
+            left: 1rem;
+            right: 1rem;
+            max-width: 28rem;
+            margin: 0 auto;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF8 100%);
+            border: 1px solid #E6DFD5;
+            border-radius: 1.75rem;
+            padding: 1.25rem;
+            box-shadow: 0 24px 48px -12px rgba(20, 27, 52, 0.18), 0 8px 20px -6px rgba(78, 19, 29, 0.12);
+            opacity: 0;
+            visibility: hidden;
+            transform: translate3d(0, -14px, 0) scale(0.97);
+            transition: transform 340ms cubic-bezier(0.16, 1, 0.3, 1),
+                        opacity 260ms cubic-bezier(0.16, 1, 0.3, 1),
+                        visibility 260ms ease;
+            z-index: 95;
+        }
+        .snaptic-mobile-drawer.is-open {
+            opacity: 1;
+            visibility: visible;
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+        .snaptic-mobile-drawer a,
+        .snaptic-mobile-drawer button {
+            opacity: 0;
+            transform: translate3d(-10px, 0, 0);
+            transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+                        opacity 260ms ease,
+                        background-color 180ms ease,
+                        color 180ms ease;
+        }
+        .snaptic-mobile-drawer.is-open a,
+        .snaptic-mobile-drawer.is-open button {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+        .snaptic-mobile-drawer.is-open > *:nth-child(1) { transition-delay: 40ms; }
+        .snaptic-mobile-drawer.is-open > *:nth-child(2) { transition-delay: 75ms; }
+        .snaptic-mobile-drawer.is-open > *:nth-child(3) { transition-delay: 110ms; }
+        .snaptic-mobile-drawer.is-open > *:nth-child(4) { transition-delay: 145ms; }
+        .snaptic-mobile-drawer.is-open > *:nth-child(5) { transition-delay: 180ms; }
+        .snaptic-mobile-drawer.is-open > *:nth-child(6) { transition-delay: 215ms; }
+
+        /* Animasi garis burger ke tanda silang (X) */
+        .snaptic-burger-line {
+            transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease;
+            transform-origin: center;
+        }
+        .snaptic-burger-btn[aria-expanded="true"] .line-top {
+            transform: translateY(5px) rotate(45deg);
+        }
+        .snaptic-burger-btn[aria-expanded="true"] .line-mid {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+        .snaptic-burger-btn[aria-expanded="true"] .line-bot {
+            transform: translateY(-5px) rotate(-45deg);
+        }
+    </style>
+    <script id="snaptic-burger-script">
+        document.addEventListener('DOMContentLoaded', () => {
+            const headerBar = document.querySelector('header > div, nav > div');
+            const navLinksContainer = document.querySelector('header nav, nav .hidden.md\\:flex');
+            if (!headerBar || !navLinksContainer || document.getElementById('snaptic-burger-btn')) return;
+
+            // Buat tombol burger mewah di bar atas (muncul otomatis di layar HP < 768px)
+            const burgerBtn = document.createElement('button');
+            burgerBtn.id = 'snaptic-burger-btn';
+            burgerBtn.type = 'button';
+            burgerBtn.setAttribute('aria-label', 'Buka Menu Navigasi');
+            burgerBtn.setAttribute('aria-expanded', 'false');
+            burgerBtn.className = 'snaptic-burger-btn items-center justify-center w-10 h-10 rounded-full bg-[#F5EFEA] border border-[#E7E2DA] text-[#141B34] hover:border-[#4E131D]/40 transition-colors cursor-pointer shrink-0';
+            burgerBtn.innerHTML = `
+                <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <line class="snaptic-burger-line line-top" x1="3" y1="5" x2="17" y2="5" />
+                    <line class="snaptic-burger-line line-mid" x1="3" y1="10" x2="17" y2="10" />
+                    <line class="snaptic-burger-line line-bot" x1="3" y1="15" x2="17" y2="15" />
+                </svg>
+            `;
+
+            // Sisipkan tombol burger di sisi kanan navbar HP
+            const rightGroup = headerBar.lastElementChild;
+            if (rightGroup && rightGroup !== navLinksContainer) {
+                rightGroup.appendChild(burgerBtn);
+            } else {
+                headerBar.appendChild(burgerBtn);
+            }
+
+            // Buat Backdrop & Floating Editorial Drawer dari link yang ada di navbar
+            const backdrop = document.createElement('div');
+            backdrop.className = 'snaptic-drawer-backdrop';
+
+            const drawer = document.createElement('div');
+            drawer.className = 'snaptic-mobile-drawer flex flex-col gap-1.5';
+
+            const links = Array.from(navLinksContainer.querySelectorAll('a'));
+            links.forEach(origLink => {
+                const clone = origLink.cloneNode(true);
+                const isActive = origLink.className.includes('bg-[#F5EFEA]') && !origLink.className.includes('hover:bg-[#F5EFEA]');
+                clone.className = isActive
+                    ? 'flex items-center justify-between px-4 py-3 rounded-2xl bg-[#F5EFEA] text-[#4E131D] text-sm font-semibold'
+                    : 'flex items-center justify-between px-4 py-3 rounded-2xl text-[#36454F] hover:bg-[#F5EFEA]/75 hover:text-[#141B34] text-sm font-medium';
+                drawer.appendChild(clone);
+            });
+
+            document.body.appendChild(backdrop);
+            document.body.appendChild(drawer);
+
+            const toggleDrawer = (forceState) => {
+                const nextState = typeof forceState === 'boolean' ? forceState : !drawer.classList.contains('is-open');
+                drawer.classList.toggle('is-open', nextState);
+                backdrop.classList.toggle('is-open', nextState);
+                burgerBtn.setAttribute('aria-expanded', String(nextState));
+                document.body.style.overflow = nextState ? 'hidden' : '';
+            };
+
+            burgerBtn.addEventListener('click', () => toggleDrawer());
+            backdrop.addEventListener('click', () => toggleDrawer(false));
+            drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleDrawer(false)));
+            window.addEventListener('resize', () => {
+                if (window.innerWidth >= 768 && drawer.classList.contains('is-open')) toggleDrawer(false);
+            });
+        });
+    </script>
 </head>
 <body class="snaptic-canvas min-h-screen flex flex-col antialiased selection:bg-[#4E131D] selection:text-[#F8F8F6] overflow-x-hidden">
 
