@@ -122,6 +122,42 @@
             transform: none !important;
         }
     </style>
+<style id="snaptic-page-transitions">
+        @view-transition {
+            navigation: auto;
+        }
+        header {
+            view-transition-name: snaptic-navbar;
+        }
+        main {
+            view-transition-name: snaptic-main-stage;
+        }
+        ::view-transition-old(snaptic-navbar),
+        ::view-transition-new(snaptic-navbar) {
+            animation: none;
+        }
+        ::view-transition-old(snaptic-main-stage) {
+            animation: 180ms cubic-bezier(0.4, 0, 1, 1) both snapticStageOut;
+        }
+        ::view-transition-new(snaptic-main-stage) {
+            animation: 240ms cubic-bezier(0.22, 1, 0.36, 1) both snapticStageIn;
+        }
+        @keyframes snapticStageOut {
+            from { opacity: 1; transform: translate3d(0, 0, 0); }
+            to   { opacity: 0; transform: translate3d(0, -4px, 0); }
+        }
+        @keyframes snapticStageIn {
+            from { opacity: 0; transform: translate3d(0, 6px, 0); }
+            to   { opacity: 1; transform: translate3d(0, 0, 0); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            ::view-transition-group(*),
+            ::view-transition-old(*),
+            ::view-transition-new(*) {
+                animation: none !important;
+            }
+        }
+    </style>
 </head>
 <body class="snaptic-canvas min-h-screen flex flex-col antialiased selection:bg-[#4E131D] selection:text-[#F8F8F6] overflow-x-hidden">
 
@@ -246,194 +282,6 @@
         </div>
     </footer>
 
-    @stack('scripts')    <style id="snaptic-light-motion">
-        .snaptic-word-mask { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.08em; margin-bottom: -0.08em; }
-        .snaptic-word { display: inline-block; will-change: transform, opacity; }
-        .luxury-card, .frame-card {
-            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
-            will-change: transform;
-        }
-        .luxury-card:hover, .frame-card:hover {
-            transform: translate3d(0, -4px, 0);
-        }
-        main a:active, main button:active, main summary:active, .luxury-card:active, .frame-card:active {
-            transform: scale(0.975);
-            transition-duration: 0.12s;
-        }
-        .snaptic-glass-glide {
-            position: absolute;
-            top: 0;
-            left: 0;
-            border-radius: 1.5rem;
-            background: rgba(78, 19, 29, 0.045);
-            box-shadow: inset 0 0 0 1px rgba(78, 19, 29, 0.22), 0 12px 28px -10px rgba(78, 19, 29, 0.10);
-            pointer-events: none;
-            opacity: 0;
-            z-index: 0;
-            will-change: transform, width, height, opacity;
-            transition:
-                transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-                width 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-                height 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-                opacity 0.22s ease;
-        }
-        .snaptic-click-ripple {
-            position: fixed;
-            width: 26px;
-            height: 26px;
-            margin-left: -13px;
-            margin-top: -13px;
-            border-radius: 9999px;
-            border: 1.5px solid rgba(78, 19, 29, 0.55);
-            background: radial-gradient(circle, rgba(200, 164, 93, 0.28) 0%, transparent 70%);
-            pointer-events: none;
-            z-index: 9998;
-            will-change: transform, opacity;
-        }
-            .snaptic-logo-spin, header a.group svg, footer .group svg {
-            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-            transform-origin: center;
-        }
-        .group:hover .snaptic-logo-spin, header a.group:hover svg, footer .group:hover svg {
-            transform: rotate(180deg);
-        }
-        .group:active .snaptic-logo-spin, header a.group:active svg, footer .group:active svg {
-            transform: rotate(360deg) scale(0.92);
-            transition-duration: 0.25s;
-        }
-    </style>
-    <script>
-        window.addEventListener('DOMContentLoaded', function () {
-            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-            // 1. Judul h1 & h2 muncul per kata (super ringan, 0 KB library)
-            function splitHeadingWords(el) {
-                if (el.dataset.wordsSplit) return;
-                el.dataset.wordsSplit = '1';
-                const wrapTextNode = (node) => {
-                    const text = node.nodeValue;
-                    if (!text || !text.trim()) return;
-                    const frag = document.createDocumentFragment();
-                    text.split(/(\s+)/).forEach(part => {
-                        if (!part) return;
-                        if (/^\s+$/.test(part)) {
-                            frag.appendChild(document.createTextNode(part));
-                        } else {
-                            const mask = document.createElement('span');
-                            mask.className = 'snaptic-word-mask';
-                            const word = document.createElement('span');
-                            word.className = 'snaptic-word';
-                            word.style.opacity = '0';
-                            word.textContent = part;
-                            mask.appendChild(word);
-                            frag.appendChild(mask);
-                        }
-                    });
-                    node.parentNode.replaceChild(frag, node);
-                };
-                const walk = (node) => {
-                    if (node.nodeType === Node.TEXT_NODE) wrapTextNode(node);
-                    else if (node.nodeType === Node.ELEMENT_NODE && node.tagName !== 'BR') Array.from(node.childNodes).forEach(walk);
-                };
-                walk(el);
-            }
-
-            const io = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (!entry.isIntersecting) return;
-                    const target = entry.target;
-                    io.unobserve(target);
-
-                    if (target.matches('h1, h2')) {
-                        target.querySelectorAll('.snaptic-word').forEach((w, idx) => {
-                            w.animate([
-                                { transform: 'translate3d(0, 115%, 0)', opacity: 0 },
-                                { transform: 'translate3d(0, 0, 0)', opacity: 1 }
-                            ], {
-                                duration: 640,
-                                delay: idx * 48,
-                                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-                                fill: 'forwards'
-                            });
-                        });
-                    } else {
-                        const delay = Number(target.dataset.staggerDelay || 0);
-                        target.animate([
-                            { transform: 'translate3d(0, 20px, 0) scale(0.98)', opacity: 0 },
-                            { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1 }
-                        ], {
-                            duration: 520,
-                            delay: delay,
-                            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-                            fill: 'forwards'
-                        });
-                    }
-                });
-            }, { threshold: 0.12 });
-
-            document.querySelectorAll('main h1, main h2').forEach(h => {
-                splitHeadingWords(h);
-                io.observe(h);
-            });
-
-            // 2. Bayangan kaca meluncur HANYA di grid kartu (bukan Hero section)
-            document.querySelectorAll('#katalog .grid, #pengalaman .grid, main .grid').forEach(grid => {
-                // Lewati grid milik Hero section (yang punya h1) atau grid statistik kecil
-                if (grid.querySelector('h1') || grid.closest('.lg\\:col-span-7')) return;
-
-                const cells = Array.from(grid.children).filter(el =>
-                    !el.classList.contains('snaptic-glass-glide') &&
-                    (el.classList.contains('luxury-card') || el.classList.contains('frame-card') || el.querySelector('.luxury-card, .frame-card') || grid.closest('#katalog, #pengalaman'))
-                );
-                if (cells.length < 2) return;
-
-                if (getComputedStyle(grid).position === 'static') {
-                    grid.style.position = 'relative';
-                }
-
-                const glass = document.createElement('div');
-                glass.setAttribute('aria-hidden', 'true');
-                glass.className = 'snaptic-glass-glide';
-                grid.appendChild(glass);
-
-                const moveGlassTo = (cell) => {
-                    glass.style.width = `${cell.offsetWidth + 12}px`;
-                    glass.style.height = `${cell.offsetHeight + 12}px`;
-                    glass.style.transform = `translate3d(${cell.offsetLeft - 6}px, ${cell.offsetTop - 6}px, 0)`;
-                    glass.style.opacity = '1';
-                };
-
-                cells.forEach((cell, i) => {
-                    cell.style.position = 'relative';
-                    cell.style.zIndex = '1';
-                    cell.style.opacity = '0';
-                    cell.dataset.staggerDelay = String((i % 4) * 80);
-                    io.observe(cell);
-
-                    cell.addEventListener('pointerenter', () => moveGlassTo(cell), { passive: true });
-                    cell.addEventListener('pointerdown', () => moveGlassTo(cell), { passive: true });
-                });
-
-                grid.addEventListener('pointerleave', () => {
-                    glass.style.opacity = '0';
-                }, { passive: true });
-            });
-
-            // 3. Klik ripple ringan di area konten (bukan navbar atas)
-            document.addEventListener('pointerdown', function (e) {
-                if (e.target.closest('header')) return;
-                const ripple = document.createElement('span');
-                ripple.className = 'snaptic-click-ripple';
-                ripple.style.left = e.clientX + 'px';
-                ripple.style.top = e.clientY + 'px';
-                document.body.appendChild(ripple);
-                const anim = ripple.animate([
-                    { transform: 'scale(0.35)', opacity: 0.85 },
-                    { transform: 'scale(2.4)', opacity: 0 }
-                ], { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
-                anim.onfinish = () => ripple.remove();
-            }, { passive: true });
-        });
-    </script>
+    @stack('scripts')
 </body>
 </html>

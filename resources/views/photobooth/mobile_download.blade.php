@@ -30,8 +30,43 @@
             color: #36454F;
         }
     </style>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://unpkg.com" crossorigin><script defer src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script><script defer src="{{ asset('js/snaptic-motion.js') }}?v=2026"></script>
 <link rel="stylesheet" href="{{ asset('snaptic-layout-lock.css') }}?v=1">
+<style id="snaptic-page-transitions">
+        @view-transition {
+            navigation: auto;
+        }
+        header {
+            view-transition-name: snaptic-navbar;
+        }
+        main {
+            view-transition-name: snaptic-main-stage;
+        }
+        ::view-transition-old(snaptic-navbar),
+        ::view-transition-new(snaptic-navbar) {
+            animation: none;
+        }
+        ::view-transition-old(snaptic-main-stage) {
+            animation: 180ms cubic-bezier(0.4, 0, 1, 1) both snapticStageOut;
+        }
+        ::view-transition-new(snaptic-main-stage) {
+            animation: 240ms cubic-bezier(0.22, 1, 0.36, 1) both snapticStageIn;
+        }
+        @keyframes snapticStageOut {
+            from { opacity: 1; transform: translate3d(0, 0, 0); }
+            to   { opacity: 0; transform: translate3d(0, -4px, 0); }
+        }
+        @keyframes snapticStageIn {
+            from { opacity: 0; transform: translate3d(0, 6px, 0); }
+            to   { opacity: 1; transform: translate3d(0, 0, 0); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            ::view-transition-group(*),
+            ::view-transition-old(*),
+            ::view-transition-new(*) {
+                animation: none !important;
+            }
+        }
+    </style>
 </head>
 <body class="snaptic-canvas min-h-screen px-4 py-8 antialiased">
     <div class="max-w-md mx-auto space-y-6">
