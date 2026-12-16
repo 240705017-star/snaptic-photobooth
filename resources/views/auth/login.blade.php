@@ -72,21 +72,21 @@
         }
 
         ::view-transition-group(snaptic-active-pill) {
-            animation-duration: 360ms;
-            animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+            animation-duration: 380ms;
+            animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         ::view-transition-old(snaptic-main-stage) {
             animation: 220ms cubic-bezier(0.4, 0, 0.2, 1) both snapticSlideOutForward;
         }
         ::view-transition-new(snaptic-main-stage) {
-            animation: 340ms cubic-bezier(0.22, 1, 0.36, 1) both snapticSlideInForward;
+            animation: 360ms cubic-bezier(0.16, 1, 0.3, 1) both snapticSlideInForward;
         }
         html[data-nav-dir="back"]::view-transition-old(snaptic-main-stage) {
             animation: 220ms cubic-bezier(0.4, 0, 0.2, 1) both snapticSlideOutBack;
         }
         html[data-nav-dir="back"]::view-transition-new(snaptic-main-stage) {
-            animation: 340ms cubic-bezier(0.22, 1, 0.36, 1) both snapticSlideInBack;
+            animation: 360ms cubic-bezier(0.16, 1, 0.3, 1) both snapticSlideInBack;
         }
 
         @keyframes snapticSlideOutForward {
@@ -106,84 +106,144 @@
             to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
         }
 
-        /* 1. Kartu muncul 1 per 1 dari kiri ke kanan (GPU transform + opacity) */
+        /* 1. Koreografi Masuk 1-per-1 dari Kiri ke Kanan */
         @keyframes snapticCardWaveIn {
-            from {
+            0% {
                 opacity: 0;
-                transform: translate3d(-12px, 10px, 0) scale(0.985);
+                transform: translate3d(-18px, 14px, 0) scale(0.975);
             }
-            to {
+            100% {
                 opacity: 1;
                 transform: translate3d(0, 0, 0) scale(1);
             }
         }
         main .snaptic-seq-card {
-            animation: snapticCardWaveIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
-            animation-delay: calc(var(--seq-idx, 0) * 65ms);
+            position: relative;
+            overflow: hidden;
+            animation: snapticCardWaveIn 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
+            animation-delay: calc(var(--seq-idx, 0) * 80ms);
         }
 
-        /* 2. Batang grafik tumbuh naik dari bawah ke atas sesuai tinggi datanya */
+        /* 2. Kilau Kaca Editorial (Luxury Glass Sheen) & Garis Emas Atas saat Hover */
+        main .snaptic-seq-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 14%;
+            right: 14%;
+            height: 2px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, transparent, rgba(200, 164, 93, 0.75), rgba(78, 19, 29, 0.75), transparent);
+            opacity: 0;
+            transform: scaleX(0.4);
+            transition: opacity 0.32s ease, transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+            z-index: 2;
+        }
+        main .snaptic-seq-card:hover::before {
+            opacity: 1;
+            transform: scaleX(1);
+        }
+        main .snaptic-seq-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(115deg, transparent 30%, rgba(255, 248, 240, 0.55) 50%, transparent 70%);
+            transform: translateX(-120%);
+            transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+            z-index: 1;
+        }
+        main .snaptic-seq-card:hover::after {
+            transform: translateX(120%);
+        }
+
+        /* 3. Batang Grafik Velvet Burgundy Mewah + Tumbuh Naik Sesuai Data */
         @keyframes snapticBarRise {
-            from {
-                transform: scaleY(0.06);
-                opacity: 0.45;
+            0% {
+                transform: scaleY(0.04);
+                opacity: 0.25;
             }
-            to {
+            100% {
                 transform: scaleY(1);
                 opacity: 1;
             }
         }
         main .snaptic-chart-bar {
             transform-origin: bottom center;
-            animation: snapticBarRise 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
-            animation-delay: calc(180ms + (var(--bar-idx, 0) * 65ms));
+            animation: snapticBarRise 780ms cubic-bezier(0.16, 1, 0.3, 1) both;
+            animation-delay: calc(280ms + (var(--bar-idx, 0) * 75ms));
+            transition: filter 0.25s ease, box-shadow 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        main .snaptic-chart-bar-active {
+            background: linear-gradient(180deg, #6E1C2B 0%, #4E131D 58%, #340A12 100%) !important;
+            box-shadow: inset 0 1px 0 rgba(255, 248, 240, 0.32), 0 10px 22px -6px rgba(78, 19, 29, 0.38);
+        }
+        main .snaptic-chart-bar-active:hover {
+            filter: brightness(1.08);
+            box-shadow: inset 0 1px 0 rgba(255, 248, 240, 0.45), 0 14px 28px -4px rgba(78, 19, 29, 0.48);
         }
 
-        /* 3. Bar progres horizontal terisi halus dari kiri ke kanan sesuai datanya */
+        /* 4. Garis Grid Latar Grafik Mingguan yang Halus */
+        .snaptic-chart-stage {
+            background-image: repeating-linear-gradient(
+                to bottom,
+                transparent 0px,
+                transparent 35px,
+                rgba(200, 164, 93, 0.14) 35px,
+                rgba(200, 164, 93, 0.14) 36px
+            );
+            border-radius: 1rem;
+        }
+
+        /* 5. Progress Bar Bingkai Terpopuler Velvet-Gold */
         @keyframes snapticProgressFill {
-            from {
-                transform: scaleX(0);
-            }
-            to {
-                transform: scaleX(1);
-            }
+            from { transform: scaleX(0); }
+            to   { transform: scaleX(1); }
         }
         main .snaptic-progress-bar {
             transform-origin: left center;
-            animation: snapticProgressFill 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
-            animation-delay: calc(220ms + (var(--prog-idx, 0) * 85ms));
+            background: linear-gradient(90deg, #4E131D 0%, #7A2030 78%, #B88E46 100%) !important;
+            box-shadow: 0 2px 8px rgba(78, 19, 29, 0.24);
+            animation: snapticProgressFill 820ms cubic-bezier(0.16, 1, 0.3, 1) both;
+            animation-delay: calc(340ms + (var(--prog-idx, 0) * 95ms));
         }
 
-        /* 4. Baris tabel muncul berurutan halus */
+        /* 6. Baris Tabel Muncul Berurutan Halus */
         @keyframes snapticRowGlide {
-            from { opacity: 0; transform: translate3d(-8px, 0, 0); }
+            from { opacity: 0; transform: translate3d(-10px, 0, 0); }
             to   { opacity: 1; transform: translate3d(0, 0, 0); }
         }
         main tbody tr {
-            animation: snapticRowGlide 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
-            animation-delay: calc(80ms + (var(--row-idx, 0) * 35ms));
+            animation: snapticRowGlide 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+            animation-delay: calc(100ms + (var(--row-idx, 0) * 40ms));
         }
 
+        /* Kanvas Ivory & Pencahayaan Editorial Mewah */
         body.snaptic-canvas {
             background-color: #F7F3EC;
             background-image:
-                radial-gradient(circle at 14% 10%, rgba(255, 255, 255, 0.94) 0%, transparent 44%),
-                radial-gradient(circle at 86% 24%, rgba(200, 164, 93, 0.09) 0%, transparent 46%),
-                radial-gradient(circle at 50% 90%, rgba(235, 227, 215, 0.55) 0%, transparent 55%);
+                radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.96) 0%, transparent 42%),
+                radial-gradient(circle at 88% 18%, rgba(200, 164, 93, 0.12) 0%, transparent 46%),
+                radial-gradient(circle at 50% 92%, rgba(235, 227, 215, 0.6) 0%, transparent 56%);
         }
         .luxury-card,
         .frame-card,
         .admin-photo-card {
-            transition: border-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-                        box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+            background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF8 100%);
+            border: 1px solid #E6DFD5;
+            box-shadow: 0 12px 32px -16px rgba(20, 27, 52, 0.09), 0 2px 6px rgba(200, 164, 93, 0.05);
+            transition: border-color 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                        box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .luxury-card:hover,
         .frame-card:hover,
         .admin-photo-card:hover {
-            border-color: rgba(78, 19, 29, 0.34);
-            box-shadow: 0 20px 42px -16px rgba(78, 19, 29, 0.14),
-                        0 4px 14px -4px rgba(20, 27, 52, 0.06);
+            border-color: rgba(200, 164, 93, 0.55);
+            box-shadow: 0 22px 46px -16px rgba(78, 19, 29, 0.15),
+                        0 6px 18px -4px rgba(200, 164, 93, 0.12);
         }
+
         @media (prefers-reduced-motion: reduce) {
             ::view-transition-group(*),
             ::view-transition-old(*),
@@ -218,26 +278,25 @@
             });
 
             document.addEventListener('DOMContentLoaded', () => {
-                // Tandai pill navbar aktif
                 document.querySelectorAll('header nav a').forEach(link => {
                     if (link.className.includes('bg-[#F5EFEA]') && !link.className.includes('hover:bg-[#F5EFEA]')) {
                         link.setAttribute('data-active-nav', 'true');
                     }
                 });
 
-                // 1. Urutkan kartu 1 per 1 dari kiri ke kanan di semua halaman Admin & User
+                // 1. Kartu muncul berurutan 1 per 1 dari kiri ke kanan
                 const cards = Array.from(document.querySelectorAll('main .luxury-card, main .frame-card, main .admin-photo-card'));
                 cards.forEach((card, idx) => {
                     card.style.setProperty('--seq-idx', String(Math.min(idx, 12)));
                     card.classList.add('snaptic-seq-card');
                 });
 
-                // 2. Urutkan baris tabel jika ada
+                // 2. Baris tabel berurutan
                 document.querySelectorAll('main tbody tr').forEach((tr, idx) => {
                     tr.style.setProperty('--row-idx', String(Math.min(idx, 15)));
                 });
 
-                // 3. Animasi naik dari bawah untuk batang grafik harian/bulanan/tahunan (Sen-Min)
+                // 3. Batang grafik naik dari bawah + garis grid halus di wadah grafik
                 const chartBars = Array.from(document.querySelectorAll('main [style*="height:"]')).filter(el => {
                     const st = el.getAttribute('style') || '';
                     return /height:\s*[\d.]+(%|px)/i.test(st) && (el.className.includes('bg-[#4E131D]') || el.className.includes('bg-[#E7E2DA]') || el.className.includes('rounded-'));
@@ -245,9 +304,16 @@
                 chartBars.forEach((bar, idx) => {
                     bar.style.setProperty('--bar-idx', String(idx));
                     bar.classList.add('snaptic-chart-bar');
+                    if (bar.className.includes('bg-[#4E131D]')) {
+                        bar.classList.add('snaptic-chart-bar-active');
+                    }
+                    const stage = bar.closest('.grid');
+                    if (stage && !stage.classList.contains('snaptic-chart-stage')) {
+                        stage.classList.add('snaptic-chart-stage');
+                    }
                 });
 
-                // 4. Animasi bar progres horizontal (Bingkai Terpopuler)
+                // 4. Progress bar horizontal (Bingkai Terpopuler)
                 const progBars = Array.from(document.querySelectorAll('main [style*="width:"]')).filter(el => {
                     const st = el.getAttribute('style') || '';
                     return /width:\s*[\d.]+%/i.test(st) && el.className.includes('bg-[#4E131D]');
@@ -257,7 +323,7 @@
                     prog.classList.add('snaptic-progress-bar');
                 });
 
-                // 5. Smooth Count-Up untuk angka statistik utama (mis. 03, 07, 128)
+                // 5. Smooth Count-Up angka statistik utama
                 document.querySelectorAll('main .luxury-card p, main .luxury-card div, main .luxury-card span').forEach(el => {
                     if (el.children.length > 0) return;
                     const raw = el.textContent.trim();
@@ -265,7 +331,7 @@
                     const target = parseInt(raw, 10);
                     if (target <= 0) return;
                     const padLen = raw.length > 1 && raw.startsWith('0') ? raw.length : 0;
-                    const duration = 620;
+                    const duration = 820;
                     const start = performance.now();
                     const tick = (now) => {
                         const t = Math.min((now - start) / duration, 1);
