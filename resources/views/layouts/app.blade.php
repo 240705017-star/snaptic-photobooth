@@ -591,6 +591,83 @@
             });
         });
     </script>
+<style id="snaptic-glide-style">
+        .snaptic-glass-glide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-radius: 1.65rem;
+            background: rgba(78, 19, 29, 0.035);
+            box-shadow: inset 0 0 0 1.25px rgba(78, 19, 29, 0.28),
+                        0 14px 32px -12px rgba(78, 19, 29, 0.14);
+            pointer-events: none;
+            opacity: 0;
+            z-index: 0;
+            will-change: transform, width, height, opacity;
+            transition:
+                transform 340ms cubic-bezier(0.16, 1, 0.3, 1),
+                width 340ms cubic-bezier(0.16, 1, 0.3, 1),
+                height 340ms cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 220ms ease;
+        }
+        main .luxury-card:active,
+        main .frame-card:active,
+        main .admin-photo-card:active {
+            transform: scale(0.985) !important;
+            transition-duration: 130ms !important;
+        }
+    </style>
+    <script id="snaptic-glide-script">
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+            document.querySelectorAll('main .grid').forEach(grid => {
+                // Lewati grid di dalam Hero section atau grid di dalam kartu statistik kecil
+                if (grid.querySelector('h1') || grid.closest('.luxury-card')) return;
+
+                const cells = Array.from(grid.children).filter(el =>
+                    !el.classList.contains('snaptic-glass-glide') &&
+                    (el.classList.contains('luxury-card') ||
+                     el.classList.contains('frame-card') ||
+                     el.classList.contains('admin-photo-card') ||
+                     el.querySelector('.luxury-card, .frame-card, .admin-photo-card'))
+                );
+                if (cells.length < 2) return;
+
+                if (getComputedStyle(grid).position === 'static') {
+                    grid.style.position = 'relative';
+                }
+
+                const glass = document.createElement('div');
+                glass.setAttribute('aria-hidden', 'true');
+                glass.className = 'snaptic-glass-glide';
+                grid.appendChild(glass);
+
+                const moveGlassTo = (cell) => {
+                    const target = cell.matches('.luxury-card, .frame-card, .admin-photo-card')
+                        ? cell
+                        : (cell.querySelector('.luxury-card, .frame-card, .admin-photo-card') || cell);
+                    const gridRect = grid.getBoundingClientRect();
+                    const rect = target.getBoundingClientRect();
+                    glass.style.width = `${rect.width + 12}px`;
+                    glass.style.height = `${rect.height + 12}px`;
+                    glass.style.transform = `translate3d(${rect.left - gridRect.left - 6}px, ${rect.top - gridRect.top - 6}px, 0)`;
+                    glass.style.opacity = '1';
+                };
+
+                cells.forEach(cell => {
+                    cell.style.position = 'relative';
+                    cell.style.zIndex = '1';
+                    cell.addEventListener('pointerenter', () => moveGlassTo(cell), { passive: true });
+                    cell.addEventListener('pointerdown', () => moveGlassTo(cell), { passive: true });
+                });
+
+                grid.addEventListener('pointerleave', () => {
+                    glass.style.opacity = '0';
+                }, { passive: true });
+            });
+        });
+    </script>
 </head>
     <body class="font-sans antialiased">
         <div class="min-h-screen bg-gray-100">
