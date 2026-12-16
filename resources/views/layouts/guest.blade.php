@@ -43,55 +43,90 @@
             animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
         }
 
+        /* 1. Directional Screen Transition (v15 Depth & Slide) */
         ::view-transition-old(snaptic-main-stage) {
-            animation: 220ms cubic-bezier(0.4, 0, 0.2, 1) both snapticSlideOutForward;
+            animation: 240ms cubic-bezier(0.4, 0, 0.2, 1) both snapticSlideOutForward;
         }
         ::view-transition-new(snaptic-main-stage) {
-            animation: 360ms cubic-bezier(0.16, 1, 0.3, 1) both snapticSlideInForward;
+            animation: 380ms cubic-bezier(0.16, 1, 0.3, 1) both snapticSlideInForward;
         }
         html[data-nav-dir="back"]::view-transition-old(snaptic-main-stage) {
-            animation: 220ms cubic-bezier(0.4, 0, 0.2, 1) both snapticSlideOutBack;
+            animation: 240ms cubic-bezier(0.4, 0, 0.2, 1) both snapticSlideOutBack;
         }
         html[data-nav-dir="back"]::view-transition-new(snaptic-main-stage) {
-            animation: 360ms cubic-bezier(0.16, 1, 0.3, 1) both snapticSlideInBack;
+            animation: 380ms cubic-bezier(0.16, 1, 0.3, 1) both snapticSlideInBack;
         }
 
         @keyframes snapticSlideOutForward {
-            from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-            to   { opacity: 0; transform: translate3d(-14px, 0, 0) scale(0.99); }
+            from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0px); }
+            to   { opacity: 0; transform: translate3d(-16px, 0, 0) scale(0.986); filter: blur(1.5px); }
         }
         @keyframes snapticSlideInForward {
-            from { opacity: 0; transform: translate3d(18px, 0, 0) scale(0.992); }
-            to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+            from { opacity: 0; transform: translate3d(20px, 0, 0) scale(0.99); filter: blur(1.5px); }
+            to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0px); }
         }
         @keyframes snapticSlideOutBack {
-            from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-            to   { opacity: 0; transform: translate3d(14px, 0, 0) scale(0.99); }
+            from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0px); }
+            to   { opacity: 0; transform: translate3d(16px, 0, 0) scale(0.986); filter: blur(1.5px); }
         }
         @keyframes snapticSlideInBack {
-            from { opacity: 0; transform: translate3d(-18px, 0, 0) scale(0.992); }
-            to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+            from { opacity: 0; transform: translate3d(-20px, 0, 0) scale(0.99); filter: blur(1.5px); }
+            to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0px); }
         }
 
-        /* 1. Koreografi Masuk 1-per-1 dari Kiri ke Kanan */
-        @keyframes snapticCardWaveIn {
-            0% {
-                opacity: 0;
-                transform: translate3d(-18px, 14px, 0) scale(0.975);
-            }
-            100% {
-                opacity: 1;
-                transform: translate3d(0, 0, 0) scale(1);
-            }
+        /* 2. Editorial Word-by-Word & Scroll Reveal (GPU-Accelerated) */
+        .snaptic-word-clip {
+            display: inline-block;
+            overflow: hidden;
+            vertical-align: bottom;
+            padding-bottom: 0.1em;
+            margin-bottom: -0.1em;
         }
-        main .snaptic-seq-card {
+        .snaptic-word-inner {
+            display: inline-block;
+            opacity: 0;
+            transform: translate3d(0, 105%, 0);
+            transition: transform 680ms cubic-bezier(0.16, 1, 0.3, 1),
+                        opacity 580ms cubic-bezier(0.16, 1, 0.3, 1);
+            transition-delay: calc(var(--w-idx, 0) * 42ms);
+            will-change: transform, opacity;
+        }
+        .snaptic-revealed .snaptic-word-inner {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+
+        .snaptic-scroll-fade {
+            opacity: 0;
+            transform: translate3d(0, 14px, 0);
+            transition: transform 640ms cubic-bezier(0.16, 1, 0.3, 1),
+                        opacity 560ms cubic-bezier(0.16, 1, 0.3, 1);
+            transition-delay: var(--fade-delay, 60ms);
+            will-change: transform, opacity;
+        }
+        .snaptic-scroll-fade.snaptic-revealed {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+
+        /* 3. Kartu Muncul Berurutan dari Kiri ke Kanan Saat Masuk Viewport */
+        .snaptic-seq-card {
             position: relative;
             overflow: hidden;
-            animation: snapticCardWaveIn 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
-            animation-delay: calc(var(--seq-idx, 0) * 80ms);
+            opacity: 0;
+            transform: translate3d(-16px, 14px, 0) scale(0.982);
+            transition: transform 580ms cubic-bezier(0.16, 1, 0.3, 1),
+                        opacity 500ms cubic-bezier(0.16, 1, 0.3, 1),
+                        border-color 0.28s ease,
+                        box-shadow 0.28s ease;
+            transition-delay: calc(var(--seq-idx, 0) * 75ms);
+        }
+        .snaptic-seq-card.snaptic-revealed {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
         }
 
-        /* 2. Kilau Kaca Editorial (Luxury Glass Sheen) & Garis Emas Atas saat Hover */
+        /* 4. Kilau Kaca Editorial & Garis Emas Atas saat Hover */
         main .snaptic-seq-card::before {
             content: '';
             position: absolute;
@@ -100,7 +135,7 @@
             right: 14%;
             height: 2px;
             border-radius: 999px;
-            background: linear-gradient(90deg, transparent, rgba(200, 164, 93, 0.75), rgba(78, 19, 29, 0.75), transparent);
+            background: linear-gradient(90deg, transparent, rgba(200, 164, 93, 0.8), rgba(78, 19, 29, 0.8), transparent);
             opacity: 0;
             transform: scaleX(0.4);
             transition: opacity 0.32s ease, transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
@@ -125,22 +160,16 @@
             transform: translateX(120%);
         }
 
-        /* 3. Batang Grafik Velvet Burgundy Mewah + Tumbuh Naik Sesuai Data */
+        /* 5. Batang Grafik Velvet Burgundy Mewah + Tumbuh Naik Sesuai Data */
         @keyframes snapticBarRise {
-            0% {
-                transform: scaleY(0.04);
-                opacity: 0.25;
-            }
-            100% {
-                transform: scaleY(1);
-                opacity: 1;
-            }
+            0%   { transform: scaleY(0.04); opacity: 0.25; }
+            100% { transform: scaleY(1); opacity: 1; }
         }
         main .snaptic-chart-bar {
             transform-origin: bottom center;
             animation: snapticBarRise 780ms cubic-bezier(0.16, 1, 0.3, 1) both;
-            animation-delay: calc(280ms + (var(--bar-idx, 0) * 75ms));
-            transition: filter 0.25s ease, box-shadow 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            animation-delay: calc(240ms + (var(--bar-idx, 0) * 75ms));
+            transition: filter 0.25s ease, box-shadow 0.25s ease;
         }
         main .snaptic-chart-bar-active {
             background: linear-gradient(180deg, #6E1C2B 0%, #4E131D 58%, #340A12 100%) !important;
@@ -150,8 +179,6 @@
             filter: brightness(1.08);
             box-shadow: inset 0 1px 0 rgba(255, 248, 240, 0.45), 0 14px 28px -4px rgba(78, 19, 29, 0.48);
         }
-
-        /* 4. Garis Grid Latar Grafik Mingguan yang Halus */
         .snaptic-chart-stage {
             background-image: repeating-linear-gradient(
                 to bottom,
@@ -163,7 +190,7 @@
             border-radius: 1rem;
         }
 
-        /* 5. Progress Bar Bingkai Terpopuler Velvet-Gold */
+        /* 6. Progress Bar Velvet-Gold */
         @keyframes snapticProgressFill {
             from { transform: scaleX(0); }
             to   { transform: scaleX(1); }
@@ -173,17 +200,17 @@
             background: linear-gradient(90deg, #4E131D 0%, #7A2030 78%, #B88E46 100%) !important;
             box-shadow: 0 2px 8px rgba(78, 19, 29, 0.24);
             animation: snapticProgressFill 820ms cubic-bezier(0.16, 1, 0.3, 1) both;
-            animation-delay: calc(340ms + (var(--prog-idx, 0) * 95ms));
+            animation-delay: calc(300ms + (var(--prog-idx, 0) * 90ms));
         }
 
-        /* 6. Baris Tabel Muncul Berurutan Halus */
+        /* 7. Baris Tabel Muncul Berurutan Halus */
         @keyframes snapticRowGlide {
             from { opacity: 0; transform: translate3d(-10px, 0, 0); }
             to   { opacity: 1; transform: translate3d(0, 0, 0); }
         }
         main tbody tr {
             animation: snapticRowGlide 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
-            animation-delay: calc(100ms + (var(--row-idx, 0) * 40ms));
+            animation-delay: calc(80ms + (var(--row-idx, 0) * 40ms));
         }
 
         /* Kanvas Ivory & Pencahayaan Editorial Mewah */
@@ -200,8 +227,6 @@
             background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF8 100%);
             border: 1px solid #E6DFD5;
             box-shadow: 0 12px 32px -16px rgba(20, 27, 52, 0.09), 0 2px 6px rgba(200, 164, 93, 0.05);
-            transition: border-color 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-                        box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .luxury-card:hover,
         .frame-card:hover,
@@ -215,11 +240,16 @@
             ::view-transition-group(*),
             ::view-transition-old(*),
             ::view-transition-new(*),
-            main .snaptic-seq-card,
+            .snaptic-word-inner,
+            .snaptic-scroll-fade,
+            .snaptic-seq-card,
             main .snaptic-chart-bar,
             main .snaptic-progress-bar,
             main tbody tr {
                 animation: none !important;
+                transition: none !important;
+                opacity: 1 !important;
+                transform: none !important;
             }
         }
     </style>
@@ -245,25 +275,85 @@
             });
 
             document.addEventListener('DOMContentLoaded', () => {
+                // Tandai pill navbar aktif
                 document.querySelectorAll('header nav a').forEach(link => {
                     if (link.className.includes('bg-[#F5EFEA]') && !link.className.includes('hover:bg-[#F5EFEA]')) {
                         link.setAttribute('data-active-nav', 'true');
                     }
                 });
 
-                // 1. Kartu muncul berurutan 1 per 1 dari kiri ke kanan
-                const cards = Array.from(document.querySelectorAll('main .luxury-card, main .frame-card, main .admin-photo-card'));
-                cards.forEach((card, idx) => {
-                    card.style.setProperty('--seq-idx', String(Math.min(idx, 12)));
-                    card.classList.add('snaptic-seq-card');
+                // 1. Pecah judul (h1, h2) menjadi kata per kata untuk efek muncul pelan saat di-scroll
+                function prepareWords(heading) {
+                    if (heading.dataset.wordsReady) return;
+                    heading.dataset.wordsReady = '1';
+                    let wordCounter = 0;
+
+                    const walk = (node) => {
+                        if (node.nodeType === Node.TEXT_NODE) {
+                            const text = node.nodeValue;
+                            if (!text || !text.trim()) return;
+                            const frag = document.createDocumentFragment();
+                            text.split(/(\s+)/).forEach(part => {
+                                if (!part) return;
+                                if (/^\s+$/.test(part)) {
+                                    frag.appendChild(document.createTextNode(part));
+                                } else {
+                                    const clip = document.createElement('span');
+                                    clip.className = 'snaptic-word-clip';
+                                    const inner = document.createElement('span');
+                                    inner.className = 'snaptic-word-inner';
+                                    inner.style.setProperty('--w-idx', String(Math.min(wordCounter++, 18)));
+                                    inner.textContent = part;
+                                    clip.appendChild(inner);
+                                    frag.appendChild(clip);
+                                }
+                            });
+                            node.parentNode.replaceChild(frag, node);
+                        } else if (node.nodeType === Node.ELEMENT_NODE && !['BR', 'SVG', 'PATH'].includes(node.tagName)) {
+                            Array.from(node.childNodes).forEach(walk);
+                        }
+                    };
+                    walk(heading);
+                }
+
+                // 2. Observer Scroll Reveal untuk Judul, Paragraf/Teks Editorial, dan Kartu
+                const revealObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (!entry.isIntersecting) return;
+                        entry.target.classList.add('snaptic-revealed');
+                        revealObserver.unobserve(entry.target);
+                    });
+                }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+
+                // Terapkan ke semua h1, h2 di dalam main & footer
+                document.querySelectorAll('main h1, main h2').forEach(h => {
+                    prepareWords(h);
+                    revealObserver.observe(h);
                 });
 
-                // 2. Baris tabel berurutan
+                // Terapkan ke paragraf deskripsi & subjudul di luar kartu kecil agar muncul pelan saat scroll
+                document.querySelectorAll('main p, main h3, section > div > span.font-mono').forEach((el, idx) => {
+                    if (el.closest('table') || el.closest('form') || el.closest('.snaptic-seq-card')) return;
+                    if (el.textContent.trim().length < 3) return;
+                    el.classList.add('snaptic-scroll-fade');
+                    el.style.setProperty('--fade-delay', `${Math.min((idx % 4) * 65, 220)}ms`);
+                    revealObserver.observe(el);
+                });
+
+                // 3. Kartu muncul berurutan 1 per 1 dari kiri ke kanan saat di-scroll
+                const cards = Array.from(document.querySelectorAll('main .luxury-card, main .frame-card, main .admin-photo-card'));
+                cards.forEach((card, idx) => {
+                    card.style.setProperty('--seq-idx', String(idx % 4));
+                    card.classList.add('snaptic-seq-card');
+                    revealObserver.observe(card);
+                });
+
+                // 4. Baris tabel berurutan
                 document.querySelectorAll('main tbody tr').forEach((tr, idx) => {
                     tr.style.setProperty('--row-idx', String(Math.min(idx, 15)));
                 });
 
-                // 3. Batang grafik naik dari bawah + garis grid halus di wadah grafik
+                // 5. Batang grafik naik dari bawah + garis grid halus
                 const chartBars = Array.from(document.querySelectorAll('main [style*="height:"]')).filter(el => {
                     const st = el.getAttribute('style') || '';
                     return /height:\s*[\d.]+(%|px)/i.test(st) && (el.className.includes('bg-[#4E131D]') || el.className.includes('bg-[#E7E2DA]') || el.className.includes('rounded-'));
@@ -280,7 +370,7 @@
                     }
                 });
 
-                // 4. Progress bar horizontal (Bingkai Terpopuler)
+                // 6. Progress bar horizontal (Bingkai Terpopuler)
                 const progBars = Array.from(document.querySelectorAll('main [style*="width:"]')).filter(el => {
                     const st = el.getAttribute('style') || '';
                     return /width:\s*[\d.]+%/i.test(st) && el.className.includes('bg-[#4E131D]');
@@ -290,7 +380,7 @@
                     prog.classList.add('snaptic-progress-bar');
                 });
 
-                // 5. Smooth Count-Up angka statistik utama
+                // 7. Smooth Count-Up angka statistik utama
                 document.querySelectorAll('main .luxury-card p, main .luxury-card div, main .luxury-card span').forEach(el => {
                     if (el.children.length > 0) return;
                     const raw = el.textContent.trim();
@@ -298,7 +388,7 @@
                     const target = parseInt(raw, 10);
                     if (target <= 0) return;
                     const padLen = raw.length > 1 && raw.startsWith('0') ? raw.length : 0;
-                    const duration = 820;
+                    const duration = 850;
                     const start = performance.now();
                     const tick = (now) => {
                         const t = Math.min((now - start) / duration, 1);
