@@ -43,68 +43,61 @@
         ::view-transition-old(snaptic-footer),
         ::view-transition-new(snaptic-footer) { animation: none; }
         ::view-transition-group(snaptic-active-pill) {
-            animation-duration: 360ms;
-            animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+            animation-duration: 340ms;
+            animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
         }
         ::view-transition-old(snaptic-main-stage) {
-            animation: 220ms cubic-bezier(0.4, 0, 0.2, 1) both snapticSlideOutForward;
+            animation: 200ms cubic-bezier(0.4, 0, 0.2, 1) both snapticSlideOutForward;
         }
         ::view-transition-new(snaptic-main-stage) {
-            animation: 360ms cubic-bezier(0.16, 1, 0.3, 1) both snapticSlideInForward;
+            animation: 340ms cubic-bezier(0.22, 1, 0.36, 1) both snapticSlideInForward;
         }
         html[data-nav-dir="back"]::view-transition-old(snaptic-main-stage) {
-            animation: 220ms cubic-bezier(0.4, 0, 0.2, 1) both snapticSlideOutBack;
+            animation: 200ms cubic-bezier(0.4, 0, 0.2, 1) both snapticSlideOutBack;
         }
         html[data-nav-dir="back"]::view-transition-new(snaptic-main-stage) {
-            animation: 360ms cubic-bezier(0.16, 1, 0.3, 1) both snapticSlideInBack;
+            animation: 340ms cubic-bezier(0.22, 1, 0.36, 1) both snapticSlideInBack;
         }
 
         @keyframes snapticSlideOutForward {
-            from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-            to   { opacity: 0; transform: translate3d(-14px, 0, 0) scale(0.99); }
+            from { opacity: 1; transform: translate3d(0, 0, 0); }
+            to   { opacity: 0; transform: translate3d(-12px, 0, 0); }
         }
         @keyframes snapticSlideInForward {
-            from { opacity: 0; transform: translate3d(18px, 0, 0) scale(0.992); }
-            to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+            from { opacity: 0; transform: translate3d(14px, 0, 0); }
+            to   { opacity: 1; transform: translate3d(0, 0, 0); }
         }
         @keyframes snapticSlideOutBack {
-            from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-            to   { opacity: 0; transform: translate3d(14px, 0, 0) scale(0.99); }
+            from { opacity: 1; transform: translate3d(0, 0, 0); }
+            to   { opacity: 0; transform: translate3d(12px, 0, 0); }
         }
         @keyframes snapticSlideInBack {
-            from { opacity: 0; transform: translate3d(-18px, 0, 0) scale(0.992); }
-            to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+            from { opacity: 0; transform: translate3d(-14px, 0, 0); }
+            to   { opacity: 1; transform: translate3d(0, 0, 0); }
         }
 
-        /* Screen Entrance & Exit di HP / iPad */
+        /* Silky Screen Entrance & Exit di Android / iOS / iPad */
         main.snaptic-stage-enter {
-            animation: snapticMobileStageIn 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+            animation: snapticMobileStageIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
         }
         main.snaptic-stage-leave {
             opacity: 0;
-            transform: translate3d(-12px, 0, 0) scale(0.99);
-            transition: opacity 200ms ease, transform 200ms cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translate3d(-10px, 0, 0);
+            transition: opacity 180ms ease-out, transform 180ms cubic-bezier(0.4, 0, 0.2, 1);
         }
         @keyframes snapticMobileStageIn {
-            from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.992); }
-            to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+            from { opacity: 0; transform: translate3d(0, 12px, 0); }
+            to   { opacity: 1; transform: translate3d(0, 0, 0); }
         }
 
-        /* Word-by-Word & Scroll Reveal */
-        .snaptic-word-clip {
-            display: inline-block;
-            overflow: hidden;
-            vertical-align: bottom;
-            padding-bottom: 0.12em;
-            margin-bottom: -0.12em;
-        }
+        /* Lightweight Word-by-Word & Scroll Reveal (Zero Layer Bloat) */
         .snaptic-word-inner {
             display: inline-block;
             opacity: 0;
-            transform: translate3d(0, 105%, 0);
-            transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1),
-                        opacity 550ms cubic-bezier(0.16, 1, 0.3, 1);
-            transition-delay: calc(var(--w-idx, 0) * 45ms);
+            transform: translate3d(0, 14px, 0);
+            transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 480ms cubic-bezier(0.22, 1, 0.36, 1);
+            transition-delay: calc(var(--w-idx, 0) * 38ms);
         }
         .snaptic-revealed .snaptic-word-inner {
             opacity: 1;
@@ -112,45 +105,50 @@
         }
         .snaptic-scroll-fade {
             opacity: 0;
-            transform: translate3d(0, 16px, 0);
-            transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1),
-                        opacity 540ms cubic-bezier(0.16, 1, 0.3, 1);
-            transition-delay: var(--fade-delay, 50ms);
+            transform: translate3d(0, 14px, 0);
+            transition: transform 540ms cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 460ms cubic-bezier(0.22, 1, 0.36, 1);
+            transition-delay: var(--fade-delay, 40ms);
         }
         .snaptic-scroll-fade.snaptic-revealed {
             opacity: 1;
             transform: translate3d(0, 0, 0);
         }
 
-        /* Kartu Muncul Berurutan + Touch Gliding Glass */
+        /* Kartu Muncul Berurutan + Respons Sentuhan Instan (Zero 300ms Tap Delay) */
+        a, button, .luxury-card, .frame-card, .admin-photo-card {
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
         .snaptic-seq-card {
             position: relative;
             overflow: hidden;
             opacity: 0;
-            transform: translate3d(-12px, 16px, 0) scale(0.985);
-            transition: transform 560ms cubic-bezier(0.16, 1, 0.3, 1),
-                        opacity 480ms cubic-bezier(0.16, 1, 0.3, 1),
-                        border-color 0.28s ease,
-                        box-shadow 0.28s ease;
-            transition-delay: calc(var(--seq-idx, 0) * 75ms);
+            transform: translate3d(0, 16px, 0);
+            transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 440ms cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.24s ease;
+            transition-delay: calc(var(--seq-idx, 0) * 65ms);
         }
         .snaptic-seq-card.snaptic-revealed {
             opacity: 1;
-            transform: translate3d(0, 0, 0) scale(1);
+            transform: translate3d(0, 0, 0);
         }
         .snaptic-seq-card:active {
             transform: scale(0.985) !important;
-            transition-duration: 120ms !important;
+            transition-duration: 110ms !important;
         }
+
+        /* Garis Emas Atas & Gliding Glass Highlight */
         main .snaptic-seq-card::before {
             content: '';
             position: absolute;
             top: 0; left: 14%; right: 14%; height: 2px;
             border-radius: 999px;
-            background: linear-gradient(90deg, transparent, rgba(200, 164, 93, 0.8), rgba(78, 19, 29, 0.8), transparent);
+            background: linear-gradient(90deg, transparent, rgba(200, 164, 93, 0.85), rgba(78, 19, 29, 0.85), transparent);
             opacity: 0;
             transform: scaleX(0.4);
-            transition: opacity 0.32s ease, transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
             pointer-events: none;
             z-index: 2;
         }
@@ -162,32 +160,30 @@
         .snaptic-glass-glide {
             position: absolute;
             top: 0; left: 0;
-            border-radius: 1.65rem;
-            background: rgba(78, 19, 29, 0.035);
-            box-shadow: inset 0 0 0 1.25px rgba(78, 19, 29, 0.28),
-                        0 14px 32px -12px rgba(78, 19, 29, 0.14);
+            border-radius: 1.5rem;
+            background: rgba(78, 19, 29, 0.04);
+            box-shadow: inset 0 0 0 1.25px rgba(78, 19, 29, 0.3);
             pointer-events: none;
             opacity: 0;
             z-index: 0;
-            transition: transform 340ms cubic-bezier(0.16, 1, 0.3, 1),
-                        width 340ms cubic-bezier(0.16, 1, 0.3, 1),
-                        height 340ms cubic-bezier(0.16, 1, 0.3, 1),
-                        opacity 220ms ease;
+            transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+                        width 300ms cubic-bezier(0.22, 1, 0.36, 1),
+                        height 300ms cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 200ms ease;
         }
 
         /* Grafik & Progress Bar */
         @keyframes snapticBarRise {
-            0%   { transform: scaleY(0.04); opacity: 0.25; }
+            0%   { transform: scaleY(0.04); opacity: 0.3; }
             100% { transform: scaleY(1); opacity: 1; }
         }
         main .snaptic-chart-bar {
             transform-origin: bottom center;
-            animation: snapticBarRise 780ms cubic-bezier(0.16, 1, 0.3, 1) both;
-            animation-delay: calc(220ms + (var(--bar-idx, 0) * 70ms));
+            animation: snapticBarRise 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation-delay: calc(180ms + (var(--bar-idx, 0) * 65ms));
         }
         main .snaptic-chart-bar-active {
             background: linear-gradient(180deg, #6E1C2B 0%, #4E131D 58%, #340A12 100%) !important;
-            box-shadow: inset 0 1px 0 rgba(255, 248, 240, 0.32), 0 10px 22px -6px rgba(78, 19, 29, 0.38);
         }
         .snaptic-chart-stage {
             background-image: repeating-linear-gradient(
@@ -204,33 +200,38 @@
         main .snaptic-progress-bar {
             transform-origin: left center;
             background: linear-gradient(90deg, #4E131D 0%, #7A2030 78%, #B88E46 100%) !important;
-            animation: snapticProgressFill 820ms cubic-bezier(0.16, 1, 0.3, 1) both;
-            animation-delay: calc(280ms + (var(--prog-idx, 0) * 85ms));
+            animation: snapticProgressFill 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation-delay: calc(240ms + (var(--prog-idx, 0) * 80ms));
         }
 
-        /* Kanvas & Adaptive Viewport */
+        /* Kanvas & Adaptive Viewport (Optimasi GPU Mobile Tanpa Backdrop Blur Berat) */
         html {
             font-size: clamp(14.5px, 0.35vw + 13.5px, 16px);
             -webkit-text-size-adjust: 100%;
             overflow-x: hidden;
+            scroll-behavior: smooth;
         }
         body.snaptic-canvas {
             background-color: #F7F3EC;
-            background-image:
-                radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.96) 0%, transparent 42%),
-                radial-gradient(circle at 88% 18%, rgba(200, 164, 93, 0.12) 0%, transparent 46%),
-                radial-gradient(circle at 50% 92%, rgba(235, 227, 215, 0.6) 0%, transparent 56%);
             overflow-x: hidden;
             width: 100%;
             max-width: 100vw;
         }
+        @media (min-width: 1024px) {
+            body.snaptic-canvas {
+                background-image:
+                    radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.96) 0%, transparent 42%),
+                    radial-gradient(circle at 88% 18%, rgba(200, 164, 93, 0.12) 0%, transparent 46%),
+                    radial-gradient(circle at 50% 92%, rgba(235, 227, 215, 0.6) 0%, transparent 56%);
+            }
+        }
         .luxury-card, .frame-card, .admin-photo-card {
-            background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF8 100%);
+            background: #FFFFFF;
             border: 1px solid #E6DFD5;
-            box-shadow: 0 12px 32px -16px rgba(20, 27, 52, 0.09), 0 2px 6px rgba(200, 164, 93, 0.05);
+            box-shadow: 0 8px 24px -12px rgba(20, 27, 52, 0.08);
         }
 
-        /* Kunci Pill Bar HP (< 768px): Hanya Logo di Kiri & 1 Tombol Burger di Ujung Kanan */
+        /* Kunci Pill Bar HP (< 768px) */
         @media (max-width: 767px) {
             header, nav.sticky, body > nav {
                 padding-left: 0.75rem !important;
@@ -288,16 +289,14 @@
             }
         }
 
-        /* Editorial Burger Drawer (HP) */
+        /* Editorial Burger Drawer (GPU Compositor-Only tanpa Lag Blur di HP) */
         .snaptic-drawer-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(20, 27, 52, 0.36);
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
+            background: rgba(20, 27, 52, 0.44);
             opacity: 0;
             visibility: hidden;
-            transition: opacity 260ms cubic-bezier(0.16, 1, 0.3, 1), visibility 260ms ease;
+            transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), visibility 220ms ease;
             z-index: 90;
         }
         .snaptic-drawer-backdrop.is-open {
@@ -309,17 +308,17 @@
             top: 4.85rem;
             left: 0.75rem;
             right: 0.75rem;
-            background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF8 100%);
+            background: #FFFFFF;
             border: 1px solid #E6DFD5;
             border-radius: 1.65rem;
             padding: 1rem;
-            box-shadow: 0 24px 48px -12px rgba(20, 27, 52, 0.22), 0 8px 20px -6px rgba(78, 19, 29, 0.14);
+            box-shadow: 0 20px 40px -12px rgba(20, 27, 52, 0.22);
             opacity: 0;
             visibility: hidden;
-            transform: translate3d(0, -14px, 0) scale(0.97);
-            transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
-                        opacity 240ms cubic-bezier(0.16, 1, 0.3, 1),
-                        visibility 240ms ease;
+            transform: translate3d(0, -10px, 0) scale(0.98);
+            transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 200ms cubic-bezier(0.22, 1, 0.36, 1),
+                        visibility 200ms ease;
             z-index: 95;
         }
         .snaptic-mobile-drawer.is-open {
@@ -329,23 +328,23 @@
         }
         .snaptic-mobile-drawer > * {
             opacity: 0;
-            transform: translate3d(-10px, 0, 0);
-            transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), opacity 240ms ease;
+            transform: translate3d(-8px, 0, 0);
+            transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
         }
         .snaptic-mobile-drawer.is-open > * {
             opacity: 1;
             transform: translate3d(0, 0, 0);
         }
-        .snaptic-mobile-drawer.is-open > *:nth-child(1) { transition-delay: 30ms; }
-        .snaptic-mobile-drawer.is-open > *:nth-child(2) { transition-delay: 60ms; }
-        .snaptic-mobile-drawer.is-open > *:nth-child(3) { transition-delay: 90ms; }
-        .snaptic-mobile-drawer.is-open > *:nth-child(4) { transition-delay: 120ms; }
-        .snaptic-mobile-drawer.is-open > *:nth-child(5) { transition-delay: 150ms; }
-        .snaptic-mobile-drawer.is-open > *:nth-child(6) { transition-delay: 180ms; }
-        .snaptic-mobile-drawer.is-open > *:nth-child(7) { transition-delay: 210ms; }
+        .snaptic-mobile-drawer.is-open > *:nth-child(1) { transition-delay: 25ms; }
+        .snaptic-mobile-drawer.is-open > *:nth-child(2) { transition-delay: 50ms; }
+        .snaptic-mobile-drawer.is-open > *:nth-child(3) { transition-delay: 75ms; }
+        .snaptic-mobile-drawer.is-open > *:nth-child(4) { transition-delay: 100ms; }
+        .snaptic-mobile-drawer.is-open > *:nth-child(5) { transition-delay: 125ms; }
+        .snaptic-mobile-drawer.is-open > *:nth-child(6) { transition-delay: 150ms; }
+        .snaptic-mobile-drawer.is-open > *:nth-child(7) { transition-delay: 175ms; }
 
         .snaptic-burger-line {
-            transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease;
+            transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease;
             transform-origin: center;
         }
         .snaptic-burger-btn[aria-expanded="true"] .line-top { transform: translateY(5px) rotate(45deg); }
@@ -435,14 +434,13 @@
                         });
                     }
 
-                    // Tambahkan info akun, link Admin/Profil, dan tombol Keluar ke bagian bawah Burger Drawer
                     const logoutForm = pillBar.querySelector('form[action*="logout"]');
                     const profileLinks = Array.from(pillBar.querySelectorAll('a[href*="admin"], a[href*="profile"], a[href*="dashboard"]'))
                         .filter(a => !navLinks.includes(a) && !ctaLinks.includes(a) && a !== brandEl && (!brandEl || !brandEl.contains(a)));
 
                     if (logoutForm || profileLinks.length > 0) {
                         const accountDivider = document.createElement('div');
-                        accountDivider.className = 'h-px bg-[#E7E2DA] my-1.5';
+                        accountDivider.className = 'h-px bg-[#E7E2DA] my-1';
                         drawer.appendChild(accountDivider);
 
                         profileLinks.forEach(origProf => {
@@ -487,10 +485,10 @@
                     drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleDrawer(false)));
                     window.addEventListener('resize', () => {
                         if (window.innerWidth >= 768 && drawer.classList.contains('is-open')) toggleDrawer(false);
-                    });
+                    }, { passive: true });
                 }
 
-                // 2. Word-by-Word Reveal untuk Judul (h1, h2)
+                // 2. Word-by-Word Reveal Ringan (Zero Clip Bloat)
                 function prepareWords(heading) {
                     if (heading.dataset.wordsReady) return;
                     heading.dataset.wordsReady = '1';
@@ -505,14 +503,11 @@
                                 if (/^\s+$/.test(part)) {
                                     frag.appendChild(document.createTextNode(part));
                                 } else {
-                                    const clip = document.createElement('span');
-                                    clip.className = 'snaptic-word-clip';
                                     const inner = document.createElement('span');
                                     inner.className = 'snaptic-word-inner';
-                                    inner.style.setProperty('--w-idx', String(Math.min(wordCounter++, 18)));
+                                    inner.style.setProperty('--w-idx', String(Math.min(wordCounter++, 16)));
                                     inner.textContent = part;
-                                    clip.appendChild(inner);
-                                    frag.appendChild(clip);
+                                    frag.appendChild(inner);
                                 }
                             });
                             node.parentNode.replaceChild(frag, node);
@@ -523,13 +518,9 @@
                     walk(heading);
                 }
 
-                // 3. Scroll Reveal Observer + Instant Trigger
+                // 3. Single-Frame Scroll Reveal Observer
                 const triggerReveal = (el) => {
-                    requestAnimationFrame(() => {
-                        requestAnimationFrame(() => {
-                            el.classList.add('snaptic-revealed');
-                        });
-                    });
+                    requestAnimationFrame(() => el.classList.add('snaptic-revealed'));
                 };
 
                 const revealObserver = new IntersectionObserver((entries) => {
@@ -538,7 +529,7 @@
                         triggerReveal(entry.target);
                         revealObserver.unobserve(entry.target);
                     });
-                }, { threshold: 0.01, rootMargin: '0px 0px 40px 0px' });
+                }, { threshold: 0.02, rootMargin: '0px 0px 30px 0px' });
 
                 const registerReveal = (el) => {
                     const rect = el.getBoundingClientRect();
@@ -558,7 +549,7 @@
                     if (el.closest('table') || el.closest('form') || el.closest('.snaptic-seq-card')) return;
                     if (el.textContent.trim().length < 3) return;
                     el.classList.add('snaptic-scroll-fade');
-                    el.style.setProperty('--fade-delay', `${Math.min((idx % 4) * 65, 220)}ms`);
+                    el.style.setProperty('--fade-delay', `${Math.min((idx % 3) * 55, 165)}ms`);
                     registerReveal(el);
                 });
 
@@ -569,7 +560,7 @@
                     registerReveal(card);
                 });
 
-                // 4. Gliding Glass Highlight (Desktop + Touch)
+                // 4. Gliding Glass Highlight (Desktop + Touch dengan Offset Cache)
                 document.querySelectorAll('main .grid').forEach(grid => {
                     if (grid.querySelector('h1') || grid.closest('.luxury-card')) return;
                     const cells = Array.from(grid.children).filter(el =>
@@ -591,11 +582,9 @@
                         const target = cell.matches('.luxury-card, .frame-card, .admin-photo-card')
                             ? cell
                             : (cell.querySelector('.luxury-card, .frame-card, .admin-photo-card') || cell);
-                        const gridRect = grid.getBoundingClientRect();
-                        const rect = target.getBoundingClientRect();
-                        glass.style.width = `${rect.width + 12}px`;
-                        glass.style.height = `${rect.height + 12}px`;
-                        glass.style.transform = `translate3d(${rect.left - gridRect.left - 6}px, ${rect.top - gridRect.top - 6}px, 0)`;
+                        glass.style.width = `${target.offsetWidth + 10}px`;
+                        glass.style.height = `${target.offsetHeight + 10}px`;
+                        glass.style.transform = `translate3d(${target.offsetLeft - 5}px, ${target.offsetTop - 5}px, 0)`;
                         glass.style.opacity = '1';
                     };
 
@@ -639,11 +628,11 @@
                     const target = parseInt(raw, 10);
                     if (target <= 0) return;
                     const padLen = raw.length > 1 && raw.startsWith('0') ? raw.length : 0;
-                    const duration = 820;
+                    const duration = 760;
                     const start = performance.now();
                     const tick = (now) => {
                         const t = Math.min((now - start) / duration, 1);
-                        const eased = 1 - Math.pow(1 - t, 4);
+                        const eased = 1 - Math.pow(1 - t, 3);
                         const val = Math.round(eased * target);
                         el.textContent = padLen ? String(val).padStart(padLen, '0') : String(val);
                         if (t < 1) requestAnimationFrame(tick);
