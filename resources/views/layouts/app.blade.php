@@ -14,7 +14,7 @@
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="{{ asset('snaptic-layout-lock.css') }}?v=1">
-<style id="snaptic-page-transitions">
+<style id="snaptic-luxury-stage">
         @view-transition {
             navigation: auto;
         }
@@ -24,23 +24,61 @@
         main {
             view-transition-name: snaptic-main-stage;
         }
+        footer {
+            view-transition-name: snaptic-footer;
+        }
         ::view-transition-old(snaptic-navbar),
-        ::view-transition-new(snaptic-navbar) {
+        ::view-transition-new(snaptic-navbar),
+        ::view-transition-old(snaptic-footer),
+        ::view-transition-new(snaptic-footer) {
             animation: none;
         }
         ::view-transition-old(snaptic-main-stage) {
-            animation: 180ms cubic-bezier(0.4, 0, 1, 1) both snapticStageOut;
+            animation: 210ms cubic-bezier(0.4, 0, 0.2, 1) both snapticEditorialOut;
         }
         ::view-transition-new(snaptic-main-stage) {
-            animation: 240ms cubic-bezier(0.22, 1, 0.36, 1) both snapticStageIn;
+            animation: 300ms cubic-bezier(0.22, 1, 0.36, 1) both snapticEditorialIn;
         }
-        @keyframes snapticStageOut {
-            from { opacity: 1; transform: translate3d(0, 0, 0); }
-            to   { opacity: 0; transform: translate3d(0, -4px, 0); }
+        @keyframes snapticEditorialOut {
+            from {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+            to {
+                opacity: 0;
+                transform: translate3d(0, -6px, 0) scale(0.994);
+            }
         }
-        @keyframes snapticStageIn {
-            from { opacity: 0; transform: translate3d(0, 6px, 0); }
-            to   { opacity: 1; transform: translate3d(0, 0, 0); }
+        @keyframes snapticEditorialIn {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 8px, 0) scale(0.994);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+        }
+
+        /* Sentuhan kemewahan editorial seragam di User & Admin (0 KB JS) */
+        body.snaptic-canvas {
+            background-color: #F7F3EC;
+            background-image:
+                radial-gradient(circle at 14% 10%, rgba(255, 255, 255, 0.92) 0%, transparent 44%),
+                radial-gradient(circle at 86% 24%, rgba(200, 164, 93, 0.08) 0%, transparent 46%),
+                radial-gradient(circle at 50% 90%, rgba(235, 227, 215, 0.55) 0%, transparent 55%);
+        }
+        .luxury-card,
+        .frame-card {
+            transition: border-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 0.24s ease;
+        }
+        .luxury-card:hover,
+        .frame-card:hover {
+            border-color: rgba(78, 19, 29, 0.32);
+            box-shadow: 0 18px 40px -16px rgba(78, 19, 29, 0.14),
+                        0 4px 14px -4px rgba(20, 27, 52, 0.06);
         }
         @media (prefers-reduced-motion: reduce) {
             ::view-transition-group(*),
