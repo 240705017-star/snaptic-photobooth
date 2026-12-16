@@ -111,53 +111,93 @@
             animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        /* Default & Forward Transition */
         ::view-transition-old(snaptic-main-stage) {
-            animation: 260ms cubic-bezier(0.4, 0, 0.2, 1) both snapticSlideOutForward;
+            animation: 220ms cubic-bezier(0.4, 0, 0.2, 1) both snapticSlideOutForward;
         }
         ::view-transition-new(snaptic-main-stage) {
-            animation: 380ms cubic-bezier(0.22, 1, 0.36, 1) both snapticSlideInForward;
+            animation: 340ms cubic-bezier(0.22, 1, 0.36, 1) both snapticSlideInForward;
         }
-
-        /* Backward Transition */
         html[data-nav-dir="back"]::view-transition-old(snaptic-main-stage) {
-            animation: 260ms cubic-bezier(0.4, 0, 0.2, 1) both snapticSlideOutBack;
+            animation: 220ms cubic-bezier(0.4, 0, 0.2, 1) both snapticSlideOutBack;
         }
         html[data-nav-dir="back"]::view-transition-new(snaptic-main-stage) {
-            animation: 380ms cubic-bezier(0.22, 1, 0.36, 1) both snapticSlideInBack;
+            animation: 340ms cubic-bezier(0.22, 1, 0.36, 1) both snapticSlideInBack;
         }
 
         @keyframes snapticSlideOutForward {
-            from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0px); }
-            to   { opacity: 0; transform: translate3d(-18px, 0, 0) scale(0.985); filter: blur(2px); }
+            from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+            to   { opacity: 0; transform: translate3d(-14px, 0, 0) scale(0.99); }
         }
         @keyframes snapticSlideInForward {
-            from { opacity: 0; transform: translate3d(22px, 0, 0) scale(0.99); filter: blur(2px); }
-            to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0px); }
+            from { opacity: 0; transform: translate3d(18px, 0, 0) scale(0.992); }
+            to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
         }
         @keyframes snapticSlideOutBack {
-            from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0px); }
-            to   { opacity: 0; transform: translate3d(18px, 0, 0) scale(0.985); filter: blur(2px); }
+            from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+            to   { opacity: 0; transform: translate3d(14px, 0, 0) scale(0.99); }
         }
         @keyframes snapticSlideInBack {
-            from { opacity: 0; transform: translate3d(-22px, 0, 0) scale(0.99); filter: blur(2px); }
-            to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0px); }
+            from { opacity: 0; transform: translate3d(-18px, 0, 0) scale(0.992); }
+            to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
         }
 
-        /* Staggered Card Entrance */
-        @keyframes snapticCardGlide {
-            from { opacity: 0; transform: translate3d(0, 10px, 0); }
+        /* 1. Kartu muncul 1 per 1 dari kiri ke kanan (GPU transform + opacity) */
+        @keyframes snapticCardWaveIn {
+            from {
+                opacity: 0;
+                transform: translate3d(-12px, 10px, 0) scale(0.985);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+        }
+        main .snaptic-seq-card {
+            animation: snapticCardWaveIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation-delay: calc(var(--seq-idx, 0) * 65ms);
+        }
+
+        /* 2. Batang grafik tumbuh naik dari bawah ke atas sesuai tinggi datanya */
+        @keyframes snapticBarRise {
+            from {
+                transform: scaleY(0.06);
+                opacity: 0.45;
+            }
+            to {
+                transform: scaleY(1);
+                opacity: 1;
+            }
+        }
+        main .snaptic-chart-bar {
+            transform-origin: bottom center;
+            animation: snapticBarRise 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation-delay: calc(180ms + (var(--bar-idx, 0) * 65ms));
+        }
+
+        /* 3. Bar progres horizontal terisi halus dari kiri ke kanan sesuai datanya */
+        @keyframes snapticProgressFill {
+            from {
+                transform: scaleX(0);
+            }
+            to {
+                transform: scaleX(1);
+            }
+        }
+        main .snaptic-progress-bar {
+            transform-origin: left center;
+            animation: snapticProgressFill 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation-delay: calc(220ms + (var(--prog-idx, 0) * 85ms));
+        }
+
+        /* 4. Baris tabel muncul berurutan halus */
+        @keyframes snapticRowGlide {
+            from { opacity: 0; transform: translate3d(-8px, 0, 0); }
             to   { opacity: 1; transform: translate3d(0, 0, 0); }
         }
-        main .luxury-card,
-        main .frame-card,
-        main .admin-photo-card {
-            animation: snapticCardGlide 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        main tbody tr {
+            animation: snapticRowGlide 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation-delay: calc(80ms + (var(--row-idx, 0) * 35ms));
         }
-        main .luxury-card:nth-child(1), main .frame-card:nth-child(1), main .admin-photo-card:nth-child(1) { animation-delay: 20ms; }
-        main .luxury-card:nth-child(2), main .frame-card:nth-child(2), main .admin-photo-card:nth-child(2) { animation-delay: 55ms; }
-        main .luxury-card:nth-child(3), main .frame-card:nth-child(3), main .admin-photo-card:nth-child(3) { animation-delay: 90ms; }
-        main .luxury-card:nth-child(4), main .frame-card:nth-child(4), main .admin-photo-card:nth-child(4) { animation-delay: 125ms; }
 
         body.snaptic-canvas {
             background-color: #F7F3EC;
@@ -183,9 +223,10 @@
             ::view-transition-group(*),
             ::view-transition-old(*),
             ::view-transition-new(*),
-            main .luxury-card,
-            main .frame-card,
-            main .admin-photo-card {
+            main .snaptic-seq-card,
+            main .snaptic-chart-bar,
+            main .snaptic-progress-bar,
+            main tbody tr {
                 animation: none !important;
             }
         }
@@ -202,25 +243,73 @@
             };
             const prevRank = Number(sessionStorage.getItem('snaptic_prev_rank') ?? -1);
             const currRank = getRank(window.location.pathname);
-            if (prevRank !== -1 && currRank < prevRank) {
-                document.documentElement.setAttribute('data-nav-dir', 'back');
-            } else {
-                document.documentElement.setAttribute('data-nav-dir', 'forward');
-            }
+            document.documentElement.setAttribute('data-nav-dir', (prevRank !== -1 && currRank < prevRank) ? 'back' : 'forward');
             sessionStorage.setItem('snaptic_prev_rank', String(currRank));
 
             window.addEventListener('pageswap', (e) => {
                 if (!e.activation || !e.activation.entry) return;
                 const nextUrl = new URL(e.activation.entry.url);
-                const nextRank = getRank(nextUrl.pathname);
-                document.documentElement.setAttribute('data-nav-dir', nextRank < currRank ? 'back' : 'forward');
+                document.documentElement.setAttribute('data-nav-dir', getRank(nextUrl.pathname) < currRank ? 'back' : 'forward');
             });
 
             document.addEventListener('DOMContentLoaded', () => {
+                // Tandai pill navbar aktif
                 document.querySelectorAll('header nav a').forEach(link => {
                     if (link.className.includes('bg-[#F5EFEA]') && !link.className.includes('hover:bg-[#F5EFEA]')) {
                         link.setAttribute('data-active-nav', 'true');
                     }
+                });
+
+                // 1. Urutkan kartu 1 per 1 dari kiri ke kanan di semua halaman Admin & User
+                const cards = Array.from(document.querySelectorAll('main .luxury-card, main .frame-card, main .admin-photo-card'));
+                cards.forEach((card, idx) => {
+                    card.style.setProperty('--seq-idx', String(Math.min(idx, 12)));
+                    card.classList.add('snaptic-seq-card');
+                });
+
+                // 2. Urutkan baris tabel jika ada
+                document.querySelectorAll('main tbody tr').forEach((tr, idx) => {
+                    tr.style.setProperty('--row-idx', String(Math.min(idx, 15)));
+                });
+
+                // 3. Animasi naik dari bawah untuk batang grafik harian/bulanan/tahunan (Sen-Min)
+                const chartBars = Array.from(document.querySelectorAll('main [style*="height:"]')).filter(el => {
+                    const st = el.getAttribute('style') || '';
+                    return /height:\s*[\d.]+(%|px)/i.test(st) && (el.className.includes('bg-[#4E131D]') || el.className.includes('bg-[#E7E2DA]') || el.className.includes('rounded-'));
+                });
+                chartBars.forEach((bar, idx) => {
+                    bar.style.setProperty('--bar-idx', String(idx));
+                    bar.classList.add('snaptic-chart-bar');
+                });
+
+                // 4. Animasi bar progres horizontal (Bingkai Terpopuler)
+                const progBars = Array.from(document.querySelectorAll('main [style*="width:"]')).filter(el => {
+                    const st = el.getAttribute('style') || '';
+                    return /width:\s*[\d.]+%/i.test(st) && el.className.includes('bg-[#4E131D]');
+                });
+                progBars.forEach((prog, idx) => {
+                    prog.style.setProperty('--prog-idx', String(idx));
+                    prog.classList.add('snaptic-progress-bar');
+                });
+
+                // 5. Smooth Count-Up untuk angka statistik utama (mis. 03, 07, 128)
+                document.querySelectorAll('main .luxury-card p, main .luxury-card div, main .luxury-card span').forEach(el => {
+                    if (el.children.length > 0) return;
+                    const raw = el.textContent.trim();
+                    if (!/^\d{1,5}$/.test(raw)) return;
+                    const target = parseInt(raw, 10);
+                    if (target <= 0) return;
+                    const padLen = raw.length > 1 && raw.startsWith('0') ? raw.length : 0;
+                    const duration = 620;
+                    const start = performance.now();
+                    const tick = (now) => {
+                        const t = Math.min((now - start) / duration, 1);
+                        const eased = 1 - Math.pow(1 - t, 4);
+                        const val = Math.round(eased * target);
+                        el.textContent = padLen ? String(val).padStart(padLen, '0') : String(val);
+                        if (t < 1) requestAnimationFrame(tick);
+                    };
+                    requestAnimationFrame(tick);
                 });
             });
         })();
