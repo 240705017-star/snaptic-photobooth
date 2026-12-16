@@ -963,6 +963,9 @@
                         Daftar
                     </button>
                 </form>
+        <p class="mt-4 text-center text-[11px] leading-relaxed text-[#36454F]/80">
+            Dengan mendaftar, Anda menyetujui <a href="/security" class="text-[#4E131D] font-medium hover:underline">Ketentuan &amp; Keamanan</a> serta <a href="/privacy" class="text-[#4E131D] font-medium hover:underline">Kebijakan Privasi</a> Snaptic.
+        </p>
 
                 <p class="mt-5 text-center text-xs text-[#36454F]">
                     Sudah punya akun?

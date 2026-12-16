@@ -856,6 +856,11 @@
                 <span>&copy; {{ date('Y') }} Snaptic Studio</span>
             </div>
         </div>
+    <div class="mt-4 pt-4 border-t border-[#E6DFD5]/70 flex flex-wrap items-center justify-center gap-5 text-xs text-[#36454F]">
+            <a href="/privacy" class="hover:text-[#4E131D] transition-colors">Kebijakan Privasi</a>
+            <span class="text-[#E6DFD5]">&bull;</span>
+            <a href="/security" class="hover:text-[#4E131D] transition-colors">Keamanan &amp; Ketentuan</a>
+        </div>
     </footer>
 
     

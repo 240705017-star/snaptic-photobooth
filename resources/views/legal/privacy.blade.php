@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kebijakan Privasi — Snaptic Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #F7F3EC; color: #141B34; }
+        .font-editorial { font-family: 'Cormorant Garamond', Georgia, serif; }
+    </style>
+</head>
+<body class="snaptic-canvas min-h-screen flex flex-col justify-between antialiased">
+    <header class="sticky top-0 z-40 pt-4 px-4">
+        <nav class="max-w-5xl mx-auto bg-white/95 border border-[#E6DFD5] rounded-full px-5 py-2.5 flex items-center justify-between shadow-sm">
+            <a href="/" class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-full bg-[#4E131D] text-[#FFF8F0] flex items-center justify-center font-editorial italic font-bold text-base">S</span>
+                <span class="font-editorial italic font-bold text-xl tracking-tight text-[#141B34]">Snaptic</span>
+            </a>
+            <div class="flex items-center gap-2 text-sm">
+                <a href="/" class="px-3.5 py-1.5 rounded-full text-[#36454F] hover:bg-[#F5EFEA] transition-colors">Beranda</a>
+                <a href="/privacy" class="px-3.5 py-1.5 rounded-full bg-[#F5EFEA] text-[#4E131D] font-semibold">Privasi</a>
+                <a href="/security" class="px-3.5 py-1.5 rounded-full text-[#36454F] hover:bg-[#F5EFEA] transition-colors">Keamanan</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="max-w-3xl w-full mx-auto px-5 py-12 flex-1">
+        <div class="mb-8">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-[#F5EFEA] border border-[#E6DFD5] text-[11px] font-mono tracking-widest uppercase text-[#4E131D] mb-4">
+                Dokumen Legal • Pembaruan 2026
+            </span>
+            <h1 class="font-editorial text-4xl sm:text-5xl font-bold text-[#141B34] leading-tight">
+                Kebijakan <span class="italic text-[#4E131D]">Privasi.</span>
+            </h1>
+            <p class="mt-3 text-sm sm:text-base text-[#36454F] leading-relaxed">
+                Snaptic dirancang dengan prinsip privasi sejak awal. Halaman ini menjelaskan bagaimana kami mengelola akses kamera, penyimpanan hasil foto, dan data akun Anda.
+            </p>
+        </div>
+
+        <div class="space-y-5">
+            <section class="luxury-card rounded-3xl p-6 sm:p-7">
+                <h2 class="font-editorial text-2xl font-bold text-[#141B34] mb-2">1. Akses Kamera & Pemrosesan Lokal</h2>
+                <p class="text-sm text-[#36454F] leading-relaxed">
+                    Pratinjau kamera (<em>live viewfinder</em>) dan penerapan 8 filter sinematik diproses langsung di perangkat Anda melalui peramban. Snaptic tidak pernah merekam atau mengirim umpan kamera ke server sebelum Anda menekan tombol rana dan menyelesaikan sesi foto.
+                </p>
+            </section>
+
+            <section class="luxury-card rounded-3xl p-6 sm:p-7">
+                <h2 class="font-editorial text-2xl font-bold text-[#141B34] mb-2">2. Penyimpanan Foto & Live Motion Clip</h2>
+                <p class="text-sm text-[#36454F] leading-relaxed">
+                    Hasil cetakan Twin Strip HD dan klip gerak <em>Live Photo Motion</em> disimpan secara terisolasi pada akun Anda agar dapat diakses kembali melalui menu <strong>Galeri Saya</strong> maupun diunduh ke ponsel menggunakan tautan QR pribadi.
+                </p>
+            </section>
+
+            <section class="luxury-card rounded-3xl p-6 sm:p-7">
+                <h2 class="font-editorial text-2xl font-bold text-[#141B34] mb-2">3. Data Akun yang Dikumpulkan</h2>
+                <p class="text-sm text-[#36454F] leading-relaxed">
+                    Kami hanya menyimpan informasi minimum yang diperlukan untuk autentikasi dan pengelolaan galeri, yaitu nama tampilan, alamat email, serta kata sandi yang telah dienkripsi satu arah. Kami tidak menjual atau membagikan data pribadi Anda kepada pihak ketiga untuk kepentingan iklan.
+                </p>
+            </section>
+
+            <section class="luxury-card rounded-3xl p-6 sm:p-7">
+                <h2 class="font-editorial text-2xl font-bold text-[#141B34] mb-2">4. Kendali Penuh & Penghapusan Data</h2>
+                <p class="text-sm text-[#36454F] leading-relaxed">
+                    Anda memiliki kendali penuh atas setiap karya yang dibuat. Anda dapat mengunduh atau menghapus foto dari galeri kapan saja, dan file terkait akan dihapus secara permanen dari penyimpanan server kami.
+                </p>
+            </section>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#E6DFD5]">
+            <a href="/" class="text-sm font-medium text-[#36454F] hover:text-[#141B34]">&larr; Kembali ke Beranda</a>
+            <a href="/security" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#4E131D] text-[#FFF8F0] text-sm font-semibold hover:opacity-95 transition-opacity">
+                Lihat Standar Keamanan &rarr;
+            </a>
+        </div>
+    </main>
+
+    <footer class="border-t border-[#E6DFD5] py-6 px-5 text-center text-xs text-[#36454F]">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+            <span>&copy; {{ date('Y') }} Snaptic Studio. Seluruh hak cipta dilindungi.</span>
+            <div class="flex items-center gap-5">
+                <a href="/privacy" class="text-[#4E131D] font-semibold">Kebijakan Privasi</a>
+                <a href="/security" class="hover:text-[#4E131D] transition-colors">Keamanan & Ketentuan</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

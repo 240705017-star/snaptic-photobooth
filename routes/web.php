@@ -100,3 +100,6 @@ Route::get('/storage/{path}', function (string $path) {
 
     abort(404);
 })->where('path', '.*');
+
+Route::view('/privacy', 'legal.privacy')->name('privacy');
+Route::view('/security', 'legal.security')->name('security');
