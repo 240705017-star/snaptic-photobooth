@@ -994,31 +994,31 @@
             const confirmInput = document.querySelector('input[name="password_confirmation"]');
             if (!passInput) return;
 
-            // Buat indikator ketentuan kata sandi minimal 8 karakter tepat di bawah input password
+            // Tempelkan keterangan di luar wrapper ikon mata agar posisi tombol intip sandi tetap center
+            const inputGroup = passInput.parentElement && passInput.parentElement.classList.contains('relative')
+                ? passInput.parentElement
+                : passInput;
+
             const hintBox = document.createElement('div');
-            hintBox.className = 'mt-2 flex items-center justify-between text-xs transition-colors';
+            hintBox.className = 'mt-1.5 flex items-center justify-between text-[11px] text-[#36454F]/75 transition-colors';
             hintBox.innerHTML = `
-                <span id="snaptic-pw-rule" class="inline-flex items-center gap-1.5 text-[#36454F]">
-                    <span id="snaptic-pw-dot" class="inline-block w-2 h-2 rounded-full bg-[#C8A45D]"></span>
-                    <span>Ketentuan: Minimal 8 karakter</span>
-                </span>
-                <span id="snaptic-pw-count" class="font-mono text-[11px] text-[#36454F]/75">0 / 8</span>
+                <span id="snaptic-pw-rule">Minimal 8 karakter</span>
+                <span id="snaptic-pw-count" class="font-mono">0/8</span>
             `;
-            passInput.parentElement.appendChild(hintBox);
+            inputGroup.insertAdjacentElement('afterend', hintBox);
 
             const ruleText = document.getElementById('snaptic-pw-rule');
-            const ruleDot = document.getElementById('snaptic-pw-dot');
             const countText = document.getElementById('snaptic-pw-count');
 
             const updateRule = () => {
                 const len = passInput.value.length;
-                countText.textContent = `${len} / 8`;
+                countText.textContent = `${len}/8`;
                 if (len >= 8) {
-                    ruleText.className = 'inline-flex items-center gap-1.5 text-emerald-700 font-medium';
-                    ruleDot.className = 'inline-block w-2 h-2 rounded-full bg-emerald-600';
+                    hintBox.className = 'mt-1.5 flex items-center justify-between text-[11px] text-emerald-700 font-medium transition-colors';
+                    ruleText.textContent = 'Minimal 8 karakter terpenuhi';
                 } else {
-                    ruleText.className = 'inline-flex items-center gap-1.5 text-[#36454F]';
-                    ruleDot.className = 'inline-block w-2 h-2 rounded-full bg-[#C8A45D]';
+                    hintBox.className = 'mt-1.5 flex items-center justify-between text-[11px] text-[#36454F]/75 transition-colors';
+                    ruleText.textContent = 'Minimal 8 karakter';
                 }
             };
 
@@ -1026,9 +1026,13 @@
             updateRule();
 
             if (confirmInput) {
-                const matchHint = document.createElement('div');
-                matchHint.className = 'mt-1.5 text-xs hidden';
-                confirmInput.parentElement.appendChild(matchHint);
+                const confirmGroup = confirmInput.parentElement && confirmInput.parentElement.classList.contains('relative')
+                    ? confirmInput.parentElement
+                    : confirmInput;
+
+                const matchHint = document.createElement('p');
+                matchHint.className = 'mt-1.5 text-[11px] hidden';
+                confirmGroup.insertAdjacentElement('afterend', matchHint);
 
                 const checkMatch = () => {
                     if (!confirmInput.value) {
@@ -1037,11 +1041,11 @@
                     }
                     matchHint.classList.remove('hidden');
                     if (confirmInput.value === passInput.value) {
-                        matchHint.className = 'mt-1.5 text-xs text-emerald-700 font-medium';
-                        matchHint.textContent = '✓ Konfirmasi kata sandi cocok';
+                        matchHint.className = 'mt-1.5 text-[11px] text-emerald-700 font-medium';
+                        matchHint.textContent = 'Konfirmasi password cocok';
                     } else {
-                        matchHint.className = 'mt-1.5 text-xs text-[#4E131D] font-medium';
-                        matchHint.textContent = '✕ Konfirmasi kata sandi belum cocok';
+                        matchHint.className = 'mt-1.5 text-[11px] text-[#4E131D] font-medium';
+                        matchHint.textContent = 'Konfirmasi password belum cocok';
                     }
                 };
                 confirmInput.addEventListener('input', checkMatch, { passive: true });
