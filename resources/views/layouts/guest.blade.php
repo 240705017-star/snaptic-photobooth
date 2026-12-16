@@ -14,11 +14,13 @@
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="{{ asset('snaptic-layout-lock.css') }}?v=1">
+
+
 <style id="snaptic-luxury-stage">
         @view-transition {
             navigation: auto;
         }
-        header {
+        header, nav.sticky {
             view-transition-name: snaptic-navbar;
         }
         main {
@@ -37,44 +39,55 @@
         ::view-transition-new(snaptic-footer) {
             animation: none;
         }
-
         ::view-transition-group(snaptic-active-pill) {
-            animation-duration: 380ms;
+            animation-duration: 360ms;
             animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
         }
-
-        /* 1. Directional Screen Transition (v15 Depth & Slide) */
         ::view-transition-old(snaptic-main-stage) {
-            animation: 240ms cubic-bezier(0.4, 0, 0.2, 1) both snapticSlideOutForward;
+            animation: 220ms cubic-bezier(0.4, 0, 0.2, 1) both snapticSlideOutForward;
         }
         ::view-transition-new(snaptic-main-stage) {
-            animation: 380ms cubic-bezier(0.16, 1, 0.3, 1) both snapticSlideInForward;
+            animation: 360ms cubic-bezier(0.16, 1, 0.3, 1) both snapticSlideInForward;
         }
         html[data-nav-dir="back"]::view-transition-old(snaptic-main-stage) {
-            animation: 240ms cubic-bezier(0.4, 0, 0.2, 1) both snapticSlideOutBack;
+            animation: 220ms cubic-bezier(0.4, 0, 0.2, 1) both snapticSlideOutBack;
         }
         html[data-nav-dir="back"]::view-transition-new(snaptic-main-stage) {
-            animation: 380ms cubic-bezier(0.16, 1, 0.3, 1) both snapticSlideInBack;
+            animation: 360ms cubic-bezier(0.16, 1, 0.3, 1) both snapticSlideInBack;
         }
 
         @keyframes snapticSlideOutForward {
-            from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0px); }
-            to   { opacity: 0; transform: translate3d(-16px, 0, 0) scale(0.986); filter: blur(1.5px); }
+            from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+            to   { opacity: 0; transform: translate3d(-14px, 0, 0) scale(0.99); }
         }
         @keyframes snapticSlideInForward {
-            from { opacity: 0; transform: translate3d(20px, 0, 0) scale(0.99); filter: blur(1.5px); }
-            to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0px); }
+            from { opacity: 0; transform: translate3d(18px, 0, 0) scale(0.992); }
+            to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
         }
         @keyframes snapticSlideOutBack {
-            from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0px); }
-            to   { opacity: 0; transform: translate3d(16px, 0, 0) scale(0.986); filter: blur(1.5px); }
+            from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+            to   { opacity: 0; transform: translate3d(14px, 0, 0) scale(0.99); }
         }
         @keyframes snapticSlideInBack {
-            from { opacity: 0; transform: translate3d(-20px, 0, 0) scale(0.99); filter: blur(1.5px); }
-            to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0px); }
+            from { opacity: 0; transform: translate3d(-18px, 0, 0) scale(0.992); }
+            to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
         }
 
-        /* 2. Editorial Word-by-Word & Scroll Reveal (GPU-Accelerated) */
+        /* Fallback Page Stage Transition untuk Safari iOS / Mobile Browser */
+        main.snaptic-stage-enter {
+            animation: snapticMobileStageIn 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        main.snaptic-stage-leave {
+            opacity: 0;
+            transform: translate3d(-12px, 0, 0) scale(0.99);
+            transition: opacity 200ms ease, transform 200ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        @keyframes snapticMobileStageIn {
+            from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.992); }
+            to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+        }
+
+        /* Word-by-Word & Scroll Reveal (Jalan di HP, iPad, & Desktop) */
         .snaptic-word-clip {
             display: inline-block;
             overflow: hidden;
@@ -86,9 +99,9 @@
             display: inline-block;
             opacity: 0;
             transform: translate3d(0, 105%, 0);
-            transition: transform 680ms cubic-bezier(0.16, 1, 0.3, 1),
-                        opacity 580ms cubic-bezier(0.16, 1, 0.3, 1);
-            transition-delay: calc(var(--w-idx, 0) * 42ms);
+            transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1),
+                        opacity 550ms cubic-bezier(0.16, 1, 0.3, 1);
+            transition-delay: calc(var(--w-idx, 0) * 40ms);
             will-change: transform, opacity;
         }
         .snaptic-revealed .snaptic-word-inner {
@@ -99,9 +112,9 @@
         .snaptic-scroll-fade {
             opacity: 0;
             transform: translate3d(0, 14px, 0);
-            transition: transform 640ms cubic-bezier(0.16, 1, 0.3, 1),
-                        opacity 560ms cubic-bezier(0.16, 1, 0.3, 1);
-            transition-delay: var(--fade-delay, 60ms);
+            transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1),
+                        opacity 520ms cubic-bezier(0.16, 1, 0.3, 1);
+            transition-delay: var(--fade-delay, 50ms);
             will-change: transform, opacity;
         }
         .snaptic-scroll-fade.snaptic-revealed {
@@ -109,31 +122,32 @@
             transform: translate3d(0, 0, 0);
         }
 
-        /* 3. Kartu Muncul Berurutan dari Kiri ke Kanan Saat Masuk Viewport */
+        /* Kartu Muncul Berurutan dari Kiri ke Kanan */
         .snaptic-seq-card {
             position: relative;
             overflow: hidden;
             opacity: 0;
-            transform: translate3d(-16px, 14px, 0) scale(0.982);
-            transition: transform 580ms cubic-bezier(0.16, 1, 0.3, 1),
-                        opacity 500ms cubic-bezier(0.16, 1, 0.3, 1),
+            transform: translate3d(-14px, 14px, 0) scale(0.985);
+            transition: transform 560ms cubic-bezier(0.16, 1, 0.3, 1),
+                        opacity 480ms cubic-bezier(0.16, 1, 0.3, 1),
                         border-color 0.28s ease,
                         box-shadow 0.28s ease;
-            transition-delay: calc(var(--seq-idx, 0) * 75ms);
+            transition-delay: calc(var(--seq-idx, 0) * 70ms);
         }
         .snaptic-seq-card.snaptic-revealed {
             opacity: 1;
             transform: translate3d(0, 0, 0) scale(1);
         }
+        .snaptic-seq-card:active {
+            transform: scale(0.985) !important;
+            transition-duration: 120ms !important;
+        }
 
-        /* 4. Kilau Kaca Editorial & Garis Emas Atas saat Hover */
+        /* Kilau Kaca & Garis Emas Atas */
         main .snaptic-seq-card::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 14%;
-            right: 14%;
-            height: 2px;
+            top: 0; left: 14%; right: 14%; height: 2px;
             border-radius: 999px;
             background: linear-gradient(90deg, transparent, rgba(200, 164, 93, 0.8), rgba(78, 19, 29, 0.8), transparent);
             opacity: 0;
@@ -142,25 +156,31 @@
             pointer-events: none;
             z-index: 2;
         }
-        main .snaptic-seq-card:hover::before {
+        main .snaptic-seq-card:hover::before,
+        main .snaptic-seq-card.is-touched::before {
             opacity: 1;
             transform: scaleX(1);
         }
-        main .snaptic-seq-card::after {
-            content: '';
+
+        /* Gliding Glass Highlight (Desktop Hover + HP/iPad Touch) */
+        .snaptic-glass-glide {
             position: absolute;
-            inset: 0;
-            background: linear-gradient(115deg, transparent 30%, rgba(255, 248, 240, 0.55) 50%, transparent 70%);
-            transform: translateX(-120%);
-            transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+            top: 0; left: 0;
+            border-radius: 1.65rem;
+            background: rgba(78, 19, 29, 0.035);
+            box-shadow: inset 0 0 0 1.25px rgba(78, 19, 29, 0.28),
+                        0 14px 32px -12px rgba(78, 19, 29, 0.14);
             pointer-events: none;
-            z-index: 1;
-        }
-        main .snaptic-seq-card:hover::after {
-            transform: translateX(120%);
+            opacity: 0;
+            z-index: 0;
+            will-change: transform, width, height, opacity;
+            transition: transform 340ms cubic-bezier(0.16, 1, 0.3, 1),
+                        width 340ms cubic-bezier(0.16, 1, 0.3, 1),
+                        height 340ms cubic-bezier(0.16, 1, 0.3, 1),
+                        opacity 220ms ease;
         }
 
-        /* 5. Batang Grafik Velvet Burgundy Mewah + Tumbuh Naik Sesuai Data */
+        /* Batang Grafik & Progress Bar */
         @keyframes snapticBarRise {
             0%   { transform: scaleY(0.04); opacity: 0.25; }
             100% { transform: scaleY(1); opacity: 1; }
@@ -168,29 +188,20 @@
         main .snaptic-chart-bar {
             transform-origin: bottom center;
             animation: snapticBarRise 780ms cubic-bezier(0.16, 1, 0.3, 1) both;
-            animation-delay: calc(240ms + (var(--bar-idx, 0) * 75ms));
-            transition: filter 0.25s ease, box-shadow 0.25s ease;
+            animation-delay: calc(220ms + (var(--bar-idx, 0) * 70ms));
         }
         main .snaptic-chart-bar-active {
             background: linear-gradient(180deg, #6E1C2B 0%, #4E131D 58%, #340A12 100%) !important;
             box-shadow: inset 0 1px 0 rgba(255, 248, 240, 0.32), 0 10px 22px -6px rgba(78, 19, 29, 0.38);
         }
-        main .snaptic-chart-bar-active:hover {
-            filter: brightness(1.08);
-            box-shadow: inset 0 1px 0 rgba(255, 248, 240, 0.45), 0 14px 28px -4px rgba(78, 19, 29, 0.48);
-        }
         .snaptic-chart-stage {
             background-image: repeating-linear-gradient(
                 to bottom,
-                transparent 0px,
-                transparent 35px,
-                rgba(200, 164, 93, 0.14) 35px,
-                rgba(200, 164, 93, 0.14) 36px
+                transparent 0px, transparent 35px,
+                rgba(200, 164, 93, 0.14) 35px, rgba(200, 164, 93, 0.14) 36px
             );
             border-radius: 1rem;
         }
-
-        /* 6. Progress Bar Velvet-Gold */
         @keyframes snapticProgressFill {
             from { transform: scaleX(0); }
             to   { transform: scaleX(1); }
@@ -198,60 +209,130 @@
         main .snaptic-progress-bar {
             transform-origin: left center;
             background: linear-gradient(90deg, #4E131D 0%, #7A2030 78%, #B88E46 100%) !important;
-            box-shadow: 0 2px 8px rgba(78, 19, 29, 0.24);
             animation: snapticProgressFill 820ms cubic-bezier(0.16, 1, 0.3, 1) both;
-            animation-delay: calc(300ms + (var(--prog-idx, 0) * 90ms));
+            animation-delay: calc(280ms + (var(--prog-idx, 0) * 85ms));
         }
 
-        /* 7. Baris Tabel Muncul Berurutan Halus */
-        @keyframes snapticRowGlide {
-            from { opacity: 0; transform: translate3d(-10px, 0, 0); }
-            to   { opacity: 1; transform: translate3d(0, 0, 0); }
+        /* Responsive Engine: HP (< 768px), iPad (768px - 1024px), Desktop */
+        html {
+            font-size: clamp(14.5px, 0.35vw + 13.5px, 16px);
+            -webkit-text-size-adjust: 100%;
         }
-        main tbody tr {
-            animation: snapticRowGlide 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
-            animation-delay: calc(80ms + (var(--row-idx, 0) * 40ms));
-        }
-
-        /* Kanvas Ivory & Pencahayaan Editorial Mewah */
         body.snaptic-canvas {
             background-color: #F7F3EC;
             background-image:
                 radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.96) 0%, transparent 42%),
                 radial-gradient(circle at 88% 18%, rgba(200, 164, 93, 0.12) 0%, transparent 46%),
                 radial-gradient(circle at 50% 92%, rgba(235, 227, 215, 0.6) 0%, transparent 56%);
+            overflow-x: hidden;
+            width: 100%;
         }
-        .luxury-card,
-        .frame-card,
-        .admin-photo-card {
+        .luxury-card, .frame-card, .admin-photo-card {
             background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF8 100%);
             border: 1px solid #E6DFD5;
             box-shadow: 0 12px 32px -16px rgba(20, 27, 52, 0.09), 0 2px 6px rgba(200, 164, 93, 0.05);
         }
-        .luxury-card:hover,
-        .frame-card:hover,
-        .admin-photo-card:hover {
-            border-color: rgba(200, 164, 93, 0.55);
-            box-shadow: 0 22px 46px -16px rgba(78, 19, 29, 0.15),
-                        0 6px 18px -4px rgba(200, 164, 93, 0.12);
-        }
 
-        @media (prefers-reduced-motion: reduce) {
-            ::view-transition-group(*),
-            ::view-transition-old(*),
-            ::view-transition-new(*),
-            .snaptic-word-inner,
-            .snaptic-scroll-fade,
-            .snaptic-seq-card,
-            main .snaptic-chart-bar,
-            main .snaptic-progress-bar,
-            main tbody tr {
-                animation: none !important;
-                transition: none !important;
-                opacity: 1 !important;
-                transform: none !important;
+        @media (max-width: 1023px) {
+            main {
+                padding-left: clamp(1rem, 3.5vw, 1.75rem) !important;
+                padding-right: clamp(1rem, 3.5vw, 1.75rem) !important;
+            }
+            main table {
+                display: block;
+                width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
             }
         }
+        @media (max-width: 767px) {
+            /* Sembunyikan deretan link horizontal di HP agar diganti Burger Menu */
+            .snaptic-desktop-links {
+                display: none !important;
+            }
+            .snaptic-burger-btn {
+                display: inline-flex !important;
+            }
+            main h1 {
+                font-size: clamp(1.8rem, 7.2vw, 2.4rem) !important;
+                line-height: 1.15 !important;
+            }
+            main h2 {
+                font-size: clamp(1.35rem, 5.4vw, 1.8rem) !important;
+            }
+            .luxury-card, .frame-card, .admin-photo-card {
+                border-radius: 1.25rem !important;
+            }
+        }
+        @media (min-width: 768px) {
+            .snaptic-burger-btn {
+                display: none !important;
+            }
+        }
+
+        /* Editorial Burger Drawer (HP) */
+        .snaptic-drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 27, 52, 0.34);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 260ms cubic-bezier(0.16, 1, 0.3, 1), visibility 260ms ease;
+            z-index: 90;
+        }
+        .snaptic-drawer-backdrop.is-open {
+            opacity: 1;
+            visibility: visible;
+        }
+        .snaptic-mobile-drawer {
+            position: fixed;
+            top: 5.25rem;
+            left: 1rem;
+            right: 1rem;
+            max-width: 28rem;
+            margin: 0 auto;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF8 100%);
+            border: 1px solid #E6DFD5;
+            border-radius: 1.75rem;
+            padding: 1.15rem;
+            box-shadow: 0 24px 48px -12px rgba(20, 27, 52, 0.2), 0 8px 20px -6px rgba(78, 19, 29, 0.14);
+            opacity: 0;
+            visibility: hidden;
+            transform: translate3d(0, -14px, 0) scale(0.97);
+            transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+                        opacity 240ms cubic-bezier(0.16, 1, 0.3, 1),
+                        visibility 240ms ease;
+            z-index: 95;
+        }
+        .snaptic-mobile-drawer.is-open {
+            opacity: 1;
+            visibility: visible;
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+        .snaptic-mobile-drawer a {
+            opacity: 0;
+            transform: translate3d(-10px, 0, 0);
+            transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), opacity 240ms ease;
+        }
+        .snaptic-mobile-drawer.is-open a {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+        .snaptic-mobile-drawer.is-open a:nth-child(1) { transition-delay: 35ms; }
+        .snaptic-mobile-drawer.is-open a:nth-child(2) { transition-delay: 70ms; }
+        .snaptic-mobile-drawer.is-open a:nth-child(3) { transition-delay: 105ms; }
+        .snaptic-mobile-drawer.is-open a:nth-child(4) { transition-delay: 140ms; }
+        .snaptic-mobile-drawer.is-open a:nth-child(5) { transition-delay: 175ms; }
+
+        .snaptic-burger-line {
+            transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease;
+            transform-origin: center;
+        }
+        .snaptic-burger-btn[aria-expanded="true"] .line-top { transform: translateY(5px) rotate(45deg); }
+        .snaptic-burger-btn[aria-expanded="true"] .line-mid { opacity: 0; transform: scaleX(0); }
+        .snaptic-burger-btn[aria-expanded="true"] .line-bot { transform: translateY(-5px) rotate(-45deg); }
     </style>
     <script id="snaptic-nav-direction">
         (function () {
@@ -275,19 +356,93 @@
             });
 
             document.addEventListener('DOMContentLoaded', () => {
-                // Tandai pill navbar aktif
-                document.querySelectorAll('header nav a').forEach(link => {
-                    if (link.className.includes('bg-[#F5EFEA]') && !link.className.includes('hover:bg-[#F5EFEA]')) {
-                        link.setAttribute('data-active-nav', 'true');
-                    }
-                });
+                const mainEl = document.querySelector('main');
+                if (mainEl) {
+                    mainEl.classList.add('snaptic-stage-enter');
+                }
 
-                // 1. Pecah judul (h1, h2) menjadi kata per kata untuk efek muncul pelan saat di-scroll
+                // 1. Deteksi navbar utama secara universal (baik di User maupun Admin)
+                const topNavWrapper = document.querySelector('header, nav.sticky, body > nav');
+                if (topNavWrapper) {
+                    const pillBar = topNavWrapper.querySelector('div.rounded-full') || topNavWrapper.firstElementChild || topNavWrapper;
+                    // Cari kontainer menu link (yang memiliki >= 2 link menu)
+                    const navContainer = Array.from(pillBar.querySelectorAll('nav, div')).find(el => {
+                        const links = el.querySelectorAll(':scope > a');
+                        return links.length >= 2 && !el.querySelector('input');
+                    });
+
+                    if (navContainer && !document.getElementById('snaptic-burger-btn')) {
+                        navContainer.classList.add('snaptic-desktop-links');
+
+                        // Tandai active pill
+                        navContainer.querySelectorAll('a').forEach(link => {
+                            if (link.className.includes('bg-[#F5EFEA]') && !link.className.includes('hover:bg-[#F5EFEA]')) {
+                                link.setAttribute('data-active-nav', 'true');
+                            }
+                        });
+
+                        // Buat tombol Burger Menu di bar atas
+                        const burgerBtn = document.createElement('button');
+                        burgerBtn.id = 'snaptic-burger-btn';
+                        burgerBtn.type = 'button';
+                        burgerBtn.setAttribute('aria-label', 'Menu Navigasi');
+                        burgerBtn.setAttribute('aria-expanded', 'false');
+                        burgerBtn.className = 'snaptic-burger-btn items-center justify-center w-9 h-9 rounded-full bg-[#F5EFEA] border border-[#E7E2DA] text-[#141B34] hover:border-[#4E131D]/40 transition-colors cursor-pointer shrink-0';
+                        burgerBtn.innerHTML = `
+                            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                                <line class="snaptic-burger-line line-top" x1="3" y1="5" x2="17" y2="5" />
+                                <line class="snaptic-burger-line line-mid" x1="3" y1="10" x2="17" y2="10" />
+                                <line class="snaptic-burger-line line-bot" x1="3" y1="15" x2="17" y2="15" />
+                            </svg>
+                        `;
+
+                        const rightActionGroup = pillBar.lastElementChild;
+                        if (rightActionGroup && rightActionGroup !== navContainer && rightActionGroup !== pillBar) {
+                            rightActionGroup.appendChild(burgerBtn);
+                        } else {
+                            pillBar.appendChild(burgerBtn);
+                        }
+
+                        // Buat Floating Drawer untuk HP
+                        const backdrop = document.createElement('div');
+                        backdrop.className = 'snaptic-drawer-backdrop';
+                        const drawer = document.createElement('div');
+                        drawer.className = 'snaptic-mobile-drawer flex flex-col gap-1.5';
+
+                        Array.from(navContainer.querySelectorAll('a')).forEach(origLink => {
+                            const clone = origLink.cloneNode(true);
+                            const isActive = origLink.className.includes('bg-[#F5EFEA]') && !origLink.className.includes('hover:bg-[#F5EFEA]');
+                            clone.className = isActive
+                                ? 'flex items-center gap-3 px-4 py-3 rounded-2xl bg-[#F5EFEA] text-[#4E131D] text-sm font-semibold'
+                                : 'flex items-center gap-3 px-4 py-3 rounded-2xl text-[#36454F] hover:bg-[#F5EFEA]/75 hover:text-[#141B34] text-sm font-medium';
+                            drawer.appendChild(clone);
+                        });
+
+                        document.body.appendChild(backdrop);
+                        document.body.appendChild(drawer);
+
+                        const toggleDrawer = (forceState) => {
+                            const nextState = typeof forceState === 'boolean' ? forceState : !drawer.classList.contains('is-open');
+                            drawer.classList.toggle('is-open', nextState);
+                            backdrop.classList.toggle('is-open', nextState);
+                            burgerBtn.setAttribute('aria-expanded', String(nextState));
+                            document.body.style.overflow = nextState ? 'hidden' : '';
+                        };
+
+                        burgerBtn.addEventListener('click', () => toggleDrawer());
+                        backdrop.addEventListener('click', () => toggleDrawer(false));
+                        drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleDrawer(false)));
+                        window.addEventListener('resize', () => {
+                            if (window.innerWidth >= 768 && drawer.classList.contains('is-open')) toggleDrawer(false);
+                        });
+                    }
+                }
+
+                // 2. Word-by-Word Reveal untuk Judul (h1, h2)
                 function prepareWords(heading) {
                     if (heading.dataset.wordsReady) return;
                     heading.dataset.wordsReady = '1';
                     let wordCounter = 0;
-
                     const walk = (node) => {
                         if (node.nodeType === Node.TEXT_NODE) {
                             const text = node.nodeValue;
@@ -316,31 +471,28 @@
                     walk(heading);
                 }
 
-                // 2. Observer Scroll Reveal untuk Judul, Paragraf/Teks Editorial, dan Kartu
+                // 3. Scroll Reveal Observer (Threshold 0.01 agar 100% terpicu di HP & iPad)
                 const revealObserver = new IntersectionObserver((entries) => {
                     entries.forEach(entry => {
                         if (!entry.isIntersecting) return;
                         entry.target.classList.add('snaptic-revealed');
                         revealObserver.unobserve(entry.target);
                     });
-                }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+                }, { threshold: 0.01, rootMargin: '0px 0px 0px 0px' });
 
-                // Terapkan ke semua h1, h2 di dalam main & footer
                 document.querySelectorAll('main h1, main h2').forEach(h => {
                     prepareWords(h);
                     revealObserver.observe(h);
                 });
 
-                // Terapkan ke paragraf deskripsi & subjudul di luar kartu kecil agar muncul pelan saat scroll
                 document.querySelectorAll('main p, main h3, section > div > span.font-mono').forEach((el, idx) => {
                     if (el.closest('table') || el.closest('form') || el.closest('.snaptic-seq-card')) return;
                     if (el.textContent.trim().length < 3) return;
                     el.classList.add('snaptic-scroll-fade');
-                    el.style.setProperty('--fade-delay', `${Math.min((idx % 4) * 65, 220)}ms`);
+                    el.style.setProperty('--fade-delay', `${Math.min((idx % 4) * 60, 200)}ms`);
                     revealObserver.observe(el);
                 });
 
-                // 3. Kartu muncul berurutan 1 per 1 dari kiri ke kanan saat di-scroll
                 const cards = Array.from(document.querySelectorAll('main .luxury-card, main .frame-card, main .admin-photo-card'));
                 cards.forEach((card, idx) => {
                     card.style.setProperty('--seq-idx', String(idx % 4));
@@ -348,12 +500,47 @@
                     revealObserver.observe(card);
                 });
 
-                // 4. Baris tabel berurutan
-                document.querySelectorAll('main tbody tr').forEach((tr, idx) => {
-                    tr.style.setProperty('--row-idx', String(Math.min(idx, 15)));
+                // 4. Gliding Glass Highlight untuk Desktop (hover) & HP/iPad (touchstart)
+                document.querySelectorAll('main .grid').forEach(grid => {
+                    if (grid.querySelector('h1') || grid.closest('.luxury-card')) return;
+                    const cells = Array.from(grid.children).filter(el =>
+                        !el.classList.contains('snaptic-glass-glide') &&
+                        (el.classList.contains('luxury-card') ||
+                         el.classList.contains('frame-card') ||
+                         el.classList.contains('admin-photo-card') ||
+                         el.querySelector('.luxury-card, .frame-card, .admin-photo-card'))
+                    );
+                    if (cells.length < 2) return;
+                    if (getComputedStyle(grid).position === 'static') grid.style.position = 'relative';
+
+                    const glass = document.createElement('div');
+                    glass.setAttribute('aria-hidden', 'true');
+                    glass.className = 'snaptic-glass-glide';
+                    grid.appendChild(glass);
+
+                    const moveGlassTo = (cell) => {
+                        const target = cell.matches('.luxury-card, .frame-card, .admin-photo-card')
+                            ? cell
+                            : (cell.querySelector('.luxury-card, .frame-card, .admin-photo-card') || cell);
+                        const gridRect = grid.getBoundingClientRect();
+                        const rect = target.getBoundingClientRect();
+                        glass.style.width = `${rect.width + 12}px`;
+                        glass.style.height = `${rect.height + 12}px`;
+                        glass.style.transform = `translate3d(${rect.left - gridRect.left - 6}px, ${rect.top - gridRect.top - 6}px, 0)`;
+                        glass.style.opacity = '1';
+                    };
+
+                    cells.forEach(cell => {
+                        cell.style.position = 'relative';
+                        cell.style.zIndex = '1';
+                        cell.addEventListener('pointerenter', () => moveGlassTo(cell), { passive: true });
+                        cell.addEventListener('touchstart', () => moveGlassTo(cell), { passive: true });
+                    });
+
+                    grid.addEventListener('pointerleave', () => { glass.style.opacity = '0'; }, { passive: true });
                 });
 
-                // 5. Batang grafik naik dari bawah + garis grid halus
+                // 5. Batang Grafik & Progress Bar
                 const chartBars = Array.from(document.querySelectorAll('main [style*="height:"]')).filter(el => {
                     const st = el.getAttribute('style') || '';
                     return /height:\s*[\d.]+(%|px)/i.test(st) && (el.className.includes('bg-[#4E131D]') || el.className.includes('bg-[#E7E2DA]') || el.className.includes('rounded-'));
@@ -361,16 +548,11 @@
                 chartBars.forEach((bar, idx) => {
                     bar.style.setProperty('--bar-idx', String(idx));
                     bar.classList.add('snaptic-chart-bar');
-                    if (bar.className.includes('bg-[#4E131D]')) {
-                        bar.classList.add('snaptic-chart-bar-active');
-                    }
+                    if (bar.className.includes('bg-[#4E131D]')) bar.classList.add('snaptic-chart-bar-active');
                     const stage = bar.closest('.grid');
-                    if (stage && !stage.classList.contains('snaptic-chart-stage')) {
-                        stage.classList.add('snaptic-chart-stage');
-                    }
+                    if (stage && !stage.classList.contains('snaptic-chart-stage')) stage.classList.add('snaptic-chart-stage');
                 });
 
-                // 6. Progress bar horizontal (Bingkai Terpopuler)
                 const progBars = Array.from(document.querySelectorAll('main [style*="width:"]')).filter(el => {
                     const st = el.getAttribute('style') || '';
                     return /width:\s*[\d.]+%/i.test(st) && el.className.includes('bg-[#4E131D]');
@@ -380,7 +562,7 @@
                     prog.classList.add('snaptic-progress-bar');
                 });
 
-                // 7. Smooth Count-Up angka statistik utama
+                // 6. Smooth Count-Up angka statistik
                 document.querySelectorAll('main .luxury-card p, main .luxury-card div, main .luxury-card span').forEach(el => {
                     if (el.children.length > 0) return;
                     const raw = el.textContent.trim();
@@ -388,7 +570,7 @@
                     const target = parseInt(raw, 10);
                     if (target <= 0) return;
                     const padLen = raw.length > 1 && raw.startsWith('0') ? raw.length : 0;
-                    const duration = 850;
+                    const duration = 820;
                     const start = performance.now();
                     const tick = (now) => {
                         const t = Math.min((now - start) / duration, 1);
@@ -399,274 +581,21 @@
                     };
                     requestAnimationFrame(tick);
                 });
+
+                // 7. Smooth Exit Transition Fallback untuk Safari iOS / Mobile Browser
+                if (!('onpageswap' in window) && mainEl) {
+                    document.querySelectorAll('a[href]').forEach(link => {
+                        link.addEventListener('click', (e) => {
+                            const href = link.getAttribute('href');
+                            if (!href || href.startsWith('#') || link.target === '_blank' || e.metaKey || e.ctrlKey) return;
+                            if (link.origin === window.location.origin && link.pathname !== window.location.pathname) {
+                                mainEl.classList.add('snaptic-stage-leave');
+                            }
+                        });
+                    });
+                }
             });
         })();
-    </script>
-<style id="snaptic-responsive-engine">
-        /* Penyesuaian otomatis layar HP (<= 640px), iPad/Tablet (641px - 1024px), dan Desktop */
-        html {
-            font-size: clamp(14.5px, 0.35vw + 13.5px, 16px);
-            -webkit-text-size-adjust: 100%;
-        }
-        body.snaptic-canvas {
-            overflow-x: hidden;
-            width: 100%;
-        }
-        /* Pastikan semua tabel & grid lebar di HP/iPad otomatis responsif tanpa merusak layout desktop */
-        @media (max-width: 1023px) {
-            main {
-                padding-left: clamp(1rem, 3.5vw, 1.75rem) !important;
-                padding-right: clamp(1rem, 3.5vw, 1.75rem) !important;
-            }
-            main table {
-                display: block;
-                width: 100%;
-                overflow-x: auto;
-                -webkit-overflow-scrolling: touch;
-            }
-        }
-        @media (max-width: 639px) {
-            main h1 {
-                font-size: clamp(1.85rem, 7.5vw, 2.5rem) !important;
-                line-height: 1.15 !important;
-            }
-            main h2 {
-                font-size: clamp(1.4rem, 5.5vw, 1.85rem) !important;
-            }
-            .luxury-card,
-            .frame-card,
-            .admin-photo-card {
-                border-radius: 1.25rem !important;
-            }
-        }
-
-        /* Editorial Burger Drawer (Smooth GPU Transform + Backdrop Blur) */
-        .snaptic-burger-btn {
-            display: none;
-        }
-        @media (max-width: 767px) {
-            .snaptic-burger-btn {
-                display: inline-flex;
-            }
-        }
-        .snaptic-drawer-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(20, 27, 52, 0.32);
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 280ms cubic-bezier(0.16, 1, 0.3, 1), visibility 280ms ease;
-            z-index: 90;
-        }
-        .snaptic-drawer-backdrop.is-open {
-            opacity: 1;
-            visibility: visible;
-        }
-        .snaptic-mobile-drawer {
-            position: fixed;
-            top: 5.25rem;
-            left: 1rem;
-            right: 1rem;
-            max-width: 28rem;
-            margin: 0 auto;
-            background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF8 100%);
-            border: 1px solid #E6DFD5;
-            border-radius: 1.75rem;
-            padding: 1.25rem;
-            box-shadow: 0 24px 48px -12px rgba(20, 27, 52, 0.18), 0 8px 20px -6px rgba(78, 19, 29, 0.12);
-            opacity: 0;
-            visibility: hidden;
-            transform: translate3d(0, -14px, 0) scale(0.97);
-            transition: transform 340ms cubic-bezier(0.16, 1, 0.3, 1),
-                        opacity 260ms cubic-bezier(0.16, 1, 0.3, 1),
-                        visibility 260ms ease;
-            z-index: 95;
-        }
-        .snaptic-mobile-drawer.is-open {
-            opacity: 1;
-            visibility: visible;
-            transform: translate3d(0, 0, 0) scale(1);
-        }
-        .snaptic-mobile-drawer a,
-        .snaptic-mobile-drawer button {
-            opacity: 0;
-            transform: translate3d(-10px, 0, 0);
-            transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
-                        opacity 260ms ease,
-                        background-color 180ms ease,
-                        color 180ms ease;
-        }
-        .snaptic-mobile-drawer.is-open a,
-        .snaptic-mobile-drawer.is-open button {
-            opacity: 1;
-            transform: translate3d(0, 0, 0);
-        }
-        .snaptic-mobile-drawer.is-open > *:nth-child(1) { transition-delay: 40ms; }
-        .snaptic-mobile-drawer.is-open > *:nth-child(2) { transition-delay: 75ms; }
-        .snaptic-mobile-drawer.is-open > *:nth-child(3) { transition-delay: 110ms; }
-        .snaptic-mobile-drawer.is-open > *:nth-child(4) { transition-delay: 145ms; }
-        .snaptic-mobile-drawer.is-open > *:nth-child(5) { transition-delay: 180ms; }
-        .snaptic-mobile-drawer.is-open > *:nth-child(6) { transition-delay: 215ms; }
-
-        /* Animasi garis burger ke tanda silang (X) */
-        .snaptic-burger-line {
-            transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease;
-            transform-origin: center;
-        }
-        .snaptic-burger-btn[aria-expanded="true"] .line-top {
-            transform: translateY(5px) rotate(45deg);
-        }
-        .snaptic-burger-btn[aria-expanded="true"] .line-mid {
-            opacity: 0;
-            transform: scaleX(0);
-        }
-        .snaptic-burger-btn[aria-expanded="true"] .line-bot {
-            transform: translateY(-5px) rotate(-45deg);
-        }
-    </style>
-    <script id="snaptic-burger-script">
-        document.addEventListener('DOMContentLoaded', () => {
-            const headerBar = document.querySelector('header > div, nav > div');
-            const navLinksContainer = document.querySelector('header nav, nav .hidden.md\\:flex');
-            if (!headerBar || !navLinksContainer || document.getElementById('snaptic-burger-btn')) return;
-
-            // Buat tombol burger mewah di bar atas (muncul otomatis di layar HP < 768px)
-            const burgerBtn = document.createElement('button');
-            burgerBtn.id = 'snaptic-burger-btn';
-            burgerBtn.type = 'button';
-            burgerBtn.setAttribute('aria-label', 'Buka Menu Navigasi');
-            burgerBtn.setAttribute('aria-expanded', 'false');
-            burgerBtn.className = 'snaptic-burger-btn items-center justify-center w-10 h-10 rounded-full bg-[#F5EFEA] border border-[#E7E2DA] text-[#141B34] hover:border-[#4E131D]/40 transition-colors cursor-pointer shrink-0';
-            burgerBtn.innerHTML = `
-                <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                    <line class="snaptic-burger-line line-top" x1="3" y1="5" x2="17" y2="5" />
-                    <line class="snaptic-burger-line line-mid" x1="3" y1="10" x2="17" y2="10" />
-                    <line class="snaptic-burger-line line-bot" x1="3" y1="15" x2="17" y2="15" />
-                </svg>
-            `;
-
-            // Sisipkan tombol burger di sisi kanan navbar HP
-            const rightGroup = headerBar.lastElementChild;
-            if (rightGroup && rightGroup !== navLinksContainer) {
-                rightGroup.appendChild(burgerBtn);
-            } else {
-                headerBar.appendChild(burgerBtn);
-            }
-
-            // Buat Backdrop & Floating Editorial Drawer dari link yang ada di navbar
-            const backdrop = document.createElement('div');
-            backdrop.className = 'snaptic-drawer-backdrop';
-
-            const drawer = document.createElement('div');
-            drawer.className = 'snaptic-mobile-drawer flex flex-col gap-1.5';
-
-            const links = Array.from(navLinksContainer.querySelectorAll('a'));
-            links.forEach(origLink => {
-                const clone = origLink.cloneNode(true);
-                const isActive = origLink.className.includes('bg-[#F5EFEA]') && !origLink.className.includes('hover:bg-[#F5EFEA]');
-                clone.className = isActive
-                    ? 'flex items-center justify-between px-4 py-3 rounded-2xl bg-[#F5EFEA] text-[#4E131D] text-sm font-semibold'
-                    : 'flex items-center justify-between px-4 py-3 rounded-2xl text-[#36454F] hover:bg-[#F5EFEA]/75 hover:text-[#141B34] text-sm font-medium';
-                drawer.appendChild(clone);
-            });
-
-            document.body.appendChild(backdrop);
-            document.body.appendChild(drawer);
-
-            const toggleDrawer = (forceState) => {
-                const nextState = typeof forceState === 'boolean' ? forceState : !drawer.classList.contains('is-open');
-                drawer.classList.toggle('is-open', nextState);
-                backdrop.classList.toggle('is-open', nextState);
-                burgerBtn.setAttribute('aria-expanded', String(nextState));
-                document.body.style.overflow = nextState ? 'hidden' : '';
-            };
-
-            burgerBtn.addEventListener('click', () => toggleDrawer());
-            backdrop.addEventListener('click', () => toggleDrawer(false));
-            drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleDrawer(false)));
-            window.addEventListener('resize', () => {
-                if (window.innerWidth >= 768 && drawer.classList.contains('is-open')) toggleDrawer(false);
-            });
-        });
-    </script>
-<style id="snaptic-glide-style">
-        .snaptic-glass-glide {
-            position: absolute;
-            top: 0;
-            left: 0;
-            border-radius: 1.65rem;
-            background: rgba(78, 19, 29, 0.035);
-            box-shadow: inset 0 0 0 1.25px rgba(78, 19, 29, 0.28),
-                        0 14px 32px -12px rgba(78, 19, 29, 0.14);
-            pointer-events: none;
-            opacity: 0;
-            z-index: 0;
-            will-change: transform, width, height, opacity;
-            transition:
-                transform 340ms cubic-bezier(0.16, 1, 0.3, 1),
-                width 340ms cubic-bezier(0.16, 1, 0.3, 1),
-                height 340ms cubic-bezier(0.16, 1, 0.3, 1),
-                opacity 220ms ease;
-        }
-        main .luxury-card:active,
-        main .frame-card:active,
-        main .admin-photo-card:active {
-            transform: scale(0.985) !important;
-            transition-duration: 130ms !important;
-        }
-    </style>
-    <script id="snaptic-glide-script">
-        document.addEventListener('DOMContentLoaded', () => {
-            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-            document.querySelectorAll('main .grid').forEach(grid => {
-                // Lewati grid di dalam Hero section atau grid di dalam kartu statistik kecil
-                if (grid.querySelector('h1') || grid.closest('.luxury-card')) return;
-
-                const cells = Array.from(grid.children).filter(el =>
-                    !el.classList.contains('snaptic-glass-glide') &&
-                    (el.classList.contains('luxury-card') ||
-                     el.classList.contains('frame-card') ||
-                     el.classList.contains('admin-photo-card') ||
-                     el.querySelector('.luxury-card, .frame-card, .admin-photo-card'))
-                );
-                if (cells.length < 2) return;
-
-                if (getComputedStyle(grid).position === 'static') {
-                    grid.style.position = 'relative';
-                }
-
-                const glass = document.createElement('div');
-                glass.setAttribute('aria-hidden', 'true');
-                glass.className = 'snaptic-glass-glide';
-                grid.appendChild(glass);
-
-                const moveGlassTo = (cell) => {
-                    const target = cell.matches('.luxury-card, .frame-card, .admin-photo-card')
-                        ? cell
-                        : (cell.querySelector('.luxury-card, .frame-card, .admin-photo-card') || cell);
-                    const gridRect = grid.getBoundingClientRect();
-                    const rect = target.getBoundingClientRect();
-                    glass.style.width = `${rect.width + 12}px`;
-                    glass.style.height = `${rect.height + 12}px`;
-                    glass.style.transform = `translate3d(${rect.left - gridRect.left - 6}px, ${rect.top - gridRect.top - 6}px, 0)`;
-                    glass.style.opacity = '1';
-                };
-
-                cells.forEach(cell => {
-                    cell.style.position = 'relative';
-                    cell.style.zIndex = '1';
-                    cell.addEventListener('pointerenter', () => moveGlassTo(cell), { passive: true });
-                    cell.addEventListener('pointerdown', () => moveGlassTo(cell), { passive: true });
-                });
-
-                grid.addEventListener('pointerleave', () => {
-                    glass.style.opacity = '0';
-                }, { passive: true });
-            });
-        });
     </script>
 </head>
     <body class="font-sans text-gray-900 antialiased">
