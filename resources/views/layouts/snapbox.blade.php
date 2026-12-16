@@ -461,10 +461,20 @@
                     drawer.className = 'snaptic-mobile-drawer flex flex-col gap-1.5';
 
                     const allLinks = Array.from(pillBar.querySelectorAll('a')).filter(a => a !== brandEl && (!brandEl || !brandEl.contains(a)));
+                    const seenLabels = new Set();
+                    const uniqueLinks = allLinks.filter(a => {
+                        const key = a.textContent.replace(/\s+/g, ' ').trim().toLowerCase();
+                        if (!key || seenLabels.has(key)) return false;
+                        seenLabels.add(key);
+                        return true;
+                    });
+
                     const isAuthLink = (a) => /\/(login|register)/i.test(a.getAttribute('href') || '') || /^(masuk|daftar|login|register)$/i.test(a.textContent.trim());
-                    const navLinks = allLinks.filter(a => !a.className.includes('bg-[#4E131D]') && !isAuthLink(a));
-                    const ctaLinks = allLinks.filter(a => a.className.includes('bg-[#4E131D]') && !isAuthLink(a));
-                    const authLinks = allLinks.filter(a => isAuthLink(a));
+                    const isPrimaryCta = (a) => a.className.includes('bg-[#4E131D]') && !isAuthLink(a);
+
+                    const navLinks = uniqueLinks.filter(a => !isAuthLink(a) && !isPrimaryCta(a));
+                    const ctaLinks = uniqueLinks.filter(a => isPrimaryCta(a));
+                    const authLinks = uniqueLinks.filter(a => isAuthLink(a));
 
                     navLinks.forEach(origLink => {
                         const clone = origLink.cloneNode(true);
@@ -475,61 +485,55 @@
                         drawer.appendChild(clone);
                     });
 
-                    if (ctaLinks.length > 0 || authLinks.length > 0) {
+                    const logoutForm = pillBar.querySelector('form[action*="logout"]');
+                    const adminOrDashLinks = navLinks.filter(a => /\/admin/i.test(a.getAttribute('href') || ''));
+
+                    if (authLinks.length > 0 || ctaLinks.length > 0 || logoutForm) {
                         const divider = document.createElement('div');
                         divider.className = 'h-px bg-[#E7E2DA] my-2';
                         drawer.appendChild(divider);
-
-                        // Primary CTA paling menonjol (Velvet Burgundy Solid + Shadow)
-                        const primaryTarget = authLinks.find(a => /\/login/i.test(a.getAttribute('href') || '') || /^masuk$/i.test(a.textContent.trim())) || ctaLinks[0];
-                        if (primaryTarget) {
-                            const primaryBtn = primaryTarget.cloneNode(true);
-                            primaryBtn.className = 'flex items-center justify-center gap-2 min-h-[46px] px-5 py-3 rounded-full bg-[#4E131D] text-[#FFF8F0] text-sm font-semibold tracking-wide shadow-[0_10px_24px_-6px_rgba(78,19,29,0.45)] active:scale-[0.98] transition-all';
-                            drawer.appendChild(primaryBtn);
-                        }
-
-                        // Secondary CTA (misal: + Mulai Foto atau Daftar) dengan kontras terukur di bawah Primary CTA
-                        const secondaryTargets = [...ctaLinks, ...authLinks].filter(a => a !== primaryTarget);
-                        secondaryTargets.forEach(sec => {
-                            const secBtn = sec.cloneNode(true);
-                            secBtn.className = 'flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 mt-1 rounded-full bg-[#F5EFEA] border border-[#4E131D]/25 text-[#4E131D] text-sm font-semibold hover:bg-[#EFE6DD] active:scale-[0.98] transition-all';
-                            drawer.appendChild(secBtn);
-                        });
                     }
 
-                    const logoutForm = pillBar.querySelector('form[action*="logout"]');
-                    const profileLinks = Array.from(pillBar.querySelectorAll('a[href*="admin"], a[href*="profile"], a[href*="dashboard"]'))
-                        .filter(a => !navLinks.includes(a) && !ctaLinks.includes(a) && a !== brandEl && (!brandEl || !brandEl.contains(a)));
+                    if (authLinks.length > 0) {
+                        // Guest Mode: Primary CTA "Masuk" (Solid Burgundy) + Secondary CTA "Daftar" (Outline)
+                        const loginLink = authLinks.find(a => /\/login/i.test(a.getAttribute('href') || '') || /^masuk$/i.test(a.textContent.trim())) || authLinks[0];
+                        const loginBtn = loginLink.cloneNode(true);
+                        loginBtn.className = 'flex items-center justify-center gap-2 min-h-[46px] px-5 py-3 rounded-full bg-[#4E131D] text-[#FFF8F0] text-sm font-semibold tracking-wide shadow-[0_10px_24px_-6px_rgba(78,19,29,0.45)] active:scale-[0.98] transition-all';
+                        drawer.appendChild(loginBtn);
 
-                    if (logoutForm || profileLinks.length > 0) {
-                        const accountDivider = document.createElement('div');
-                        accountDivider.className = 'h-px bg-[#E7E2DA] my-1';
-                        drawer.appendChild(accountDivider);
-
-                        profileLinks.forEach(origProf => {
-                            const clone = origProf.cloneNode(true);
-                            clone.className = 'flex items-center justify-between px-4 py-2.5 rounded-2xl text-[#141B34] hover:bg-[#F5EFEA] text-sm font-medium';
-                            drawer.appendChild(clone);
-                        });
-
-                        if (logoutForm) {
-                            const logoutBtn = document.createElement('button');
-                            logoutBtn.type = 'button';
-                            logoutBtn.className = 'w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl border border-[#4E131D]/25 text-[#4E131D] hover:bg-[#4E131D]/5 text-sm font-semibold cursor-pointer transition-colors';
-                            logoutBtn.innerHTML = `
-                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-                                    <polyline points="16 17 21 12 16 7"/>
-                                    <line x1="21" y1="12" x2="9" y2="12"/>
-                                </svg>
-                                <span>Keluar Akun</span>
-                            `;
-                            logoutBtn.addEventListener('click', () => {
-                                toggleDrawer(false);
-                                logoutForm.submit();
-                            });
-                            drawer.appendChild(logoutBtn);
+                        const registerLink = authLinks.find(a => a !== loginLink);
+                        if (registerLink) {
+                            const regBtn = registerLink.cloneNode(true);
+                            regBtn.className = 'flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 mt-1.5 rounded-full bg-white border border-[#4E131D]/30 text-[#4E131D] text-sm font-semibold hover:bg-[#F5EFEA] active:scale-[0.98] transition-all';
+                            drawer.appendChild(regBtn);
                         }
+                    } else if (ctaLinks.length > 0) {
+                        // Logged-in Mode: 1 Primary CTA ("+ Mulai Foto" / "+ Tambah Frame")
+                        const mainCta = ctaLinks[0].cloneNode(true);
+                        mainCta.className = 'flex items-center justify-center gap-2 min-h-[46px] px-5 py-3 rounded-full bg-[#4E131D] text-[#FFF8F0] text-sm font-semibold tracking-wide shadow-[0_10px_24px_-6px_rgba(78,19,29,0.45)] active:scale-[0.98] transition-all';
+                        mainCta.querySelectorAll('span, svg').forEach(el => {
+                            el.style.color = '#FFF8F0';
+                        });
+                        drawer.appendChild(mainCta);
+                    }
+
+                    if (logoutForm) {
+                        const logoutBtn = document.createElement('button');
+                        logoutBtn.type = 'button';
+                        logoutBtn.className = 'w-full flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 mt-1.5 rounded-full bg-white border border-[#E7E2DA] text-[#4E131D] hover:bg-[#F5EFEA] text-sm font-semibold cursor-pointer active:scale-[0.98] transition-all';
+                        logoutBtn.innerHTML = `
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                                <polyline points="16 17 21 12 16 7"/>
+                                <line x1="21" y1="12" x2="9" y2="12"/>
+                            </svg>
+                            <span>Keluar Akun</span>
+                        `;
+                        logoutBtn.addEventListener('click', () => {
+                            toggleDrawer(false);
+                            logoutForm.submit();
+                        });
+                        drawer.appendChild(logoutBtn);
                     }
 
                     document.body.appendChild(backdrop);
