@@ -694,6 +694,108 @@
             });
         })();
     </script>
+<style id="snaptic-auth-loading">
+        #snaptic-top-loader {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #4E131D 0%, #8E2436 55%, #C8A45D 100%);
+            transform: scaleX(0);
+            transform-origin: left center;
+            opacity: 0;
+            z-index: 9999;
+            pointer-events: none;
+            transition: opacity 180ms ease;
+        }
+        #snaptic-top-loader.is-active {
+            opacity: 1;
+            animation: snapticTopProgress 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes snapticTopProgress {
+            0%   { transform: scaleX(0.06); }
+            35%  { transform: scaleX(0.58); }
+            75%  { transform: scaleX(0.84); }
+            100% { transform: scaleX(0.94); }
+        }
+        .snaptic-btn-spinner {
+            width: 1rem;
+            height: 1rem;
+            border: 2px solid rgba(255, 248, 240, 0.32);
+            border-top-color: #FFF8F0;
+            border-radius: 9999px;
+            animation: snapticSpin 650ms linear infinite;
+            flex-shrink: 0;
+        }
+        @keyframes snapticSpin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+    <script id="snaptic-auth-loading-script">
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!document.getElementById('snaptic-top-loader')) {
+                const loader = document.createElement('div');
+                loader.id = 'snaptic-top-loader';
+                loader.setAttribute('aria-hidden', 'true');
+                document.body.appendChild(loader);
+            }
+
+            const forms = document.querySelectorAll('form');
+            forms.forEach(form => {
+                const submitBtn = form.querySelector('button[type="submit"]');
+                if (!submitBtn) return;
+
+                if (!submitBtn.dataset.origHtml) {
+                    submitBtn.dataset.origHtml = submitBtn.innerHTML;
+                }
+
+                form.addEventListener('submit', (e) => {
+                    if (submitBtn.dataset.submitting === '1') {
+                        e.preventDefault();
+                        return;
+                    }
+                    if (typeof form.checkValidity === 'function' && !form.checkValidity()) {
+                        return;
+                    }
+
+                    submitBtn.dataset.submitting = '1';
+                    submitBtn.disabled = true;
+                    submitBtn.style.opacity = '0.92';
+                    submitBtn.style.cursor = 'wait';
+
+                    const isRegister = /register|daftar/i.test(form.getAttribute('action') || submitBtn.textContent);
+                    const loadingLabel = isRegister ? 'Mendaftarkan Akun...' : 'Memverifikasi...';
+
+                    submitBtn.innerHTML = `
+                        <span class="inline-flex items-center justify-center gap-2.5">
+                            <span class="snaptic-btn-spinner" aria-hidden="true"></span>
+                            <span>${loadingLabel}</span>
+                        </span>
+                    `;
+
+                    const topLoader = document.getElementById('snaptic-top-loader');
+                    if (topLoader) {
+                        topLoader.classList.remove('is-active');
+                        void topLoader.offsetWidth;
+                        topLoader.classList.add('is-active');
+                    }
+                });
+            });
+
+            window.addEventListener('pageshow', () => {
+                const topLoader = document.getElementById('snaptic-top-loader');
+                if (topLoader) topLoader.classList.remove('is-active');
+                document.querySelectorAll('form button[type="submit"]').forEach(btn => {
+                    if (btn.dataset.origHtml) {
+                        btn.innerHTML = btn.dataset.origHtml;
+                        btn.disabled = false;
+                        btn.dataset.submitting = '0';
+                        btn.style.opacity = '';
+                        btn.style.cursor = '';
+                    }
+                });
+            });
+        });
+    </script>
 </head>
 <body class="snaptic-canvas min-h-screen text-[#36454F] font-sans antialiased flex flex-col">
 
