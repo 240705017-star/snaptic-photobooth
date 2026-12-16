@@ -460,23 +460,26 @@
                     const drawer = document.createElement('div');
                     drawer.className = 'snaptic-mobile-drawer flex flex-col gap-1.5';
 
-                    const allLinks = Array.from(pillBar.querySelectorAll('a')).filter(a => a !== brandEl && (!brandEl || !brandEl.contains(a)));
-                    const seenLabels = new Set();
-                    const uniqueLinks = allLinks.filter(a => {
-                        const key = a.textContent.replace(/\s+/g, ' ').trim().toLowerCase();
-                        if (!key || seenLabels.has(key)) return false;
-                        seenLabels.add(key);
+                    const searchScope = topNavWrapper || document.body;
+                    const allLinks = Array.from(searchScope.querySelectorAll('a')).filter(a => a !== brandEl && (!brandEl || !brandEl.contains(a)));
+                    const isLoggedIn = Boolean(searchScope.querySelector('form[action*="logout"]'));
+
+                    // Ambil hanya menu navigasi inti (tanpa duplikat Bilik Foto / Mulai Foto / Auth)
+                    const navCandidates = allLinks.filter(a => {
+                        const href = a.getAttribute('href') || '';
+                        const label = a.textContent.replace(/\s+/g, ' ').trim().toLowerCase();
+                        if (!href || href.startsWith('#')) return false;
+                        if (/\/(login|register|logout|photobooth)/i.test(href)) return false;
+                        if (/^(masuk|daftar|login|register|bilik foto|\+?\s*mulai foto)$/i.test(label)) return false;
                         return true;
                     });
 
-                    const isAuthLink = (a) => /\/(login|register)/i.test(a.getAttribute('href') || '') || /^(masuk|daftar|login|register)$/i.test(a.textContent.trim());
-                    const isPrimaryCta = (a) => a.className.includes('bg-[#4E131D]') && !isAuthLink(a);
+                    const seenHref = new Set();
+                    navCandidates.forEach(origLink => {
+                        const href = origLink.getAttribute('href');
+                        if (seenHref.has(href)) return;
+                        seenHref.add(href);
 
-                    const navLinks = uniqueLinks.filter(a => !isAuthLink(a) && !isPrimaryCta(a));
-                    const ctaLinks = uniqueLinks.filter(a => isPrimaryCta(a));
-                    const authLinks = uniqueLinks.filter(a => isAuthLink(a));
-
-                    navLinks.forEach(origLink => {
                         const clone = origLink.cloneNode(true);
                         const isActive = origLink.className.includes('bg-[#F5EFEA]') && !origLink.className.includes('hover:bg-[#F5EFEA]');
                         clone.className = isActive
@@ -485,55 +488,59 @@
                         drawer.appendChild(clone);
                     });
 
-                    const logoutForm = pillBar.querySelector('form[action*="logout"]');
-                    const adminOrDashLinks = navLinks.filter(a => /\/admin/i.test(a.getAttribute('href') || ''));
+                    const divider = document.createElement('div');
+                    divider.className = 'h-px bg-[#E7E2DA] my-2';
+                    drawer.appendChild(divider);
 
-                    if (authLinks.length > 0 || ctaLinks.length > 0 || logoutForm) {
-                        const divider = document.createElement('div');
-                        divider.className = 'h-px bg-[#E7E2DA] my-2';
-                        drawer.appendChild(divider);
-                    }
-
-                    if (authLinks.length > 0) {
-                        // Guest Mode: Primary CTA "Masuk" (Solid Burgundy) + Secondary CTA "Daftar" (Outline)
-                        const loginLink = authLinks.find(a => /\/login/i.test(a.getAttribute('href') || '') || /^masuk$/i.test(a.textContent.trim())) || authLinks[0];
-                        const loginBtn = loginLink.cloneNode(true);
+                    if (!isLoggedIn) {
+                        // GUEST: Hanya "Masuk" (Primary) & "Daftar" (Secondary)
+                        const loginLink = allLinks.find(a => /\/login/i.test(a.getAttribute('href') || ''));
+                        const loginBtn = document.createElement('a');
+                        loginBtn.href = loginLink ? loginLink.getAttribute('href') : '/login';
                         loginBtn.className = 'flex items-center justify-center gap-2 min-h-[46px] px-5 py-3 rounded-full bg-[#4E131D] text-[#FFF8F0] text-sm font-semibold tracking-wide shadow-[0_10px_24px_-6px_rgba(78,19,29,0.45)] active:scale-[0.98] transition-all';
+                        loginBtn.textContent = 'Masuk';
                         drawer.appendChild(loginBtn);
 
-                        const registerLink = authLinks.find(a => a !== loginLink);
-                        if (registerLink) {
-                            const regBtn = registerLink.cloneNode(true);
-                            regBtn.className = 'flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 mt-1.5 rounded-full bg-white border border-[#4E131D]/30 text-[#4E131D] text-sm font-semibold hover:bg-[#F5EFEA] active:scale-[0.98] transition-all';
-                            drawer.appendChild(regBtn);
-                        }
-                    } else if (ctaLinks.length > 0) {
-                        // Logged-in Mode: 1 Primary CTA ("+ Mulai Foto" / "+ Tambah Frame")
-                        const mainCta = ctaLinks[0].cloneNode(true);
-                        mainCta.className = 'flex items-center justify-center gap-2 min-h-[46px] px-5 py-3 rounded-full bg-[#4E131D] text-[#FFF8F0] text-sm font-semibold tracking-wide shadow-[0_10px_24px_-6px_rgba(78,19,29,0.45)] active:scale-[0.98] transition-all';
-                        mainCta.querySelectorAll('span, svg').forEach(el => {
-                            el.style.color = '#FFF8F0';
-                        });
-                        drawer.appendChild(mainCta);
-                    }
-
-                    if (logoutForm) {
-                        const logoutBtn = document.createElement('button');
-                        logoutBtn.type = 'button';
-                        logoutBtn.className = 'w-full flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 mt-1.5 rounded-full bg-white border border-[#E7E2DA] text-[#4E131D] hover:bg-[#F5EFEA] text-sm font-semibold cursor-pointer active:scale-[0.98] transition-all';
-                        logoutBtn.innerHTML = `
+                        const regLink = allLinks.find(a => /\/register/i.test(a.getAttribute('href') || ''));
+                        const regBtn = document.createElement('a');
+                        regBtn.href = regLink ? regLink.getAttribute('href') : '/register';
+                        regBtn.className = 'flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 mt-1.5 rounded-full bg-white border border-[#4E131D]/30 text-[#4E131D] text-sm font-semibold hover:bg-[#F5EFEA] active:scale-[0.98] transition-all';
+                        regBtn.textContent = 'Daftar';
+                        drawer.appendChild(regBtn);
+                    } else {
+                        // LOGGED IN: Hanya 1 tombol "Buka Bilik Foto" + "Keluar Akun"
+                        const boothLink = allLinks.find(a => /\/photobooth/i.test(a.getAttribute('href') || ''));
+                        const boothBtn = document.createElement('a');
+                        boothBtn.href = boothLink ? boothLink.getAttribute('href') : '/photobooth';
+                        boothBtn.className = 'flex items-center justify-center gap-2 min-h-[46px] px-5 py-3 rounded-full bg-[#4E131D] text-[#FFF8F0] text-sm font-semibold tracking-wide shadow-[0_10px_24px_-6px_rgba(78,19,29,0.45)] active:scale-[0.98] transition-all';
+                        boothBtn.innerHTML = `
                             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-                                <polyline points="16 17 21 12 16 7"/>
-                                <line x1="21" y1="12" x2="9" y2="12"/>
+                                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                                <circle cx="12" cy="13" r="4"/>
                             </svg>
-                            <span>Keluar Akun</span>
+                            <span>Buka Bilik Foto</span>
                         `;
-                        logoutBtn.addEventListener('click', () => {
-                            toggleDrawer(false);
-                            logoutForm.submit();
-                        });
-                        drawer.appendChild(logoutBtn);
+                        drawer.appendChild(boothBtn);
+
+                        const logoutForm = searchScope.querySelector('form[action*="logout"]');
+                        if (logoutForm) {
+                            const logoutBtn = document.createElement('button');
+                            logoutBtn.type = 'button';
+                            logoutBtn.className = 'w-full flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 mt-1.5 rounded-full bg-white border border-[#E7E2DA] text-[#4E131D] hover:bg-[#F5EFEA] text-sm font-semibold cursor-pointer active:scale-[0.98] transition-all';
+                            logoutBtn.innerHTML = `
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                                    <polyline points="16 17 21 12 16 7"/>
+                                    <line x1="21" y1="12" x2="9" y2="12"/>
+                                </svg>
+                                <span>Keluar Akun</span>
+                            `;
+                            logoutBtn.addEventListener('click', () => {
+                                toggleDrawer(false);
+                                logoutForm.submit();
+                            });
+                            drawer.appendChild(logoutBtn);
+                        }
                     }
 
                     document.body.appendChild(backdrop);
