@@ -32,25 +32,20 @@
             box-shadow: inset 0 0 90px rgba(20, 27, 52, 0.045);
         }
         .snaptic-cta-shadow {
-            box-shadow: 0 8px 20px rgba(78, 19, 29, 0.28);
-            transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+            box-shadow: 0 4px 14px rgba(78, 19, 29, 0.22);
+            transition: background-color 0.18s ease, box-shadow 0.18s ease;
         }
         .snaptic-cta-shadow:hover {
-            box-shadow: 0 10px 24px rgba(78, 19, 29, 0.36);
-            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(78, 19, 29, 0.28);
         }
-        .snaptic-logo-spin {
-            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        @keyframes snapticCleanEnter {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
-        .group:hover .snaptic-logo-spin {
-            transform: rotate(180deg);
-        }
-        .group:active .snaptic-logo-spin {
-            transform: rotate(360deg) scale(0.92);
-            transition-duration: 0.3s;
+        .snaptic-auth-enter {
+            animation: snapticCleanEnter 0.24s ease-out both;
         }
     </style>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://unpkg.com" crossorigin><script defer src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script><script defer src="{{ asset('js/snaptic-motion.js') }}?v=2026"></script>
 <link rel="stylesheet" href="{{ asset('snaptic-layout-lock.css') }}?v=1">
 </head>
 <body class="snaptic-canvas min-h-screen text-[#36454F] font-sans antialiased flex flex-col">
@@ -64,7 +59,7 @@
     </div>
 
     <!-- Main Split Editorial Container -->
-    <main class="flex-1 w-full max-w-6xl mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+    <main class="snaptic-auth-enter flex-1 w-full max-w-6xl mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
         <!-- Left Editorial Showcase -->
         <div class="lg:col-span-6 flex flex-col items-center text-center">
