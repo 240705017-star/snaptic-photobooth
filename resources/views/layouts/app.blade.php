@@ -393,8 +393,10 @@
                     drawer.className = 'snaptic-mobile-drawer flex flex-col gap-1.5';
 
                     const allLinks = Array.from(pillBar.querySelectorAll('a')).filter(a => a !== brandEl && (!brandEl || !brandEl.contains(a)));
-                    const navLinks = allLinks.filter(a => !a.className.includes('bg-[#4E131D]'));
-                    const ctaLinks = allLinks.filter(a => a.className.includes('bg-[#4E131D]'));
+                    const isAuthLink = (a) => /\/(login|register)/i.test(a.getAttribute('href') || '') || /^(masuk|daftar|login|register)$/i.test(a.textContent.trim());
+                    const navLinks = allLinks.filter(a => !a.className.includes('bg-[#4E131D]') && !isAuthLink(a));
+                    const ctaLinks = allLinks.filter(a => a.className.includes('bg-[#4E131D]') && !isAuthLink(a));
+                    const authLinks = allLinks.filter(a => isAuthLink(a));
 
                     navLinks.forEach(origLink => {
                         const clone = origLink.cloneNode(true);
@@ -405,15 +407,25 @@
                         drawer.appendChild(clone);
                     });
 
-                    if (ctaLinks.length > 0) {
+                    if (ctaLinks.length > 0 || authLinks.length > 0) {
                         const divider = document.createElement('div');
-                        divider.className = 'h-px bg-[#E7E2DA] my-1';
+                        divider.className = 'h-px bg-[#E7E2DA] my-2';
                         drawer.appendChild(divider);
 
-                        ctaLinks.forEach(origCta => {
-                            const clone = origCta.cloneNode(true);
-                            clone.className = 'flex items-center justify-center gap-2 px-4 py-3 rounded-full bg-[#4E131D] text-[#FFF8F0] text-sm font-medium shadow-sm';
-                            drawer.appendChild(clone);
+                        // Primary CTA paling menonjol (Velvet Burgundy Solid + Shadow)
+                        const primaryTarget = authLinks.find(a => /\/login/i.test(a.getAttribute('href') || '') || /^masuk$/i.test(a.textContent.trim())) || ctaLinks[0];
+                        if (primaryTarget) {
+                            const primaryBtn = primaryTarget.cloneNode(true);
+                            primaryBtn.className = 'flex items-center justify-center gap-2 min-h-[46px] px-5 py-3 rounded-full bg-[#4E131D] text-[#FFF8F0] text-sm font-semibold tracking-wide shadow-[0_10px_24px_-6px_rgba(78,19,29,0.45)] active:scale-[0.98] transition-all';
+                            drawer.appendChild(primaryBtn);
+                        }
+
+                        // Secondary CTA (misal: + Mulai Foto atau Daftar) dengan kontras terukur di bawah Primary CTA
+                        const secondaryTargets = [...ctaLinks, ...authLinks].filter(a => a !== primaryTarget);
+                        secondaryTargets.forEach(sec => {
+                            const secBtn = sec.cloneNode(true);
+                            secBtn.className = 'flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 mt-1 rounded-full bg-[#F5EFEA] border border-[#4E131D]/25 text-[#4E131D] text-sm font-semibold hover:bg-[#EFE6DD] active:scale-[0.98] transition-all';
+                            drawer.appendChild(secBtn);
                         });
                     }
 
