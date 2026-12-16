@@ -418,6 +418,42 @@
                         });
                     }
 
+                    // Tambahkan info akun, link Admin/Profil, dan tombol Keluar ke bagian bawah Burger Drawer
+                    const logoutForm = pillBar.querySelector('form[action*="logout"]');
+                    const profileLinks = Array.from(pillBar.querySelectorAll('a[href*="admin"], a[href*="profile"], a[href*="dashboard"]'))
+                        .filter(a => !navLinks.includes(a) && !ctaLinks.includes(a) && a !== brandEl && (!brandEl || !brandEl.contains(a)));
+
+                    if (logoutForm || profileLinks.length > 0) {
+                        const accountDivider = document.createElement('div');
+                        accountDivider.className = 'h-px bg-[#E7E2DA] my-1.5';
+                        drawer.appendChild(accountDivider);
+
+                        profileLinks.forEach(origProf => {
+                            const clone = origProf.cloneNode(true);
+                            clone.className = 'flex items-center justify-between px-4 py-2.5 rounded-2xl text-[#141B34] hover:bg-[#F5EFEA] text-sm font-medium';
+                            drawer.appendChild(clone);
+                        });
+
+                        if (logoutForm) {
+                            const logoutBtn = document.createElement('button');
+                            logoutBtn.type = 'button';
+                            logoutBtn.className = 'w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl border border-[#4E131D]/25 text-[#4E131D] hover:bg-[#4E131D]/5 text-sm font-semibold cursor-pointer transition-colors';
+                            logoutBtn.innerHTML = `
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                                    <polyline points="16 17 21 12 16 7"/>
+                                    <line x1="21" y1="12" x2="9" y2="12"/>
+                                </svg>
+                                <span>Keluar Akun</span>
+                            `;
+                            logoutBtn.addEventListener('click', () => {
+                                toggleDrawer(false);
+                                logoutForm.submit();
+                            });
+                            drawer.appendChild(logoutBtn);
+                        }
+                    }
+
                     document.body.appendChild(backdrop);
                     document.body.appendChild(drawer);
 
