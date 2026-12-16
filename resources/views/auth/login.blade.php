@@ -959,5 +959,27 @@
             }
         })();
     </script>
-    </body>
+    <script id="snaptic-login-smart-ux">
+        document.addEventListener('DOMContentLoaded', () => {
+            const emailInput = document.querySelector('input[name="email"]');
+            const passInput = document.querySelector('input[name="password"]');
+
+            // Deteksi error spesifik pada email atau password dari server
+            const pageText = document.body.innerText;
+            const hasEmailErr = /Email tidak terdaftar|Format alamat email|email wajib/i.test(pageText);
+            const hasPassErr = /Kata sandi yang Anda masukkan salah|Kata sandi wajib/i.test(pageText);
+
+            if (hasEmailErr && emailInput) {
+                emailInput.value = '';
+                if (passInput) passInput.value = '';
+                emailInput.classList.add('border-[#4E131D]', 'ring-2', 'ring-[#4E131D]/20');
+                emailInput.focus();
+            } else if (hasPassErr && passInput) {
+                passInput.value = '';
+                passInput.classList.add('border-[#4E131D]', 'ring-2', 'ring-[#4E131D]/20');
+                passInput.focus();
+            }
+        });
+    </script>
+</body>
 </html>

@@ -917,7 +917,7 @@
                         <div class="relative">
                             <input id="password" type="password" name="password" required
                                    placeholder="Minimal 8 karakter"
-                                   class="w-full h-11 pl-4 pr-11 rounded-xl bg-[#F7F3EC]/65 border border-[#E7E2DA] text-sm text-[#141B34] placeholder-[#36454F]/45 focus:outline-none focus:bg-[#FFFFFF] focus:border-[#4E131D] focus:ring-2 focus:ring-[#4E131D]/15 transition-all">
+                                   class="w-full h-11 pl-4 pr-11 rounded-xl bg-[#F7F3EC]/65 border border-[#E7E2DA] text-sm text-[#141B34] placeholder-[#36454F]/45 focus:outline-none focus:bg-[#FFFFFF] focus:border-[#4E131D] focus:ring-2 focus:ring-[#4E131D]/15 transition-all" minlength="8">
                             <button type="button" data-toggle-pwd="password" aria-label="Tampilkan atau sembunyikan password"
                                     class="absolute inset-y-0 right-0 px-3.5 flex items-center justify-center text-[#36454F]/70 hover:text-[#4E131D] transition-colors cursor-pointer">
                                 <svg data-eye-open class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -940,7 +940,7 @@
                         <div class="relative">
                             <input id="password_confirmation" type="password" name="password_confirmation" required
                                    placeholder="Ulangi password"
-                                   class="w-full h-11 pl-4 pr-11 rounded-xl bg-[#F7F3EC]/65 border border-[#E7E2DA] text-sm text-[#141B34] placeholder-[#36454F]/45 focus:outline-none focus:bg-[#FFFFFF] focus:border-[#4E131D] focus:ring-2 focus:ring-[#4E131D]/15 transition-all">
+                                   class="w-full h-11 pl-4 pr-11 rounded-xl bg-[#F7F3EC]/65 border border-[#E7E2DA] text-sm text-[#141B34] placeholder-[#36454F]/45 focus:outline-none focus:bg-[#FFFFFF] focus:border-[#4E131D] focus:ring-2 focus:ring-[#4E131D]/15 transition-all" minlength="8">
                             <button type="button" data-toggle-pwd="password_confirmation" aria-label="Tampilkan atau sembunyikan konfirmasi password"
                                     class="absolute inset-y-0 right-0 px-3.5 flex items-center justify-center text-[#36454F]/70 hover:text-[#4E131D] transition-colors cursor-pointer">
                                 <svg data-eye-open class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -988,5 +988,66 @@
             });
         });
     </script>
-    </body>
+    <script id="snaptic-register-smart-ux">
+        document.addEventListener('DOMContentLoaded', () => {
+            const passInput = document.querySelector('input[name="password"]');
+            const confirmInput = document.querySelector('input[name="password_confirmation"]');
+            if (!passInput) return;
+
+            // Buat indikator ketentuan kata sandi minimal 8 karakter tepat di bawah input password
+            const hintBox = document.createElement('div');
+            hintBox.className = 'mt-2 flex items-center justify-between text-xs transition-colors';
+            hintBox.innerHTML = `
+                <span id="snaptic-pw-rule" class="inline-flex items-center gap-1.5 text-[#36454F]">
+                    <span id="snaptic-pw-dot" class="inline-block w-2 h-2 rounded-full bg-[#C8A45D]"></span>
+                    <span>Ketentuan: Minimal 8 karakter</span>
+                </span>
+                <span id="snaptic-pw-count" class="font-mono text-[11px] text-[#36454F]/75">0 / 8</span>
+            `;
+            passInput.parentElement.appendChild(hintBox);
+
+            const ruleText = document.getElementById('snaptic-pw-rule');
+            const ruleDot = document.getElementById('snaptic-pw-dot');
+            const countText = document.getElementById('snaptic-pw-count');
+
+            const updateRule = () => {
+                const len = passInput.value.length;
+                countText.textContent = `${len} / 8`;
+                if (len >= 8) {
+                    ruleText.className = 'inline-flex items-center gap-1.5 text-emerald-700 font-medium';
+                    ruleDot.className = 'inline-block w-2 h-2 rounded-full bg-emerald-600';
+                } else {
+                    ruleText.className = 'inline-flex items-center gap-1.5 text-[#36454F]';
+                    ruleDot.className = 'inline-block w-2 h-2 rounded-full bg-[#C8A45D]';
+                }
+            };
+
+            passInput.addEventListener('input', updateRule, { passive: true });
+            updateRule();
+
+            if (confirmInput) {
+                const matchHint = document.createElement('div');
+                matchHint.className = 'mt-1.5 text-xs hidden';
+                confirmInput.parentElement.appendChild(matchHint);
+
+                const checkMatch = () => {
+                    if (!confirmInput.value) {
+                        matchHint.classList.add('hidden');
+                        return;
+                    }
+                    matchHint.classList.remove('hidden');
+                    if (confirmInput.value === passInput.value) {
+                        matchHint.className = 'mt-1.5 text-xs text-emerald-700 font-medium';
+                        matchHint.textContent = '✓ Konfirmasi kata sandi cocok';
+                    } else {
+                        matchHint.className = 'mt-1.5 text-xs text-[#4E131D] font-medium';
+                        matchHint.textContent = '✕ Konfirmasi kata sandi belum cocok';
+                    }
+                };
+                confirmInput.addEventListener('input', checkMatch, { passive: true });
+                passInput.addEventListener('input', checkMatch, { passive: true });
+            }
+        });
+    </script>
+</body>
 </html>

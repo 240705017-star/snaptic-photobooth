@@ -2,6 +2,10 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\ValidationException;
+
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
 use Illuminate\Http\RedirectResponse;
@@ -22,13 +26,38 @@ class AuthenticatedSessionController extends Controller
     /**
      * Handle an incoming authentication request.
      */
-    public function store(LoginRequest $request): RedirectResponse
+    public function store(Request $request)
     {
-        $request->authenticate();
+        $request->validate([
+            'email' => ['required', 'string', 'email'],
+            'password' => ['required', 'string'],
+        ], [
+            'email.required' => 'Alamat email wajib diisi.',
+            'email.email' => 'Format alamat email tidak valid.',
+            'password.required' => 'Kata sandi wajib diisi.',
+        ]);
 
+        $user = User::where('email', $request->email)->first();
+
+        if (! $user) {
+            return back()
+                ->withErrors(['email' => 'Email tidak terdaftar atau salah. Silakan periksa kembali email Anda.'])
+                ->with('focus_field', 'email');
+        }
+
+        if (! Hash::check($request->password, $user->password)) {
+            return back()
+                ->withInput($request->only('email'))
+                ->withErrors(['password' => 'Kata sandi yang Anda masukkan salah. Silakan ulangi kata sandi.'])
+                ->with('focus_field', 'password');
+        }
+
+        \Illuminate\Support\Facades\Auth::login($user, $request->boolean('remember'));
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        return redirect()->intended(
+            $user->role === 'admin' ? route('admin.dashboard', absolute: false) : route('home', absolute: false)
+        );
     }
 
     /**
