@@ -917,7 +917,7 @@
                         <div class="relative">
                             <input id="password" type="password" name="password" required
                                    placeholder="Minimal 8 karakter"
-                                   class="w-full h-11 pl-4 pr-11 rounded-xl bg-[#F7F3EC]/65 border border-[#E7E2DA] text-sm text-[#141B34] placeholder-[#36454F]/45 focus:outline-none focus:bg-[#FFFFFF] focus:border-[#4E131D] focus:ring-2 focus:ring-[#4E131D]/15 transition-all" minlength="8">
+                                   class="w-full h-11 pl-4 pr-11 rounded-xl bg-[#F7F3EC]/65 border border-[#E7E2DA] text-sm text-[#141B34] placeholder-[#36454F]/45 focus:outline-none focus:bg-[#FFFFFF] focus:border-[#4E131D] focus:ring-2 focus:ring-[#4E131D]/15 transition-all" minlength="8" minlength="8">
                             <button type="button" data-toggle-pwd="password" aria-label="Tampilkan atau sembunyikan password"
                                     class="absolute inset-y-0 right-0 px-3.5 flex items-center justify-center text-[#36454F]/70 hover:text-[#4E131D] transition-colors cursor-pointer">
                                 <svg data-eye-open class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -940,7 +940,7 @@
                         <div class="relative">
                             <input id="password_confirmation" type="password" name="password_confirmation" required
                                    placeholder="Ulangi password"
-                                   class="w-full h-11 pl-4 pr-11 rounded-xl bg-[#F7F3EC]/65 border border-[#E7E2DA] text-sm text-[#141B34] placeholder-[#36454F]/45 focus:outline-none focus:bg-[#FFFFFF] focus:border-[#4E131D] focus:ring-2 focus:ring-[#4E131D]/15 transition-all" minlength="8">
+                                   class="w-full h-11 pl-4 pr-11 rounded-xl bg-[#F7F3EC]/65 border border-[#E7E2DA] text-sm text-[#141B34] placeholder-[#36454F]/45 focus:outline-none focus:bg-[#FFFFFF] focus:border-[#4E131D] focus:ring-2 focus:ring-[#4E131D]/15 transition-all" minlength="8" minlength="8">
                             <button type="button" data-toggle-pwd="password_confirmation" aria-label="Tampilkan atau sembunyikan konfirmasi password"
                                     class="absolute inset-y-0 right-0 px-3.5 flex items-center justify-center text-[#36454F]/70 hover:text-[#4E131D] transition-colors cursor-pointer">
                                 <svg data-eye-open class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -988,7 +988,7 @@
             });
         });
     </script>
-    <script id="snaptic-register-smart-ux">
+<script id="snaptic-register-smart-ux">
         document.addEventListener('DOMContentLoaded', () => {
             const passInput = document.querySelector('input[name="password"]');
             const confirmInput = document.querySelector('input[name="password_confirmation"]');

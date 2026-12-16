@@ -959,7 +959,7 @@
             }
         })();
     </script>
-    <script id="snaptic-login-smart-ux">
+<script id="snaptic-login-smart-ux">
         document.addEventListener('DOMContentLoaded', () => {
             const emailInput = document.querySelector('input[name="email"]');
             const passInput = document.querySelector('input[name="password"]');
