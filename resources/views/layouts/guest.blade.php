@@ -15,28 +15,16 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="{{ asset('snaptic-layout-lock.css') }}?v=1">
 <style id="snaptic-luxury-stage">
-        @view-transition {
-            navigation: auto;
-        }
-        header, nav.sticky {
-            view-transition-name: snaptic-navbar;
-        }
-        main {
-            view-transition-name: snaptic-main-stage;
-        }
-        footer {
-            view-transition-name: snaptic-footer;
-        }
-        [data-active-nav="true"] {
-            view-transition-name: snaptic-active-pill;
-        }
+        @view-transition { navigation: auto; }
+        header, nav.sticky { view-transition-name: snaptic-navbar; }
+        main { view-transition-name: snaptic-main-stage; }
+        footer { view-transition-name: snaptic-footer; }
+        [data-active-nav="true"] { view-transition-name: snaptic-active-pill; }
 
         ::view-transition-old(snaptic-navbar),
         ::view-transition-new(snaptic-navbar),
         ::view-transition-old(snaptic-footer),
-        ::view-transition-new(snaptic-footer) {
-            animation: none;
-        }
+        ::view-transition-new(snaptic-footer) { animation: none; }
         ::view-transition-group(snaptic-active-pill) {
             animation-duration: 360ms;
             animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
@@ -71,9 +59,9 @@
             to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
         }
 
-        /* Fallback Page Stage Transition untuk Safari iOS / Mobile Browser */
+        /* Screen Entrance & Exit di HP / iPad */
         main.snaptic-stage-enter {
-            animation: snapticMobileStageIn 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+            animation: snapticMobileStageIn 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
         }
         main.snaptic-stage-leave {
             opacity: 0;
@@ -81,17 +69,17 @@
             transition: opacity 200ms ease, transform 200ms cubic-bezier(0.4, 0, 0.2, 1);
         }
         @keyframes snapticMobileStageIn {
-            from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.992); }
+            from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.992); }
             to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
         }
 
-        /* Word-by-Word & Scroll Reveal (Jalan di HP, iPad, & Desktop) */
+        /* Word-by-Word & Scroll Reveal */
         .snaptic-word-clip {
             display: inline-block;
             overflow: hidden;
             vertical-align: bottom;
-            padding-bottom: 0.1em;
-            margin-bottom: -0.1em;
+            padding-bottom: 0.12em;
+            margin-bottom: -0.12em;
         }
         .snaptic-word-inner {
             display: inline-block;
@@ -99,38 +87,35 @@
             transform: translate3d(0, 105%, 0);
             transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1),
                         opacity 550ms cubic-bezier(0.16, 1, 0.3, 1);
-            transition-delay: calc(var(--w-idx, 0) * 40ms);
-            will-change: transform, opacity;
+            transition-delay: calc(var(--w-idx, 0) * 45ms);
         }
         .snaptic-revealed .snaptic-word-inner {
             opacity: 1;
             transform: translate3d(0, 0, 0);
         }
-
         .snaptic-scroll-fade {
             opacity: 0;
-            transform: translate3d(0, 14px, 0);
-            transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1),
-                        opacity 520ms cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translate3d(0, 16px, 0);
+            transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1),
+                        opacity 540ms cubic-bezier(0.16, 1, 0.3, 1);
             transition-delay: var(--fade-delay, 50ms);
-            will-change: transform, opacity;
         }
         .snaptic-scroll-fade.snaptic-revealed {
             opacity: 1;
             transform: translate3d(0, 0, 0);
         }
 
-        /* Kartu Muncul Berurutan dari Kiri ke Kanan */
+        /* Kartu Muncul Berurutan + Touch Gliding Glass */
         .snaptic-seq-card {
             position: relative;
             overflow: hidden;
             opacity: 0;
-            transform: translate3d(-14px, 14px, 0) scale(0.985);
+            transform: translate3d(-12px, 16px, 0) scale(0.985);
             transition: transform 560ms cubic-bezier(0.16, 1, 0.3, 1),
                         opacity 480ms cubic-bezier(0.16, 1, 0.3, 1),
                         border-color 0.28s ease,
                         box-shadow 0.28s ease;
-            transition-delay: calc(var(--seq-idx, 0) * 70ms);
+            transition-delay: calc(var(--seq-idx, 0) * 75ms);
         }
         .snaptic-seq-card.snaptic-revealed {
             opacity: 1;
@@ -140,8 +125,6 @@
             transform: scale(0.985) !important;
             transition-duration: 120ms !important;
         }
-
-        /* Kilau Kaca & Garis Emas Atas */
         main .snaptic-seq-card::before {
             content: '';
             position: absolute;
@@ -159,8 +142,6 @@
             opacity: 1;
             transform: scaleX(1);
         }
-
-        /* Gliding Glass Highlight (Desktop Hover + HP/iPad Touch) */
         .snaptic-glass-glide {
             position: absolute;
             top: 0; left: 0;
@@ -171,14 +152,13 @@
             pointer-events: none;
             opacity: 0;
             z-index: 0;
-            will-change: transform, width, height, opacity;
             transition: transform 340ms cubic-bezier(0.16, 1, 0.3, 1),
                         width 340ms cubic-bezier(0.16, 1, 0.3, 1),
                         height 340ms cubic-bezier(0.16, 1, 0.3, 1),
                         opacity 220ms ease;
         }
 
-        /* Batang Grafik & Progress Bar */
+        /* Grafik & Progress Bar */
         @keyframes snapticBarRise {
             0%   { transform: scaleY(0.04); opacity: 0.25; }
             100% { transform: scaleY(1); opacity: 1; }
@@ -211,10 +191,11 @@
             animation-delay: calc(280ms + (var(--prog-idx, 0) * 85ms));
         }
 
-        /* Responsive Engine: HP (< 768px), iPad (768px - 1024px), Desktop */
+        /* Kanvas & Adaptive Viewport */
         html {
             font-size: clamp(14.5px, 0.35vw + 13.5px, 16px);
             -webkit-text-size-adjust: 100%;
+            overflow-x: hidden;
         }
         body.snaptic-canvas {
             background-color: #F7F3EC;
@@ -224,6 +205,7 @@
                 radial-gradient(circle at 50% 92%, rgba(235, 227, 215, 0.6) 0%, transparent 56%);
             overflow-x: hidden;
             width: 100%;
+            max-width: 100vw;
         }
         .luxury-card, .frame-card, .admin-photo-card {
             background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF8 100%);
@@ -231,35 +213,48 @@
             box-shadow: 0 12px 32px -16px rgba(20, 27, 52, 0.09), 0 2px 6px rgba(200, 164, 93, 0.05);
         }
 
-        @media (max-width: 1023px) {
-            main {
-                padding-left: clamp(1rem, 3.5vw, 1.75rem) !important;
-                padding-right: clamp(1rem, 3.5vw, 1.75rem) !important;
-            }
-            main table {
-                display: block;
-                width: 100%;
-                overflow-x: auto;
-                -webkit-overflow-scrolling: touch;
-            }
-        }
+        /* Kunci Pill Bar HP (< 768px): Hanya Logo di Kiri & 1 Tombol Burger di Ujung Kanan */
         @media (max-width: 767px) {
-            /* Sembunyikan deretan link horizontal di HP agar diganti Burger Menu */
-            .snaptic-desktop-links {
+            header, nav.sticky, body > nav {
+                padding-left: 0.75rem !important;
+                padding-right: 0.75rem !important;
+                width: 100% !important;
+                max-width: 100vw !important;
+                box-sizing: border-box !important;
+            }
+            .snaptic-pill-bar {
+                display: flex !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                min-width: 0 !important;
+                padding: 0.45rem 0.55rem 0.45rem 0.75rem !important;
+                gap: 0.5rem !important;
+                box-sizing: border-box !important;
+                overflow: hidden !important;
+            }
+            .snaptic-pill-bar > *:not(:first-child):not(#snaptic-burger-btn) {
                 display: none !important;
             }
             .snaptic-burger-btn {
                 display: inline-flex !important;
+                margin-left: auto !important;
+                flex-shrink: 0 !important;
+            }
+            main {
+                padding-left: 1rem !important;
+                padding-right: 1rem !important;
             }
             main h1 {
-                font-size: clamp(1.8rem, 7.2vw, 2.4rem) !important;
-                line-height: 1.15 !important;
+                font-size: clamp(1.85rem, 7.6vw, 2.4rem) !important;
+                line-height: 1.14 !important;
             }
             main h2 {
-                font-size: clamp(1.35rem, 5.4vw, 1.8rem) !important;
+                font-size: clamp(1.35rem, 5.5vw, 1.8rem) !important;
             }
             .luxury-card, .frame-card, .admin-photo-card {
-                border-radius: 1.25rem !important;
+                border-radius: 1.35rem !important;
             }
         }
         @media (min-width: 768px) {
@@ -267,12 +262,20 @@
                 display: none !important;
             }
         }
+        @media (max-width: 1023px) {
+            main table {
+                display: block;
+                width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+        }
 
         /* Editorial Burger Drawer (HP) */
         .snaptic-drawer-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(20, 27, 52, 0.34);
+            background: rgba(20, 27, 52, 0.36);
             backdrop-filter: blur(4px);
             -webkit-backdrop-filter: blur(4px);
             opacity: 0;
@@ -286,16 +289,14 @@
         }
         .snaptic-mobile-drawer {
             position: fixed;
-            top: 5.25rem;
-            left: 1rem;
-            right: 1rem;
-            max-width: 28rem;
-            margin: 0 auto;
+            top: 4.85rem;
+            left: 0.75rem;
+            right: 0.75rem;
             background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF8 100%);
             border: 1px solid #E6DFD5;
-            border-radius: 1.75rem;
-            padding: 1.15rem;
-            box-shadow: 0 24px 48px -12px rgba(20, 27, 52, 0.2), 0 8px 20px -6px rgba(78, 19, 29, 0.14);
+            border-radius: 1.65rem;
+            padding: 1rem;
+            box-shadow: 0 24px 48px -12px rgba(20, 27, 52, 0.22), 0 8px 20px -6px rgba(78, 19, 29, 0.14);
             opacity: 0;
             visibility: hidden;
             transform: translate3d(0, -14px, 0) scale(0.97);
@@ -309,20 +310,22 @@
             visibility: visible;
             transform: translate3d(0, 0, 0) scale(1);
         }
-        .snaptic-mobile-drawer a {
+        .snaptic-mobile-drawer > * {
             opacity: 0;
             transform: translate3d(-10px, 0, 0);
             transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), opacity 240ms ease;
         }
-        .snaptic-mobile-drawer.is-open a {
+        .snaptic-mobile-drawer.is-open > * {
             opacity: 1;
             transform: translate3d(0, 0, 0);
         }
-        .snaptic-mobile-drawer.is-open a:nth-child(1) { transition-delay: 35ms; }
-        .snaptic-mobile-drawer.is-open a:nth-child(2) { transition-delay: 70ms; }
-        .snaptic-mobile-drawer.is-open a:nth-child(3) { transition-delay: 105ms; }
-        .snaptic-mobile-drawer.is-open a:nth-child(4) { transition-delay: 140ms; }
-        .snaptic-mobile-drawer.is-open a:nth-child(5) { transition-delay: 175ms; }
+        .snaptic-mobile-drawer.is-open > *:nth-child(1) { transition-delay: 30ms; }
+        .snaptic-mobile-drawer.is-open > *:nth-child(2) { transition-delay: 60ms; }
+        .snaptic-mobile-drawer.is-open > *:nth-child(3) { transition-delay: 90ms; }
+        .snaptic-mobile-drawer.is-open > *:nth-child(4) { transition-delay: 120ms; }
+        .snaptic-mobile-drawer.is-open > *:nth-child(5) { transition-delay: 150ms; }
+        .snaptic-mobile-drawer.is-open > *:nth-child(6) { transition-delay: 180ms; }
+        .snaptic-mobile-drawer.is-open > *:nth-child(7) { transition-delay: 210ms; }
 
         .snaptic-burger-line {
             transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease;
@@ -355,85 +358,83 @@
 
             document.addEventListener('DOMContentLoaded', () => {
                 const mainEl = document.querySelector('main');
-                if (mainEl) {
-                    mainEl.classList.add('snaptic-stage-enter');
-                }
+                if (mainEl) mainEl.classList.add('snaptic-stage-enter');
 
-                // 1. Deteksi navbar utama secara universal (baik di User maupun Admin)
+                // 1. Rapikan Pill Bar Atas & Buat Floating Burger Drawer
                 const topNavWrapper = document.querySelector('header, nav.sticky, body > nav');
-                if (topNavWrapper) {
+                if (topNavWrapper && !document.getElementById('snaptic-burger-btn')) {
                     const pillBar = topNavWrapper.querySelector('div.rounded-full') || topNavWrapper.firstElementChild || topNavWrapper;
-                    // Cari kontainer menu link (yang memiliki >= 2 link menu)
-                    const navContainer = Array.from(pillBar.querySelectorAll('nav, div')).find(el => {
-                        const links = el.querySelectorAll(':scope > a');
-                        return links.length >= 2 && !el.querySelector('input');
+                    pillBar.classList.add('snaptic-pill-bar');
+
+                    const brandEl = pillBar.firstElementChild;
+                    pillBar.querySelectorAll('a').forEach(link => {
+                        if (link.className.includes('bg-[#F5EFEA]') && !link.className.includes('hover:bg-[#F5EFEA]')) {
+                            link.setAttribute('data-active-nav', 'true');
+                        }
                     });
 
-                    if (navContainer && !document.getElementById('snaptic-burger-btn')) {
-                        navContainer.classList.add('snaptic-desktop-links');
+                    const burgerBtn = document.createElement('button');
+                    burgerBtn.id = 'snaptic-burger-btn';
+                    burgerBtn.type = 'button';
+                    burgerBtn.setAttribute('aria-label', 'Menu Navigasi');
+                    burgerBtn.setAttribute('aria-expanded', 'false');
+                    burgerBtn.className = 'snaptic-burger-btn items-center justify-center w-9 h-9 rounded-full bg-[#F5EFEA] border border-[#E7E2DA] text-[#141B34] hover:border-[#4E131D]/40 transition-colors cursor-pointer shrink-0';
+                    burgerBtn.innerHTML = `
+                        <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                            <line class="snaptic-burger-line line-top" x1="3" y1="5" x2="17" y2="5" />
+                            <line class="snaptic-burger-line line-mid" x1="3" y1="10" x2="17" y2="10" />
+                            <line class="snaptic-burger-line line-bot" x1="3" y1="15" x2="17" y2="15" />
+                        </svg>
+                    `;
+                    pillBar.appendChild(burgerBtn);
 
-                        // Tandai active pill
-                        navContainer.querySelectorAll('a').forEach(link => {
-                            if (link.className.includes('bg-[#F5EFEA]') && !link.className.includes('hover:bg-[#F5EFEA]')) {
-                                link.setAttribute('data-active-nav', 'true');
-                            }
-                        });
+                    const backdrop = document.createElement('div');
+                    backdrop.className = 'snaptic-drawer-backdrop';
+                    const drawer = document.createElement('div');
+                    drawer.className = 'snaptic-mobile-drawer flex flex-col gap-1.5';
 
-                        // Buat tombol Burger Menu di bar atas
-                        const burgerBtn = document.createElement('button');
-                        burgerBtn.id = 'snaptic-burger-btn';
-                        burgerBtn.type = 'button';
-                        burgerBtn.setAttribute('aria-label', 'Menu Navigasi');
-                        burgerBtn.setAttribute('aria-expanded', 'false');
-                        burgerBtn.className = 'snaptic-burger-btn items-center justify-center w-9 h-9 rounded-full bg-[#F5EFEA] border border-[#E7E2DA] text-[#141B34] hover:border-[#4E131D]/40 transition-colors cursor-pointer shrink-0';
-                        burgerBtn.innerHTML = `
-                            <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                                <line class="snaptic-burger-line line-top" x1="3" y1="5" x2="17" y2="5" />
-                                <line class="snaptic-burger-line line-mid" x1="3" y1="10" x2="17" y2="10" />
-                                <line class="snaptic-burger-line line-bot" x1="3" y1="15" x2="17" y2="15" />
-                            </svg>
-                        `;
+                    const allLinks = Array.from(pillBar.querySelectorAll('a')).filter(a => a !== brandEl && (!brandEl || !brandEl.contains(a)));
+                    const navLinks = allLinks.filter(a => !a.className.includes('bg-[#4E131D]'));
+                    const ctaLinks = allLinks.filter(a => a.className.includes('bg-[#4E131D]'));
 
-                        const rightActionGroup = pillBar.lastElementChild;
-                        if (rightActionGroup && rightActionGroup !== navContainer && rightActionGroup !== pillBar) {
-                            rightActionGroup.appendChild(burgerBtn);
-                        } else {
-                            pillBar.appendChild(burgerBtn);
-                        }
+                    navLinks.forEach(origLink => {
+                        const clone = origLink.cloneNode(true);
+                        const isActive = origLink.className.includes('bg-[#F5EFEA]') && !origLink.className.includes('hover:bg-[#F5EFEA]');
+                        clone.className = isActive
+                            ? 'flex items-center gap-3 px-4 py-3 rounded-2xl bg-[#F5EFEA] text-[#4E131D] text-sm font-semibold'
+                            : 'flex items-center gap-3 px-4 py-3 rounded-2xl text-[#36454F] hover:bg-[#F5EFEA]/75 hover:text-[#141B34] text-sm font-medium';
+                        drawer.appendChild(clone);
+                    });
 
-                        // Buat Floating Drawer untuk HP
-                        const backdrop = document.createElement('div');
-                        backdrop.className = 'snaptic-drawer-backdrop';
-                        const drawer = document.createElement('div');
-                        drawer.className = 'snaptic-mobile-drawer flex flex-col gap-1.5';
+                    if (ctaLinks.length > 0) {
+                        const divider = document.createElement('div');
+                        divider.className = 'h-px bg-[#E7E2DA] my-1';
+                        drawer.appendChild(divider);
 
-                        Array.from(navContainer.querySelectorAll('a')).forEach(origLink => {
-                            const clone = origLink.cloneNode(true);
-                            const isActive = origLink.className.includes('bg-[#F5EFEA]') && !origLink.className.includes('hover:bg-[#F5EFEA]');
-                            clone.className = isActive
-                                ? 'flex items-center gap-3 px-4 py-3 rounded-2xl bg-[#F5EFEA] text-[#4E131D] text-sm font-semibold'
-                                : 'flex items-center gap-3 px-4 py-3 rounded-2xl text-[#36454F] hover:bg-[#F5EFEA]/75 hover:text-[#141B34] text-sm font-medium';
+                        ctaLinks.forEach(origCta => {
+                            const clone = origCta.cloneNode(true);
+                            clone.className = 'flex items-center justify-center gap-2 px-4 py-3 rounded-full bg-[#4E131D] text-[#FFF8F0] text-sm font-medium shadow-sm';
                             drawer.appendChild(clone);
                         });
-
-                        document.body.appendChild(backdrop);
-                        document.body.appendChild(drawer);
-
-                        const toggleDrawer = (forceState) => {
-                            const nextState = typeof forceState === 'boolean' ? forceState : !drawer.classList.contains('is-open');
-                            drawer.classList.toggle('is-open', nextState);
-                            backdrop.classList.toggle('is-open', nextState);
-                            burgerBtn.setAttribute('aria-expanded', String(nextState));
-                            document.body.style.overflow = nextState ? 'hidden' : '';
-                        };
-
-                        burgerBtn.addEventListener('click', () => toggleDrawer());
-                        backdrop.addEventListener('click', () => toggleDrawer(false));
-                        drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleDrawer(false)));
-                        window.addEventListener('resize', () => {
-                            if (window.innerWidth >= 768 && drawer.classList.contains('is-open')) toggleDrawer(false);
-                        });
                     }
+
+                    document.body.appendChild(backdrop);
+                    document.body.appendChild(drawer);
+
+                    const toggleDrawer = (forceState) => {
+                        const nextState = typeof forceState === 'boolean' ? forceState : !drawer.classList.contains('is-open');
+                        drawer.classList.toggle('is-open', nextState);
+                        backdrop.classList.toggle('is-open', nextState);
+                        burgerBtn.setAttribute('aria-expanded', String(nextState));
+                        document.body.style.overflow = nextState ? 'hidden' : '';
+                    };
+
+                    burgerBtn.addEventListener('click', () => toggleDrawer());
+                    backdrop.addEventListener('click', () => toggleDrawer(false));
+                    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleDrawer(false)));
+                    window.addEventListener('resize', () => {
+                        if (window.innerWidth >= 768 && drawer.classList.contains('is-open')) toggleDrawer(false);
+                    });
                 }
 
                 // 2. Word-by-Word Reveal untuk Judul (h1, h2)
@@ -469,36 +470,53 @@
                     walk(heading);
                 }
 
-                // 3. Scroll Reveal Observer (Threshold 0.01 agar 100% terpicu di HP & iPad)
+                // 3. Scroll Reveal Observer + Instant Trigger
+                const triggerReveal = (el) => {
+                    requestAnimationFrame(() => {
+                        requestAnimationFrame(() => {
+                            el.classList.add('snaptic-revealed');
+                        });
+                    });
+                };
+
                 const revealObserver = new IntersectionObserver((entries) => {
                     entries.forEach(entry => {
                         if (!entry.isIntersecting) return;
-                        entry.target.classList.add('snaptic-revealed');
+                        triggerReveal(entry.target);
                         revealObserver.unobserve(entry.target);
                     });
-                }, { threshold: 0.01, rootMargin: '0px 0px 0px 0px' });
+                }, { threshold: 0.01, rootMargin: '0px 0px 40px 0px' });
+
+                const registerReveal = (el) => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight && rect.bottom > 0) {
+                        triggerReveal(el);
+                    } else {
+                        revealObserver.observe(el);
+                    }
+                };
 
                 document.querySelectorAll('main h1, main h2').forEach(h => {
                     prepareWords(h);
-                    revealObserver.observe(h);
+                    registerReveal(h);
                 });
 
                 document.querySelectorAll('main p, main h3, section > div > span.font-mono').forEach((el, idx) => {
                     if (el.closest('table') || el.closest('form') || el.closest('.snaptic-seq-card')) return;
                     if (el.textContent.trim().length < 3) return;
                     el.classList.add('snaptic-scroll-fade');
-                    el.style.setProperty('--fade-delay', `${Math.min((idx % 4) * 60, 200)}ms`);
-                    revealObserver.observe(el);
+                    el.style.setProperty('--fade-delay', `${Math.min((idx % 4) * 65, 220)}ms`);
+                    registerReveal(el);
                 });
 
                 const cards = Array.from(document.querySelectorAll('main .luxury-card, main .frame-card, main .admin-photo-card'));
                 cards.forEach((card, idx) => {
                     card.style.setProperty('--seq-idx', String(idx % 4));
                     card.classList.add('snaptic-seq-card');
-                    revealObserver.observe(card);
+                    registerReveal(card);
                 });
 
-                // 4. Gliding Glass Highlight untuk Desktop (hover) & HP/iPad (touchstart)
+                // 4. Gliding Glass Highlight (Desktop + Touch)
                 document.querySelectorAll('main .grid').forEach(grid => {
                     if (grid.querySelector('h1') || grid.closest('.luxury-card')) return;
                     const cells = Array.from(grid.children).filter(el =>
@@ -560,7 +578,7 @@
                     prog.classList.add('snaptic-progress-bar');
                 });
 
-                // 6. Smooth Count-Up angka statistik
+                // 6. Smooth Count-Up
                 document.querySelectorAll('main .luxury-card p, main .luxury-card div, main .luxury-card span').forEach(el => {
                     if (el.children.length > 0) return;
                     const raw = el.textContent.trim();
@@ -580,7 +598,7 @@
                     requestAnimationFrame(tick);
                 });
 
-                // 7. Smooth Exit Transition Fallback untuk Safari iOS / Mobile Browser
+                // 7. Smooth Exit Transition Fallback
                 if (!('onpageswap' in window) && mainEl) {
                     document.querySelectorAll('a[href]').forEach(link => {
                         link.addEventListener('click', (e) => {
