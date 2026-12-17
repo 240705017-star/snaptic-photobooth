@@ -901,12 +901,21 @@
 
                 <!-- Kolom 2: Navigasi -->
                 <div class="lg:col-span-2">
-                    <h4 class="text-[11px] font-mono uppercase tracking-[0.22em] text-[#4E131D] font-semibold mb-4">Navigasi</h4>
+                    <h4 class="text-[11px] font-mono uppercase tracking-[0.22em] text-[#4E131D] font-semibold mb-4">
+                        {{ request()->is('admin*') ? 'Admin' : 'Navigasi' }}
+                    </h4>
                     <ul class="space-y-2.5 text-[13.5px] text-[#36454F]">
-                        <li><a href="{{ url('/') }}" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150">Beranda</a></li>
-                        <li><a href="{{ auth()->check() ? route('frames.index') : url('/#katalog') }}" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150">Katalog Frame</a></li>
-                        <li><a href="{{ auth()->check() ? route('photobooth.booth') : route('login') }}" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150">Bilik Foto</a></li>
-                        <li><a href="{{ auth()->check() ? route('gallery.index') : route('login') }}" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150">Galeri Saya</a></li>
+                        @if(request()->is('admin*'))
+                            <li><a href="{{ url('/admin/dashboard') }}" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150">Dashboard</a></li>
+                            <li><a href="{{ url('/admin/frames') }}" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150">Kelola Frame</a></li>
+                            <li><a href="{{ url('/admin/users') }}" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150">Pengguna</a></li>
+                            <li><a href="{{ url('/admin/photos') }}" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150">Hasil Foto</a></li>
+                        @else
+                            <li><a href="{{ url('/') }}" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150">Beranda</a></li>
+                            <li><a href="{{ auth()->check() ? route('frames.index') : url('/#katalog') }}" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150">Katalog Frame</a></li>
+                            <li><a href="{{ auth()->check() ? route('photobooth.booth') : route('login') }}" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150">Bilik Foto</a></li>
+                            <li><a href="{{ auth()->check() ? route('gallery.index') : route('login') }}" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150">Galeri Saya</a></li>
+                        @endif
                     </ul>
                 </div>
 
@@ -915,10 +924,11 @@
                     <h4 class="text-[11px] font-mono uppercase tracking-[0.22em] text-[#4E131D] font-semibold mb-4">Akun</h4>
                     <ul class="space-y-2.5 text-[13.5px] text-[#36454F]">
                         @auth
-                            @if(auth()->user()->is_admin ?? (auth()->user()->role ?? '') === 'admin')
+                            @if(request()->is('admin*'))
+                                <li><a href="{{ url('/') }}" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150">Lihat Situs User</a></li>
+                            @elseif(auth()->user()->is_admin ?? (auth()->user()->role ?? '') === 'admin')
                                 <li><a href="{{ url('/admin/dashboard') }}" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150">Dashboard Admin</a></li>
                             @endif
-                            <li><a href="{{ route('gallery.index') }}" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150">Galeri Saya</a></li>
                             <li>
                                 <form method="POST" action="{{ route('logout') }}" class="inline">
                                     @csrf
