@@ -133,8 +133,21 @@
                 <div class="lg:col-span-2">
                     <h4 class="text-[11px] font-mono uppercase tracking-[0.22em] text-[#4E131D] font-semibold mb-4">Akun</h4>
                     <ul class="space-y-2.5 text-[13.5px] text-[#36454F]">
-                        <li><a href="/login" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150">Masuk</a></li>
-                        <li><a href="/register" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150">Daftar Akun</a></li>
+                        @auth
+                            @if(auth()->user()->is_admin ?? (auth()->user()->role ?? '') === 'admin')
+                                <li><a href="{{ url('/admin/dashboard') }}" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150">Dashboard Admin</a></li>
+                            @endif
+                            <li><a href="{{ route('gallery.index') }}" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150">Galeri Saya</a></li>
+                            <li>
+                                <form method="POST" action="{{ route('logout') }}" class="inline">
+                                    @csrf
+                                    <button type="submit" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150 cursor-pointer">Keluar Akun</button>
+                                </form>
+                            </li>
+                        @else
+                            <li><a href="{{ route('login') }}" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150">Masuk</a></li>
+                            <li><a href="{{ route('register') }}" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150">Daftar Akun</a></li>
+                        @endauth
                     </ul>
                 </div>
 
