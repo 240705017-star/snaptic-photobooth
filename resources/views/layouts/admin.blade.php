@@ -865,30 +865,59 @@
     </main>
 
     <!-- Footer (Identik dengan halaman user) -->
-    <footer class="border-t border-[#E7E2DA] bg-[#FFF8F0]/55 mt-12">
-        <div class="max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
-            <div class="flex items-center gap-3 group cursor-pointer">
-                <span class="w-8 h-8 rounded-full bg-[#4E131D] text-[#FFFFFF] ring-1 ring-[#FFFFFF]/25 flex items-center justify-center">
-                    <x-snaptic-icon name="aperture" class="w-4 h-4" />
-                </span>
+    <footer class="snaptic-pro-footer mt-16 border-t border-[#E6DFD5] bg-[#FDFBF8]">
+        <div class="max-w-6xl mx-auto px-5 sm:px-6 pt-12 pb-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10">
+                <!-- Kolom 1: Brand -->
+                <div class="space-y-3 lg:pr-4">
+                    <a href="/" class="inline-flex items-center gap-2.5 group">
+                        <span class="w-8 h-8 rounded-full bg-[#4E131D] text-[#FFF8F0] flex items-center justify-center font-serif italic font-bold text-base shadow-sm">S</span>
+                        <span class="font-serif italic font-bold text-xl tracking-tight text-[#141B34]">Snaptic</span>
+                    </a>
+                    <p class="text-xs leading-relaxed text-[#36454F]/85">
+                        Bilik foto digital berestetika editorial dengan hasil <em>Twin Strip HD</em>, 8 filter sinematik, Live Photo Motion, dan unduhan QR instan.
+                    </p>
+                </div>
+
+                <!-- Kolom 2: Navigasi -->
                 <div>
-                    <span class="font-serif italic text-xl text-[#141B34]">Snaptic</span>
-                    <span class="font-mono text-[10px] text-[#36454F] tracking-[0.22em] uppercase ml-2">Control Room</span>
+                    <h4 class="text-[11px] font-mono uppercase tracking-widest text-[#4E131D] font-semibold mb-3.5">Navigasi</h4>
+                    <ul class="space-y-2.5 text-sm text-[#36454F]">
+                        <li><a href="/" class="hover:text-[#4E131D] transition-colors">Beranda</a></li>
+                        <li><a href="/frames" class="hover:text-[#4E131D] transition-colors">Katalog Frame</a></li>
+                        <li><a href="/photobooth" class="hover:text-[#4E131D] transition-colors">Bilik Foto</a></li>
+                        <li><a href="/gallery" class="hover:text-[#4E131D] transition-colors">Galeri Saya</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 3: Akun -->
+                <div>
+                    <h4 class="text-[11px] font-mono uppercase tracking-widest text-[#4E131D] font-semibold mb-3.5">Akun</h4>
+                    <ul class="space-y-2.5 text-sm text-[#36454F]">
+                        <li><a href="/login" class="hover:text-[#4E131D] transition-colors">Masuk</a></li>
+                        <li><a href="/register" class="hover:text-[#4E131D] transition-colors">Daftar Akun</a></li>
+                        <li><a href="/admin/dashboard" class="hover:text-[#4E131D] transition-colors">Studio Admin</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 4: Legal & Keamanan -->
+                <div>
+                    <h4 class="text-[11px] font-mono uppercase tracking-widest text-[#4E131D] font-semibold mb-3.5">Legal &amp; Privasi</h4>
+                    <ul class="space-y-2.5 text-sm text-[#36454F]">
+                        <li><a href="/privacy" class="hover:text-[#4E131D] transition-colors">Kebijakan Privasi</a></li>
+                        <li><a href="/security" class="hover:text-[#4E131D] transition-colors">Keamanan &amp; Ketentuan</a></li>
+                    </ul>
                 </div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-center gap-5 font-mono text-xs text-[#36454F]">
-                <span>1200 &times; 1750 Twin Strip</span>
-                <span class="text-[#4E131D]">&bull;</span>
-                <span>Live Motion &amp; QR</span>
-                <span class="text-[#4E131D]">&bull;</span>
-                <span>&copy; {{ date('Y') }} Snaptic Studio</span>
+            <div class="pt-6 border-t border-[#E6DFD5] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#36454F]/80">
+                <span class="font-mono text-[11px]">&copy; {{ date('Y') }} Snaptic Studio &bull; 1200 &times; 1750 Twin Strip</span>
+                <div class="flex items-center gap-4">
+                    <a href="/privacy" class="hover:text-[#4E131D] transition-colors">Privasi</a>
+                    <span class="text-[#E6DFD5]">&bull;</span>
+                    <a href="/security" class="hover:text-[#4E131D] transition-colors">Keamanan</a>
+                </div>
             </div>
-        </div>
-    <div class="mt-4 pt-4 border-t border-[#E6DFD5]/70 flex flex-wrap items-center justify-center gap-5 text-xs text-[#36454F]">
-            <a href="/privacy" class="hover:text-[#4E131D] transition-colors">Kebijakan Privasi</a>
-            <span class="text-[#E6DFD5]">&bull;</span>
-            <a href="/security" class="hover:text-[#4E131D] transition-colors">Keamanan &amp; Ketentuan</a>
         </div>
     </footer>
 
