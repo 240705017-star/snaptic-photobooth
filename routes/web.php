@@ -103,3 +103,11 @@ Route::get('/storage/{path}', function (string $path) {
 
 Route::view('/privacy', 'legal.privacy')->name('privacy');
 Route::view('/security', 'legal.security')->name('security');
+
+// Social Login (Google & Facebook) + OTP Trusted Device
+use App\Http\Controllers\Auth\SocialAuthController;
+
+Route::get('/auth/{provider}/redirect', [SocialAuthController::class, 'redirect'])->name('social.redirect');
+Route::get('/auth/{provider}/callback', [SocialAuthController::class, 'callback'])->name('social.callback');
+Route::get('/verify-otp', [SocialAuthController::class, 'showOtpForm'])->name('otp.form');
+Route::post('/verify-otp', [SocialAuthController::class, 'verifyOtp'])->name('otp.verify');

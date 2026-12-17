@@ -932,6 +932,22 @@
                     </button>
                 </form>
 
+<div class="mt-5 space-y-2.5">
+    <div class="flex items-center gap-3 text-[11px] font-mono uppercase tracking-[0.18em] text-[#36454F]/70">
+        <span class="h-px flex-1 bg-[#E7E2DA]"></span>
+        <span>atau</span>
+        <span class="h-px flex-1 bg-[#E7E2DA]"></span>
+    </div>
+    <a href="{{ route('social.redirect', 'google') }}"
+       class="w-full inline-flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-full border border-[#E7E2DA] bg-white hover:bg-[#F7F3EC] text-sm font-medium text-[#141B34] transition-colors">
+        Lanjutkan dengan Google
+    </a>
+    <a href="{{ route('social.redirect', 'facebook') }}"
+       class="w-full inline-flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-full border border-[#E7E2DA] bg-white hover:bg-[#F7F3EC] text-sm font-medium text-[#141B34] transition-colors">
+        Lanjutkan dengan Facebook
+    </a>
+</div>
+
                 @if (Route::has('register'))
                     <p class="mt-5 text-center text-xs text-[#36454F]">
                         Belum punya akun?
