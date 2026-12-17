@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 
 namespace App\Http\Controllers\Auth;
 
@@ -18,7 +18,13 @@ class SocialAuthController extends Controller
     public function redirect(string $provider)
     {
         abort_unless(in_array($provider, ['google', 'facebook']), 404);
-        return Socialite::driver($provider)->redirect();
+
+        $driver = Socialite::driver($provider);
+        if ($provider === 'google') {
+            return $driver->with(['prompt' => 'select_account'])->redirect();
+        }
+
+        return $driver->redirect();
     }
 
     public function callback(Request $request, string $provider)
@@ -60,9 +66,16 @@ class SocialAuthController extends Controller
             'otp_expires_at' => now()->addMinutes(10),
         ]);
 
-        Mail::to($user->email)->send(new OtpCodeMail($otp));
+        try {
+            Mail::to($user->email)->send(new OtpCodeMail($otp));
+        } catch (\Throwable $e) {
+            report($e);
+        }
 
-        session(['otp_user_id' => $user->id]);
+        session([
+            'otp_user_id' => $user->id,
+            'otp_email'   => $user->email,
+        ]);
 
         return redirect()->route('otp.form');
     }
@@ -109,9 +122,36 @@ class SocialAuthController extends Controller
             true
         );
 
-        session()->forget('otp_user_id');
+        session()->forget(['otp_user_id', 'otp_email']);
         Auth::login($user);
 
         return redirect()->intended(url('/'));
+    }
+
+    public function resendOtp(Request $request)
+    {
+        $userId = session('otp_user_id');
+        if (!$userId) {
+            return redirect()->route('login')->withErrors(['code' => 'Sesi verifikasi berakhir. Silakan login ulang.']);
+        }
+
+        $user = User::find($userId);
+        if (!$user) {
+            return redirect()->route('login')->withErrors(['code' => 'Akun tidak ditemukan.']);
+        }
+
+        $otp = str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+        $user->update([
+            'otp_code'       => $otp,
+            'otp_expires_at' => now()->addMinutes(10),
+        ]);
+
+        try {
+            Mail::to($user->email)->send(new OtpCodeMail($otp));
+            return back()->with('success', 'Kode OTP baru telah dikirim ke email Anda.');
+        } catch (\Throwable $e) {
+            report($e);
+            return back()->with('error', 'Gagal mengirim email OTP. Pastikan pengaturan MAIL_* SMTP di Railway sudah benar.');
+        }
     }
 }

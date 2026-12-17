@@ -111,3 +111,5 @@ Route::get('/auth/{provider}/redirect', [SocialAuthController::class, 'redirect'
 Route::get('/auth/{provider}/callback', [SocialAuthController::class, 'callback'])->name('social.callback');
 Route::get('/verify-otp', [SocialAuthController::class, 'showOtpForm'])->name('otp.form');
 Route::post('/verify-otp', [SocialAuthController::class, 'verifyOtp'])->name('otp.verify');
+
+Route::post('/verify-otp/resend', [\App\Http\Controllers\Auth\SocialAuthController::class, 'resendOtp'])->name('otp.resend');
