@@ -16,21 +16,13 @@
 <body class="snaptic-canvas min-h-screen flex flex-col justify-between antialiased">
     <header class="sticky top-0 z-40 pt-4 px-4">
         <nav class="max-w-5xl mx-auto bg-white/95 border border-[#E6DFD5] rounded-full px-5 py-2.5 flex items-center justify-between shadow-sm">
-            <a href="/" class="inline-flex items-center gap-3 shrink-0 group" style="text-decoration:none;">
-    <span style="width:42px;height:42px;border-radius:9999px;background:#4E131D;color:#FFF8F0;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">
-        <svg style="width:20px;height:20px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9"/>
-            <line x1="14.31" y1="8" x2="20.05" y2="17.94"/>
-            <line x1="9.69" y1="8" x2="21.17" y2="8"/>
-            <line x1="7.38" y1="12" x2="13.12" y2="2.06"/>
-            <line x1="9.69" y1="16" x2="3.95" y2="6.06"/>
-            <line x1="14.31" y1="16" x2="2.83" y2="16"/>
-            <line x1="16.62" y1="12" x2="10.88" y2="21.94"/>
-        </svg>
+            <a href="{{ url('/') }}" class="inline-flex items-center gap-3 group shrink-0">
+    <span class="w-9 h-9 rounded-full bg-[#4E131D] flex items-center justify-center ring-1 ring-[#FFFFFF]/25 group-hover:bg-[#3A0D15] transition-colors duration-150">
+        <x-snaptic-icon name="aperture" class="w-4 h-4 text-[#FFFFFF]" />
     </span>
-    <span style="display:inline-flex;align-items:baseline;gap:8px;white-space:nowrap;">
-        <span class="font-serif italic" style="font-size:28px;font-weight:500;line-height:1;letter-spacing:-0.015em;color:#141B34;">Snaptic</span>
-        <span class="font-mono uppercase" style="font-size:10px;font-weight:600;letter-spacing:0.26em;color:#4E131D;">STUDIO</span>
+    <span class="flex items-baseline gap-2">
+        <span class="font-serif italic text-2xl font-medium tracking-tight text-[#141B34]">Snaptic</span>
+        <span class="font-mono text-[9px] uppercase tracking-[0.28em] text-[#4E131D] font-semibold">Studio</span>
     </span>
 </a>
             <div class="flex items-center gap-2 text-sm">
