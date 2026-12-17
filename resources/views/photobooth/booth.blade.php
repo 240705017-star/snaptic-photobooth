@@ -828,5 +828,35 @@
     initFilterCarousel();
     initCamera();
     updateUIState();
+
+    function syncStartSessionButton() {
+        const startBtn = document.getElementById('btn-start-session');
+        if (!startBtn) return;
+        const shouldHide = isCapturing || (Array.isArray(capturedPhotos) && capturedPhotos.length > 0);
+        startBtn.classList.toggle('hidden', shouldHide);
+    }
+
+    // Bungkus triggerNextCapture & resetAllPhotos agar tombol otomatis sinkron
+    if (typeof triggerNextCapture === 'function') {
+        const _origTrigger = triggerNextCapture;
+        triggerNextCapture = function (...args) {
+            const startBtn = document.getElementById('btn-start-session');
+            if (startBtn) startBtn.classList.add('hidden');
+            return _origTrigger.apply(this, args);
+        };
+    }
+
+    if (typeof resetAllPhotos === 'function') {
+        const _origReset = resetAllPhotos;
+        resetAllPhotos = function (...args) {
+            const res = _origReset.apply(this, args);
+            setTimeout(syncStartSessionButton, 0);
+            return res;
+        };
+    }
+
+    // Sinkronkan juga setiap kali status slot berubah
+    setInterval(syncStartSessionButton, 300);
+    document.addEventListener('DOMContentLoaded', syncStartSessionButton);
 </script>
 @endpush
