@@ -870,20 +870,15 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10">
                 <!-- Kolom 1: Brand -->
                 <div class="space-y-3 lg:pr-4">
-                    <a href="/" class="inline-flex items-center gap-2.5 group">
-                        <span class="w-8 h-8 rounded-full bg-[#4E131D] text-[#FFF8F0] flex items-center justify-center shrink-0 shadow-sm">
-    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="9"/>
-        <line x1="14.31" y1="8" x2="20.05" y2="17.94"/>
-        <line x1="9.69" y1="8" x2="21.17" y2="8"/>
-        <line x1="7.38" y1="12" x2="13.12" y2="2.06"/>
-        <line x1="9.69" y1="16" x2="3.95" y2="6.06"/>
-        <line x1="14.31" y1="16" x2="2.83" y2="16"/>
-        <line x1="16.62" y1="12" x2="10.88" y2="21.94"/>
-    </svg>
-</span>
-<span class="font-serif italic text-xl tracking-tight text-[#141B34]">Snaptic</span>
-                    </a>
+                    <a href="{{ url('/') }}" class="inline-flex items-center gap-3 group shrink-0">
+    <span class="w-9 h-9 rounded-full bg-[#4E131D] flex items-center justify-center ring-1 ring-[#FFFFFF]/25 group-hover:bg-[#3A0D15] transition-colors duration-150">
+        <x-snaptic-icon name="aperture" class="w-4 h-4 text-[#FFFFFF]" />
+    </span>
+    <span class="flex items-baseline gap-2">
+        <span class="font-serif italic text-2xl font-medium tracking-tight text-[#141B34]">Snaptic</span>
+        <span class="font-mono text-[9px] uppercase tracking-[0.28em] text-[#4E131D] font-semibold">Studio</span>
+    </span>
+</a>
                     <p class="text-xs leading-relaxed text-[#36454F]/85">
                         Bilik foto digital berestetika editorial dengan hasil <em>Twin Strip HD</em>, 8 filter sinematik, Live Photo Motion, dan unduhan QR instan.
                     </p>
