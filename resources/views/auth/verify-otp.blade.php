@@ -3,8 +3,13 @@
 @section('title', 'Verifikasi Kode — Snaptic Studio')
 
 @section('content')
-<div class="min-h-[75vh] flex items-center justify-center px-4 py-12">
-    <div class="w-full max-w-md rounded-3xl bg-[#FFFFFF] border border-[#E7E2DA] overflow-hidden snaptic-card-shadow">
+<div class="relative min-h-[75vh] flex items-center justify-center px-4 py-12 overflow-hidden">
+    {{-- Watermark Latar Belakang SNAPTIC --}}
+    <div class="pointer-events-none select-none fixed inset-0 flex items-center justify-center opacity-[0.03] z-0">
+        <span class="font-serif text-[14vw] font-bold tracking-widest uppercase text-[#4E131D]">SNAPTIC</span>
+    </div>
+
+    <div class="relative z-10 w-full max-w-md rounded-3xl bg-[#FFFFFF] border border-[#E7E2DA] overflow-hidden snaptic-card-shadow">
         {{-- Accent Bar --}}
         <div class="h-1.5 w-full bg-gradient-to-r from-[#4E131D] via-[#C6A87C] to-[#4E131D]"></div>
 
