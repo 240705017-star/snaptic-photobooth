@@ -16,9 +16,9 @@
 <body class="snaptic-canvas min-h-screen flex flex-col justify-between antialiased">
     <header class="sticky top-0 z-40 pt-4 px-4">
         <nav class="max-w-5xl mx-auto bg-white/95 border border-[#E6DFD5] rounded-full px-5 py-2.5 flex items-center justify-between shadow-sm">
-            <a href="/" class="inline-flex items-center gap-2.5 group shrink-0">
-    <span class="w-9 h-9 rounded-full bg-[#4E131D] text-[#FFF8F0] flex items-center justify-center shrink-0">
-        <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <a href="/" class="inline-flex items-center gap-3 group shrink-0">
+    <span class="w-10 h-10 rounded-full bg-[#4E131D] text-[#FFF8F0] flex items-center justify-center shrink-0">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="9"/>
             <line x1="14.31" y1="8" x2="20.05" y2="17.94"/>
             <line x1="9.69" y1="8" x2="21.17" y2="8"/>
@@ -29,8 +29,8 @@
         </svg>
     </span>
     <span class="inline-flex items-baseline gap-2">
-        <span class="font-serif italic font-normal text-[1.45rem] leading-none tracking-tight text-[#141B34]">Snaptic</span>
-        <span class="font-mono text-[9.5px] font-semibold tracking-[0.26em] uppercase text-[#4E131D]">STUDIO</span>
+        <span class="font-serif italic font-normal text-[1.7rem] leading-none tracking-tight text-[#141B34]">Snaptic</span>
+        <span class="font-mono text-[10px] font-semibold tracking-[0.26em] uppercase text-[#4E131D]">STUDIO</span>
     </span>
 </a>
             <div class="flex items-center gap-2 text-sm">
