@@ -836,63 +836,86 @@
     </main>
 
     <!-- Footer -->
-    <footer class="snaptic-pro-footer mt-16 border-t border-[#E6DFD5] bg-[#FDFBF8]">
-        <div class="max-w-6xl mx-auto px-5 sm:px-6 pt-12 pb-8">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10">
-                <!-- Kolom 1: Brand -->
-                <div class="space-y-3 lg:pr-4">
+    <footer class="snaptic-pro-footer relative mt-16 overflow-hidden border-t border-[#E6DFD5] bg-[#FDFBF8]">
+        <!-- Aksen Garis Atas Emas - Burgundy -->
+        <div class="h-[2px] w-full bg-gradient-to-r from-transparent via-[#4E131D]/60 to-transparent"></div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-6 pt-12 pb-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-10">
+                <!-- Kolom 1: Brand & Spesifikasi (Lebar 5 kolom di desktop) -->
+                <div class="space-y-4 lg:col-span-5 lg:pr-8">
                     <a href="{{ url('/') }}" class="inline-flex items-center gap-3 group shrink-0">
-    <span class="w-9 h-9 rounded-full bg-[#4E131D] flex items-center justify-center ring-1 ring-[#FFFFFF]/25 group-hover:bg-[#3A0D15] transition-colors duration-150">
-        <x-snaptic-icon name="aperture" class="w-4 h-4 text-[#FFFFFF]" />
-    </span>
-    <span class="flex items-baseline gap-2">
-        <span class="font-serif italic text-2xl font-medium tracking-tight text-[#141B34]">Snaptic</span>
-        <span class="font-mono text-[9px] uppercase tracking-[0.28em] text-[#4E131D] font-semibold">Studio</span>
-    </span>
-</a>
-                    <p class="text-xs leading-relaxed text-[#36454F]/85">
+                        <span class="w-9 h-9 rounded-full bg-[#4E131D] flex items-center justify-center ring-1 ring-[#FFFFFF]/25 group-hover:bg-[#3A0D15] transition-colors duration-150">
+                            <x-snaptic-icon name="aperture" class="w-4 h-4 text-[#FFFFFF]" />
+                        </span>
+                        <span class="flex items-baseline gap-2">
+                            <span class="font-serif italic text-2xl font-medium tracking-tight text-[#141B34]">Snaptic</span>
+                            <span class="font-mono text-[9px] uppercase tracking-[0.28em] text-[#4E131D] font-semibold">Studio</span>
+                        </span>
+                    </a>
+                    <p class="text-[13px] leading-relaxed text-[#36454F] max-w-sm">
                         Bilik foto digital berestetika editorial dengan hasil <em>Twin Strip HD</em>, 8 filter sinematik, Live Photo Motion, dan unduhan QR instan.
                     </p>
+                    <div class="flex flex-wrap items-center gap-2 pt-1">
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-full border border-[#E6DFD5] bg-[#FFFFFF] font-mono text-[10px] tracking-wide text-[#36454F]">
+                            1200 &times; 1750 HD
+                        </span>
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-full border border-[#E6DFD5] bg-[#FFFFFF] font-mono text-[10px] tracking-wide text-[#36454F]">
+                            Live Motion &amp; QR
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[#E6DFD5] bg-[#FFFFFF] font-mono text-[10px] tracking-wide text-[#36454F]">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                            Online
+                        </span>
+                    </div>
                 </div>
 
                 <!-- Kolom 2: Navigasi -->
-                <div>
-                    <h4 class="text-[11px] font-mono uppercase tracking-widest text-[#4E131D] font-semibold mb-3.5">Navigasi</h4>
-                    <ul class="space-y-2.5 text-sm text-[#36454F]">
-                        <li><a href="/" class="hover:text-[#4E131D] transition-colors">Beranda</a></li>
-                        <li><a href="/frames" class="hover:text-[#4E131D] transition-colors">Katalog Frame</a></li>
-                        <li><a href="/photobooth" class="hover:text-[#4E131D] transition-colors">Bilik Foto</a></li>
-                        <li><a href="/gallery" class="hover:text-[#4E131D] transition-colors">Galeri Saya</a></li>
+                <div class="lg:col-span-2">
+                    <h4 class="text-[11px] font-mono uppercase tracking-[0.22em] text-[#4E131D] font-semibold mb-4">Navigasi</h4>
+                    <ul class="space-y-2.5 text-[13.5px] text-[#36454F]">
+                        <li><a href="{{ url('/') }}" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150">Beranda</a></li>
+                        <li><a href="{{ auth()->check() ? route('frames.index') : url('/#katalog') }}" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150">Katalog Frame</a></li>
+                        <li><a href="{{ auth()->check() ? route('photobooth.booth') : route('login') }}" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150">Bilik Foto</a></li>
+                        <li><a href="{{ auth()->check() ? route('gallery.index') : route('login') }}" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150">Galeri Saya</a></li>
                     </ul>
                 </div>
 
                 <!-- Kolom 3: Akun -->
-                <div>
-                    <h4 class="text-[11px] font-mono uppercase tracking-widest text-[#4E131D] font-semibold mb-3.5">Akun</h4>
-                    <ul class="space-y-2.5 text-sm text-[#36454F]">
-                        <li><a href="/login" class="hover:text-[#4E131D] transition-colors">Masuk</a></li>
-                        <li><a href="/register" class="hover:text-[#4E131D] transition-colors">Daftar Akun</a></li>
+                <div class="lg:col-span-2">
+                    <h4 class="text-[11px] font-mono uppercase tracking-[0.22em] text-[#4E131D] font-semibold mb-4">Akun</h4>
+                    <ul class="space-y-2.5 text-[13.5px] text-[#36454F]">
+                        <li><a href="/login" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150">Masuk</a></li>
+                        <li><a href="/register" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150">Daftar Akun</a></li>
                     </ul>
                 </div>
 
-                <!-- Kolom 4: Legal & Keamanan -->
-                <div>
-                    <h4 class="text-[11px] font-mono uppercase tracking-widest text-[#4E131D] font-semibold mb-3.5">Legal &amp; Privasi</h4>
-                    <ul class="space-y-2.5 text-sm text-[#36454F]">
-                        <li><a href="/privacy" class="hover:text-[#4E131D] transition-colors">Kebijakan Privasi</a></li>
-                        <li><a href="/security" class="hover:text-[#4E131D] transition-colors">Keamanan &amp; Ketentuan</a></li>
+                <!-- Kolom 4: Legal & Privasi -->
+                <div class="lg:col-span-3">
+                    <h4 class="text-[11px] font-mono uppercase tracking-[0.22em] text-[#4E131D] font-semibold mb-4">Legal &amp; Privasi</h4>
+                    <ul class="space-y-2.5 text-[13.5px] text-[#36454F]">
+                        <li><a href="/privacy" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150">Kebijakan Privasi</a></li>
+                        <li><a href="/security" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150">Keamanan &amp; Ketentuan</a></li>
                     </ul>
                 </div>
             </div>
 
-            <div class="pt-6 border-t border-[#E6DFD5] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#36454F]/80">
-                <span class="font-mono text-[11px]">&copy; {{ date('Y') }} Snaptic Studio &bull; 1200 &times; 1750 Twin Strip</span>
-                <div class="flex items-center gap-4">
+            <!-- Baris Bawah -->
+            <div class="pt-6 border-t border-[#E6DFD5] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#36454F]/85">
+                <span class="font-mono text-[11px] tracking-wide">&copy; {{ date('Y') }} Snaptic Studio &bull; Maison de Photographie</span>
+                <div class="flex items-center gap-4 text-[12px]">
                     <a href="/privacy" class="hover:text-[#4E131D] transition-colors">Privasi</a>
-                    <span class="text-[#E6DFD5]">&bull;</span>
+                    <span class="text-[#C8A45D]">&bull;</span>
                     <a href="/security" class="hover:text-[#4E131D] transition-colors">Keamanan</a>
                 </div>
             </div>
+        </div>
+
+        <!-- Editorial Watermark Wordmark Halus di Latar Paling Bawah -->
+        <div aria-hidden="true" class="pointer-events-none select-none overflow-hidden flex justify-center -mt-3 -mb-5 sm:-mb-7">
+            <span class="font-serif italic text-[4.5rem] sm:text-[7rem] md:text-[8.5rem] leading-none tracking-tight text-[#4E131D]/[0.045] whitespace-nowrap">
+                Snaptic Studio
+            </span>
         </div>
     </footer>
 
