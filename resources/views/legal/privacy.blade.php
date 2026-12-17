@@ -110,7 +110,6 @@
                     <ul class="space-y-2.5 text-sm text-[#36454F]">
                         <li><a href="/login" class="hover:text-[#4E131D] transition-colors">Masuk</a></li>
                         <li><a href="/register" class="hover:text-[#4E131D] transition-colors">Daftar Akun</a></li>
-                        <li><a href="/admin/dashboard" class="hover:text-[#4E131D] transition-colors">Studio Admin</a></li>
                     </ul>
                 </div>
 
