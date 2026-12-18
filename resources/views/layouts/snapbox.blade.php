@@ -536,7 +536,7 @@
                             `;
                             logoutBtn.addEventListener('click', () => {
                                 toggleDrawer(false);
-                                if (window.__snapticConfirmLogout) { window.__snapticConfirmLogout(logoutForm); } else { logoutForm.submit(); }
+                                if (window.__snapticConfirmLogout) { window.__snapticConfirmLogout(logoutForm); } else { if (window.__snapticConfirmLogout) { window.__snapticConfirmLogout(logoutForm); } else { logoutForm.submit(); } }
                             });
                             drawer.appendChild(logoutBtn);
                         }
@@ -1188,7 +1188,7 @@
         document.getElementById('confirmLogoutBtn')?.addEventListener('click', function () {
             if (pendingLogoutForm) {
                 pendingLogoutForm.dataset.logoutConfirmed = '1';
-                pendingLogoutForm.submit();
+                pendingif (window.__snapticConfirmLogout) { window.__snapticConfirmLogout(logoutForm); } else { logoutForm.submit(); }
             }
         });
     })();
