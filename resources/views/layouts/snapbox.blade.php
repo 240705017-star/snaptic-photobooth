@@ -406,7 +406,6 @@
         (function () {
             const routeOrder = [
                 '/', '/frames', '/gallery', '/login', '/register',
-                '/admin/dashboard', '/admin/analytics', '/admin/frames', '/admin/users', '/admin/photos'
             ];
             const getRank = (pathname) => {
                 const idx = routeOrder.findIndex(r => r === '/' ? pathname === '/' : pathname.startsWith(r));
@@ -880,7 +879,6 @@
                             <li><a href="{{ url('/admin/dashboard') }}" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150">Dashboard</a></li>
                             <li><a href="{{ url('/admin/frames') }}" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150">Kelola Frame</a></li>
                             <li><a href="{{ url('/admin/users') }}" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150">Pengguna</a></li>
-                            <li><a href="{{ url('/admin/photos') }}" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150">Hasil Foto</a></li>
                         @else
                             <li><a href="{{ url('/') }}" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150">Beranda</a></li>
                             <li><a href="{{ auth()->check() ? route('frames.index') : url('/#katalog') }}" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150">Katalog Frame</a></li>

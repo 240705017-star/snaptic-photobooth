@@ -47,8 +47,6 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::patch('/frames/{frame}/toggle', [AdminController::class, 'toggleFrameStatus'])->name('frames.toggle');
     Route::delete('/frames/{frame}', [AdminController::class, 'destroyFrame'])->name('frames.destroy');
     Route::get('/users', [AdminController::class, 'users'])->name('users');
-    Route::get('/photos', [AdminController::class, 'photos'])->name('photos');
-    Route::delete('/photos/{photostrip}', [AdminController::class, 'destroyPhoto'])->name('photos.destroy');
 });
 
 require __DIR__.'/auth.php';
