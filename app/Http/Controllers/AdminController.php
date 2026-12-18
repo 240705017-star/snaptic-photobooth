@@ -330,8 +330,7 @@ class AdminController extends Controller
 
             return redirect()->route('admin.frames.index')->with('success', "Frame \"{$name}\" berhasil dihapus permanen.");
         } catch (\Throwable $e) {
-            $frameModel->update(['is_active' => false]);,
-            'is_premium' => $request->boolean('is_premium')
+            $frameModel->update(['is_active' => false]);
             return redirect()->route('admin.frames.index')->with('success', "Frame \"{$frameModel->name}\" dinonaktifkan dari katalog.");
         }
     }
