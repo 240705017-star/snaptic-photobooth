@@ -802,7 +802,6 @@
                     <span>Pengguna</span>
                 </a>
 
-                <a href="{{ route('admin.photos') }}" data-nav-item
                    class="relative z-10 px-4 py-2 rounded-full inline-flex items-center gap-2 transition-colors duration-150 {{ request()->routeIs('admin.photos') ? 'bg-[#F5EFEA] text-[#4E131D] font-semibold' : 'text-[#36454F] hover:bg-[#F5EFEA]/70 hover:text-[#141B34]' }}">
                     <x-snaptic-icon name="gallery" class="w-4 h-4 {{ request()->routeIs('admin.photos') ? 'text-[#4E131D]' : 'text-[#36454F]' }}" />
                     <span>Hasil Foto</span>
