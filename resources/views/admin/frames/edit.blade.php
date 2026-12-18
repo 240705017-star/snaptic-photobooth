@@ -77,27 +77,48 @@
 
             <input type="hidden" name="slot_count" value="{{ $frame->slot_count }}">
 
+            @php
+                $bgVal = old('bg_color', $frame->bg_color ?: '#FFFFFF');
+                $textVal = old('text_color', $frame->text_color ?: '#141B34');
+                $swatches = ['#FFFFFF', '#FDFBF8', '#F5EFEA', '#E7E2DA', '#4E131D', '#141B34', '#36454F', '#000000', '#FDE2E4', '#E2ECE9', '#FFF1E6', '#DFE7FD'];
+            @endphp
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                    <label class="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#36454F] font-semibold mb-2">Warna Latar (Hex)</label>
+                    <label class="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#36454F] font-semibold mb-2">Warna Latar (Klik untuk Pilih)</label>
                     <div class="flex items-center gap-2.5">
-                        <span class="w-11 h-11 rounded-xl border border-[#E8DFD5] shadow-2xs shrink-0"
-                              id="bgColorSwatch"
-                              style="background-color: {{ $frame->bg_color }};"></span>
-                        <input type="text" name="bg_color" value="{{ old('bg_color', $frame->bg_color) }}" required
-                               oninput="document.getElementById('bgColorSwatch').style.backgroundColor = this.value; document.getElementById('framePreviewCanvas').style.backgroundColor = this.value;"
+                        <input type="color" id="bgColorPicker" value="{{ preg_match('/^#[0-9A-Fa-f]{6}$/', $bgVal) ? $bgVal : '#FFFFFF' }}"
+                               oninput="document.getElementById('bgColorInput').value = this.value.toUpperCase(); document.getElementById('framePreviewCanvas').style.backgroundColor = this.value;"
+                               class="w-11 h-11 rounded-xl border border-[#E8DFD5] shadow-2xs shrink-0 cursor-pointer bg-transparent p-0.5">
+                        <input type="text" id="bgColorInput" name="bg_color" value="{{ $bgVal }}" required
+                               oninput="if(/^#[0-9A-Fa-f]{6}$/.test(this.value)){document.getElementById('bgColorPicker').value = this.value;} document.getElementById('framePreviewCanvas').style.backgroundColor = this.value;"
                                class="w-full px-4 py-3 rounded-2xl bg-[#F7F3EC] border border-[#E8DFD5] font-mono text-xs font-semibold text-[#141B34] focus:outline-none focus:bg-white focus:border-[#4E131D] transition">
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 mt-2.5">
+                        @foreach($swatches as $hex)
+                            <button type="button" title="{{ $hex }}"
+                                    onclick="document.getElementById('bgColorInput').value='{{ $hex }}'; document.getElementById('bgColorPicker').value='{{ $hex }}'; document.getElementById('framePreviewCanvas').style.backgroundColor='{{ $hex }}';"
+                                    class="w-5 h-5 rounded-full border border-[#E8DFD5] hover:scale-110 transition cursor-pointer"
+                                    style="background-color: {{ $hex }};"></button>
+                        @endforeach
                     </div>
                 </div>
                 <div>
-                    <label class="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#36454F] font-semibold mb-2">Warna Teks (Hex)</label>
+                    <label class="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#36454F] font-semibold mb-2">Warna Teks (Klik untuk Pilih)</label>
                     <div class="flex items-center gap-2.5">
-                        <span class="w-11 h-11 rounded-xl border border-[#E8DFD5] shadow-2xs shrink-0"
-                              id="textColorSwatch"
-                              style="background-color: {{ $frame->text_color }};"></span>
-                        <input type="text" name="text_color" value="{{ old('text_color', $frame->text_color) }}" required
-                               oninput="document.getElementById('textColorSwatch').style.backgroundColor = this.value;"
+                        <input type="color" id="textColorPicker" value="{{ preg_match('/^#[0-9A-Fa-f]{6}$/', $textVal) ? $textVal : '#141B34' }}"
+                               oninput="document.getElementById('textColorInput').value = this.value.toUpperCase();"
+                               class="w-11 h-11 rounded-xl border border-[#E8DFD5] shadow-2xs shrink-0 cursor-pointer bg-transparent p-0.5">
+                        <input type="text" id="textColorInput" name="text_color" value="{{ $textVal }}" required
+                               oninput="if(/^#[0-9A-Fa-f]{6}$/.test(this.value)){document.getElementById('textColorPicker').value = this.value;}"
                                class="w-full px-4 py-3 rounded-2xl bg-[#F7F3EC] border border-[#E8DFD5] font-mono text-xs font-semibold text-[#141B34] focus:outline-none focus:bg-white focus:border-[#4E131D] transition">
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 mt-2.5">
+                        @foreach($swatches as $hex)
+                            <button type="button" title="{{ $hex }}"
+                                    onclick="document.getElementById('textColorInput').value='{{ $hex }}'; document.getElementById('textColorPicker').value='{{ $hex }}';"
+                                    class="w-5 h-5 rounded-full border border-[#E8DFD5] hover:scale-110 transition cursor-pointer"
+                                    style="background-color: {{ $hex }};"></button>
+                        @endforeach
                     </div>
                 </div>
             </div>

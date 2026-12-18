@@ -174,4 +174,51 @@
         color: #4E131D !important;
     }
 </style>
+
+<!-- Modal Konfirmasi Hapus Frame -->
+<div id="deleteFrameModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#141B34]/50 backdrop-blur-xs p-4">
+    <div class="bg-[#FDFBF8] border border-[#E7E2DA] rounded-3xl max-w-sm w-full p-7 shadow-2xl text-center">
+        <div class="w-12 h-12 rounded-full bg-[#4E131D]/10 text-[#4E131D] flex items-center justify-center mx-auto mb-4">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7h6m-7 0V5a1 1 0 011-1h4a1 1 0 011 1v2"/>
+            </svg>
+        </div>
+        <h3 class="font-serif text-xl font-bold text-[#141B34]">Hapus Frame?</h3>
+        <p class="text-xs text-[#36454F] mt-2 leading-relaxed">
+            Apakah kamu yakin ingin menghapus frame <strong id="deleteFrameName" class="text-[#141B34]"></strong>? Tindakan ini tidak bisa dibatalkan.
+        </p>
+        <div class="flex items-center justify-center gap-3 mt-6">
+            <button type="button" onclick="closeDeleteFrameModal()"
+                    class="px-5 py-2.5 rounded-full bg-white border border-[#E7E2DA] text-xs font-semibold text-[#141B34] hover:border-[#4E131D] transition cursor-pointer">
+                Batal
+            </button>
+            <button type="button" id="confirmDeleteFrameBtn"
+                    class="px-5 py-2.5 rounded-full bg-[#4E131D] text-white text-xs font-semibold hover:bg-[#3A0D15] transition cursor-pointer">
+                Ya, Hapus
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let pendingDeleteForm = null;
+    function openDeleteFrameModal(event, form, frameName) {
+        event.preventDefault();
+        pendingDeleteForm = form;
+        document.getElementById('deleteFrameName').textContent = frameName;
+        const modal = document.getElementById('deleteFrameModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        return false;
+    }
+    function closeDeleteFrameModal() {
+        pendingDeleteForm = null;
+        const modal = document.getElementById('deleteFrameModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    }
+    document.getElementById('confirmDeleteFrameBtn')?.addEventListener('click', function () {
+        if (pendingDeleteForm) pendingDeleteForm.submit();
+    });
+</script>
 @endsection
