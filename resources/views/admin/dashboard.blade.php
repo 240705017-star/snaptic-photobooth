@@ -73,7 +73,7 @@
                 <p class="text-xs text-[#36454F] mt-1 leading-relaxed">Cetakan digital Twin Strip HD tersimpan di galeri.</p>
             </div>
             <div class="mt-6 pt-3.5 border-t border-[#E7E2DA]/80 flex items-center justify-between text-xs font-medium text-[#4E131D]">
-                <span>Lihat Hasil Foto</span>
+                <span>Statistik Tersimpan</span>
                 <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
             </div>
         </div>
