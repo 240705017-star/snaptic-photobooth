@@ -1025,7 +1025,7 @@
         document.getElementById('confirmLogoutBtn')?.addEventListener('click', function () {
             if (pendingLogoutForm) {
                 pendingLogoutForm.dataset.logoutConfirmed = '1';
-                pendingLogoutForm.submit();else { logoutForm.submit(); }
+                pendingLogoutForm.submit();
             }
         });
     })();
