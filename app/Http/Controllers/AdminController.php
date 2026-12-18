@@ -306,8 +306,7 @@ class AdminController extends Controller
     // Toggle Cepat Status Aktif/Nonaktif Frame (Langsung sinkron ke halaman User)
     public function toggleFrameStatus(Frame $frame)
     {
-        $frame->update(['is_active' => !$frame->is_active]);,
-            'is_premium' => $request->boolean('is_premium')
+        $frame->update(['is_active' => !$frame->is_active]);
         $statusText = $frame->is_active ? 'diaktifkan dan tampil di bilik foto' : 'dinonaktifkan dari katalog user';
         return back()->with('success', "Frame \"{$frame->name}\" berhasil {$statusText}.");
     }
