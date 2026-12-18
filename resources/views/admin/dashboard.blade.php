@@ -58,7 +58,7 @@
         </a>
 
         <!-- Card 2: Total Foto -->
-        <a href="{{ route('admin.photos') }}" class="luxury-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between group">
+        <div class="luxury-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between group">
             <div>
                 <div class="flex items-center justify-between mb-6">
                     <span class="w-11 h-11 rounded-full bg-[#4E131D] text-[#FFFFFF] flex items-center justify-center ring-4 ring-[#F5EFEA] group-hover:scale-105 transition-transform duration-300">
@@ -76,7 +76,7 @@
                 <span>Lihat Hasil Foto</span>
                 <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
             </div>
-        </a>
+        </div>
 
         <!-- Card 3: Frame Aktif -->
         <a href="{{ route('admin.frames.index') }}" class="luxury-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between group">
@@ -100,7 +100,7 @@
         </a>
 
         <!-- Card 4: Foto Hari Ini -->
-        <a href="{{ route('admin.photos') }}" class="luxury-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between group">
+        <div class="luxury-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between group">
             <div>
                 <div class="flex items-center justify-between mb-6">
                     <span class="w-11 h-11 rounded-full bg-[#4E131D] text-[#FFFFFF] flex items-center justify-center ring-4 ring-[#F5EFEA] group-hover:scale-105 transition-transform duration-300">
@@ -270,7 +270,7 @@
                     Foto <span class="italic font-normal text-[#4E131D]">Terbaru</span>
                 </h2>
             </div>
-            <a href="{{ route('admin.photos') }}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F5EFEA] border border-[#E7E2DA] text-xs font-medium text-[#4E131D] hover:bg-[#4E131D] hover:text-[#FFFFFF] transition">
+            <div class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F5EFEA] border border-[#E7E2DA] text-xs font-medium text-[#4E131D] hover:bg-[#4E131D] hover:text-[#FFFFFF] transition">
                 <span>Lihat Semua</span>
                 <span aria-hidden="true">&rarr;</span>
             </a>
