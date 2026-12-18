@@ -536,7 +536,7 @@
                             `;
                             logoutBtn.addEventListener('click', () => {
                                 toggleDrawer(false);
-                                logoutForm.submit();
+                                if (window.__snapticConfirmLogout) { window.__snapticConfirmLogout(logoutForm); } else { logoutForm.submit(); }
                             });
                             drawer.appendChild(logoutBtn);
                         }
@@ -1130,5 +1130,68 @@
             }, { passive: true });
         });
     </script>
+
+<!-- Modal Konfirmasi Logout -->
+<div id="logoutConfirmModal" class="fixed inset-0 z-[9999] hidden items-center justify-center bg-[#141B34]/50 backdrop-blur-xs p-4">
+    <div class="bg-[#FDFBF8] border border-[#E7E2DA] rounded-3xl max-w-sm w-full p-7 shadow-2xl text-center">
+        <div class="w-12 h-12 rounded-full bg-[#4E131D]/10 text-[#4E131D] flex items-center justify-center mx-auto mb-4">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+            </svg>
+        </div>
+        <h3 class="font-serif text-xl font-bold text-[#141B34]">Keluar dari Akun?</h3>
+        <p class="text-xs text-[#36454F] mt-2 leading-relaxed">
+            Apakah kamu yakin ingin keluar dari sesi <strong class="text-[#141B34]">Snaptic Studio</strong>?
+        </p>
+        <div class="flex items-center justify-center gap-3 mt-6">
+            <button type="button" id="cancelLogoutBtn"
+                    class="px-5 py-2.5 rounded-full bg-white border border-[#E7E2DA] text-xs font-semibold text-[#141B34] hover:border-[#4E131D] transition cursor-pointer">
+                Batal
+            </button>
+            <button type="button" id="confirmLogoutBtn"
+                    class="px-5 py-2.5 rounded-full bg-[#4E131D] text-white text-xs font-semibold hover:bg-[#3A0D15] transition cursor-pointer">
+                Ya, Keluar
+            </button>
+        </div>
+    </div>
+</div>
+<script>
+    (function () {
+        let pendingLogoutForm = null;
+        const modal = document.getElementById('logoutConfirmModal');
+        const openModal = (form) => {
+            pendingLogoutForm = form;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+        const closeModal = () => {
+            pendingLogoutForm = null;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        document.addEventListener('submit', function (e) {
+            const form = e.target;
+            if (form && form.matches('form[action*="logout"]') && !form.dataset.logoutConfirmed) {
+                e.preventDefault();
+                openModal(form);
+            }
+        }, true);
+
+        // Tangani juga tombol logout di drawer mobile yang memanggil logoutForm.submit()
+        window.__snapticConfirmLogout = openModal;
+
+        document.getElementById('cancelLogoutBtn')?.addEventListener('click', closeModal);
+        modal?.addEventListener('click', function (e) {
+            if (e.target === modal) closeModal();
+        });
+        document.getElementById('confirmLogoutBtn')?.addEventListener('click', function () {
+            if (pendingLogoutForm) {
+                pendingLogoutForm.dataset.logoutConfirmed = '1';
+                pendingLogoutForm.submit();
+            }
+        });
+    })();
+</script>
 </body>
 </html>
