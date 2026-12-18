@@ -117,7 +117,7 @@
             <div class="mt-6 pt-3.5 border-t border-[#E7E2DA]/80 flex items-center justify-between text-xs font-medium text-[#4E131D]"><span>Pantau Aktivitas</span>
                 <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
             </div>
-        </a>
+        </div>
     </div>
 
             <!-- Grafik Bar Minggu Ini (Kiri) + Bingkai Terpopuler & Pintasan Studio (Kanan) -->
@@ -270,11 +270,7 @@
                     Foto <span class="italic font-normal text-[#4E131D]">Terbaru</span>
                 </h2>
             </div>
-            <div class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F5EFEA] border border-[#E7E2DA] text-xs font-medium text-[#4E131D] hover:bg-[#4E131D] hover:text-[#FFFFFF] transition">
-                <span>Lihat Semua</span>
-                <span aria-hidden="true">&rarr;</span>
-            </a>
-        </div>
+            </div>
 
         <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
