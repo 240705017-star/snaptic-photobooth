@@ -197,6 +197,7 @@ class AdminController extends Controller
             'text_color' => 'required|string',
             'overlay_image' => 'nullable|image|mimes:png|max:4096',
             'is_active' => 'required|boolean',
+            'is_premium' => \->boolean('is_premium'),
             'slots' => 'required|array',
         ]);
 
@@ -222,6 +223,7 @@ class AdminController extends Controller
             'canvas_width' => $canvasWidth,
             'canvas_height' => $canvasHeight,
             'is_active' => $request->is_active,
+            'is_premium' => \->boolean('is_premium'),
         ]);
 
         foreach ($request->slots as $index => $slot) {
@@ -255,6 +257,7 @@ class AdminController extends Controller
             'text_color' => 'required|string',
             'overlay_image' => 'nullable|image|mimes:png|max:4096',
             'is_active' => 'required|boolean',
+            'is_premium' => \->boolean('is_premium'),
             'slots' => 'required|array',
         ]);
 
@@ -283,6 +286,7 @@ class AdminController extends Controller
             'canvas_width' => $canvasWidth,
             'canvas_height' => $canvasHeight,
             'is_active' => $request->is_active,
+            'is_premium' => \->boolean('is_premium'),
         ]);
 
         $frame->slots()->delete();
@@ -302,7 +306,8 @@ class AdminController extends Controller
     // Toggle Cepat Status Aktif/Nonaktif Frame (Langsung sinkron ke halaman User)
     public function toggleFrameStatus(Frame $frame)
     {
-        $frame->update(['is_active' => !$frame->is_active]);
+        $frame->update(['is_active' => !$frame->is_active]);,
+            'is_premium' => \->boolean('is_premium')
         $statusText = $frame->is_active ? 'diaktifkan dan tampil di bilik foto' : 'dinonaktifkan dari katalog user';
         return back()->with('success', "Frame \"{$frame->name}\" berhasil {$statusText}.");
     }
@@ -326,7 +331,8 @@ class AdminController extends Controller
 
             return redirect()->route('admin.frames.index')->with('success', "Frame \"{$name}\" berhasil dihapus permanen.");
         } catch (\Throwable $e) {
-            $frameModel->update(['is_active' => false]);
+            $frameModel->update(['is_active' => false]);,
+            'is_premium' => \->boolean('is_premium')
             return redirect()->route('admin.frames.index')->with('success', "Frame \"{$frameModel->name}\" dinonaktifkan dari katalog.");
         }
     }

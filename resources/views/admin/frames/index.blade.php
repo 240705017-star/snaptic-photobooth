@@ -100,12 +100,12 @@
                                         <img src="{{ $primaryUrl }}"
                                              data-fallback="{{ $fallbackUrl }}"
                                              onerror="if(!this.dataset.tried && this.dataset.fallback){this.dataset.tried='1';this.src=this.dataset.fallback;}else{this.remove();}"
-                                             alt="{{ $frame->name }}"
+                                             alt="{{ $frame->name }} @if($frame->is_premium)<span class="ml-1.5 inline-flex items-center px-2 py-0.5 rounded-full bg-[#4E131D] text-[#FDFBF8] font-mono text-[9px] font-bold uppercase tracking-wider">PRO</span>@endif"
                                              class="relative w-full h-full object-fill z-10">
                                     @endif
                                 </div>
                                 <div>
-                                    <div class="font-serif text-base font-semibold text-[#141B34]">{{ $frame->name }}</div>
+                                    <div class="font-serif text-base font-semibold text-[#141B34]">{{ $frame->name }} @if($frame->is_premium)<span class="ml-1.5 inline-flex items-center px-2 py-0.5 rounded-full bg-[#4E131D] text-[#FDFBF8] font-mono text-[9px] font-bold uppercase tracking-wider">PRO</span>@endif</div>
                                 </div>
                             </td>
                             <td class="py-4 px-4 font-medium text-[#141B34]">{{ $frame->layout_type }}</td>

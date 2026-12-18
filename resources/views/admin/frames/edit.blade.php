@@ -144,6 +144,14 @@
                     <option value="0" {{ !$frame->is_active ? 'selected' : '' }}>Nonaktif (Disembunyikan)</option>
                 </select>
             </div>
+            <div>
+                <label class="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#36454F] font-semibold mb-2">Akses Template</label>
+                <select name="is_premium"
+                        class="w-full px-4 py-3 rounded-2xl bg-[#F7F3EC] border border-[#E8DFD5] text-sm font-medium text-[#141B34] focus:outline-none focus:bg-white focus:border-[#4E131D] transition">
+                    <option value="0" {{ !(\->is_premium ?? false) ? 'selected' : '' }}>Gratis (Semua Pengguna)</option>
+                    <option value="1" {{ (\->is_premium ?? false) ? 'selected' : '' }}>Premium &bull; Snaptic Pro (Berlangganan)</option>
+                </select>
+            </div>
 
             <div class="flex items-center gap-3 pt-5 border-t border-[#E8DFD5]">
                 <button type="submit"
