@@ -308,20 +308,26 @@ class AdminController extends Controller
     }
 
     // Hapus Frame secara permanen & sinkron ke katalog User
-    public function destroyFrame(Frame $frame)
+    public function destroyFrame($frame)
     {
-        try {
-            if ($frame->overlay_image) {
-                Storage::disk('public')->delete($frame->overlay_image);
-            }
-            $frame->slots()->delete();
-            Photostrip::where('frame_id', $frame->id)->delete();
-            $frame->delete();
+        $frameModel = $frame instanceof Frame ? $frame : Frame::find($frame);
+        if (! $frameModel) {
+            return redirect()->route('admin.frames.index')->with('success', 'Frame sudah terhapus.');
+        }
 
-            return back()->with('success', "Frame \"{$frame->name}\" berhasil dihapus permanen.");
+        try {
+            $name = $frameModel->name;
+            if ($frameModel->overlay_image) {
+                Storage::disk('public')->delete($frameModel->overlay_image);
+            }
+            $frameModel->slots()->delete();
+            Photostrip::where('frame_id', $frameModel->id)->delete();
+            $frameModel->delete();
+
+            return redirect()->route('admin.frames.index')->with('success', "Frame \"{$name}\" berhasil dihapus permanen.");
         } catch (\Throwable $e) {
-            $frame->update(['is_active' => false]);
-            return back()->with('success', "Frame \"{$frame->name}\" dinonaktifkan dari katalog.");
+            $frameModel->update(['is_active' => false]);
+            return redirect()->route('admin.frames.index')->with('success', "Frame \"{$frameModel->name}\" dinonaktifkan dari katalog.");
         }
     }
 
