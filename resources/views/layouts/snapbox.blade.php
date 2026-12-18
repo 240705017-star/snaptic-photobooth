@@ -772,10 +772,6 @@
                         <span>Galeri Saya</span>
                     </a>
                 @endauth
-                <a href="{{ route('pricing') }}" data-nav-item
-                   class="relative z-10 px-4 py-2 rounded-full inline-flex items-center gap-2 transition-colors duration-150 {{ request()->routeIs('pricing') ? 'bg-[#F5EFEA] text-[#4E131D] font-semibold' : 'text-[#36454F] hover:bg-[#F5EFEA]/70 hover:text-[#141B34]' }}">
-                    <span>@if(auth()->check() && auth()->user()->isPro()) &#9733; Pro Aktif @else Paket Pro @endif</span>
-                </a>
             </nav>
 
             <!-- CTA & Profil -->
@@ -888,7 +884,7 @@
                             <li><a href="{{ auth()->check() ? route('frames.index') : url('/#katalog') }}" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150">Katalog Frame</a></li>
                             <li><a href="{{ auth()->check() ? route('photobooth.booth') : route('login') }}" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150">Bilik Foto</a></li>
                             <li><a href="{{ auth()->check() ? route('gallery.index') : route('login') }}" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150">Galeri Saya</a></li>
-                            <li><a href="{{ route('pricing') }}" class="inline-block hover:text-[#4E131D] hover:translate-x-0.5 transition-all duration-150">Paket Pro</a></li>
+                            <li></li>
                         @endif
                     </ul>
                 </div>

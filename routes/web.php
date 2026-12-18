@@ -113,8 +113,4 @@ Route::post('/verify-otp', [SocialAuthController::class, 'verifyOtp'])->name('ot
 Route::post('/verify-otp/resend', [\App\Http\Controllers\Auth\SocialAuthController::class, 'resendOtp'])->name('otp.resend');
 
 // Paket Langganan & Uji Coba 7 Hari Gratis
-Route::get('/pricing', [\App\Http\Controllers\SubscriptionController::class, 'index'])->name('pricing');
-Route::middleware('auth')->group(function () {
-    Route::post('/subscription/trial', [\App\Http\Controllers\SubscriptionController::class, 'startTrial'])->name('subscription.trial');
-    Route::post('/subscription/subscribe', [\App\Http\Controllers\SubscriptionController::class, 'subscribe'])->name('subscription.subscribe');
-});
+// [DISABLED] Fitur langganan disembunyikan sementara
